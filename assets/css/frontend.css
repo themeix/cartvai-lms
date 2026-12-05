@@ -217,6 +217,7 @@
 .cvlms-stars { color: #f59e0b; letter-spacing: 1px; }
 
 .cvlms-price-free { color: var(--cvlms-success); font-weight: 700; }
+.cvlms-price-unavailable { color: var(--cvlms-muted, #64748b); font-weight: 600; font-size: .9em; }
 .cvlms-price-sale { color: var(--cvlms-text); font-weight: 800; }
 .cvlms-price-regular { color: var(--cvlms-muted); font-weight: 500; font-size: .85em; margin-left: 4px; }
 

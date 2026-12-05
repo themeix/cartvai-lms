@@ -38,11 +38,11 @@ $cvlms_toggle = static function ( string $key, string $title, string $desc, arra
 				<p class="cv:text-xs cv:text-slate-500 cv:m-0 cv:mt-0.5"><?php echo esc_html( $desc ); ?></p>
 			<?php endif; ?>
 		</div>
-		<span class="cv-toggle cv:shrink-0">
+		<label class="cv-toggle cv:shrink-0">
 			<input type="hidden" name="cvlms[<?php echo esc_attr( $key ); ?>]" value="0" />
 			<input type="checkbox" id="cvlms-<?php echo esc_attr( $key ); ?>" name="cvlms[<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( ! empty( $s[ $key ] ) ); ?> />
 			<span class="cv-toggle-slider"></span>
-		</span>
+		</label>
 	</div>
 	<?php
 };
@@ -82,6 +82,7 @@ CVLMS_Admin::header( __( 'LMS Settings', 'cartvai-lms' ), __( 'Configure enrollm
 
 	<div class="cv:min-w-0">
 	<?php if ( 'tools' === $cvlms_tab ) : ?>
+		<?php require __DIR__ . '/partials/tutor-import.php'; ?>
 		<?php
 		$cvlms_has_legacy = CVLMS_Migrator::has_legacy_data();
 		$cvlms_last       = get_option( 'cvlms_last_migration' );
@@ -89,7 +90,7 @@ CVLMS_Admin::header( __( 'LMS Settings', 'cartvai-lms' ), __( 'Configure enrollm
 		<div class="cv-card">
 			<div class="cartvai-card__header">
 				<div>
-					<h2 class="cv:text-sm cv:font-semibold cv:text-slate-900 cv:m-0"><?php esc_html_e( 'Import from Tutor LMS', 'cartvai-lms' ); ?></h2>
+					<h2 class="cv:text-sm cv:font-semibold cv:text-slate-900 cv:m-0"><?php esc_html_e( 'Convert Tutor LMS data on this site', 'cartvai-lms' ); ?></h2>
 					<p class="cv:text-xs cv:text-slate-500 cv:m-0"><?php esc_html_e( 'Moves courses, topics, lessons, quizzes, enrollments, attempts, ratings, Q&A and lesson progress into CartVai LMS. Post IDs and URLs are kept.', 'cartvai-lms' ); ?></p>
 				</div>
 			</div>

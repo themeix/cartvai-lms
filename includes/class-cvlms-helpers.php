@@ -196,6 +196,19 @@ class CVLMS_Helpers {
 		$price_type = (string) get_post_meta( $course_id, '_cvlms_price_type', true );
 		$free_html  = '<span class="cvlms-price-free">' . esc_html__( 'Free', 'cartvai-lms' ) . '</span>';
 
+		// A paid course without a linked product (e.g. just imported) must not become free.
+		if ( 'paid' === $price_type && $product_id <= 0 ) {
+			return array(
+				'is_paid'       => true,
+				'unavailable'   => true,
+				'product_id'    => 0,
+				'price'         => 0.0,
+				'regular_price' => 0.0,
+				'sale_price'    => 0.0,
+				'price_html'    => '<span class="cvlms-price-unavailable">' . esc_html__( 'Not available', 'cartvai-lms' ) . '</span>',
+			);
+		}
+
 		if ( 'free' === $price_type || $product_id <= 0 ) {
 			return array(
 				'is_paid'       => false,

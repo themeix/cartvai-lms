@@ -86,7 +86,7 @@ class CVLMS_Admin_Metaboxes {
 		if ( $desc ) {
 			echo '<p class="cv:text-xs cv:text-slate-500 cv:m-0 cv:mt-0.5">' . esc_html( $desc ) . '</p>';
 		}
-		echo '</div><span class="cv-toggle cv:shrink-0"><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1" ' . checked( $on, true, false ) . ' /><span class="cv-toggle-slider"></span></span></div>';
+		echo '</div><label class="cv-toggle cv:shrink-0"><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1" ' . checked( $on, true, false ) . ' /><span class="cv-toggle-slider"></span></label></div>';
 	}
 
 	/**

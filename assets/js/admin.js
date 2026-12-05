@@ -877,6 +877,121 @@
 		} );
 	}
 
+
+	/* ------------------------------------------------------ Tutor importer */
+
+	function initImporter() {
+		var root = document.querySelector( '[data-cvlms-import]' );
+		if ( ! root ) {
+			return;
+		}
+		var start = root.querySelector( '[data-cvlms-import-start]' );
+		var backup = root.querySelector( '[data-cvlms-import-backup]' );
+		var resume = root.querySelector( '[data-cvlms-import-resume]' );
+		var box = root.querySelector( '[data-cvlms-import-progress]' );
+		var bar = root.querySelector( '[data-cvlms-import-bar]' );
+		var pct = root.querySelector( '[data-cvlms-import-percent]' );
+		var cur = root.querySelector( '[data-cvlms-import-current]' );
+		var keep = root.querySelector( '[data-cvlms-import-keepopen]' );
+		var statsBox = root.querySelector( '[data-cvlms-import-stats]' );
+		var logBox = root.querySelector( '[data-cvlms-import-log]' );
+		var labelsEl = root.querySelector( '[data-cvlms-import-labels]' );
+		var labels = labelsEl ? JSON.parse( labelsEl.textContent || '{}' ) : {};
+		var running = false;
+
+		if ( backup && start ) {
+			backup.addEventListener( 'change', function () {
+				start.disabled = ! backup.checked;
+			} );
+		}
+
+		function render( d ) {
+			bar.style.width = d.percent + '%';
+			pct.textContent = d.percent + '%';
+			cur.textContent = d.status === 'done' ? t.importDone : d.current;
+			statsBox.innerHTML = '';
+			Object.keys( d.stats || {} ).forEach( function ( k ) {
+				statsBox.appendChild(
+					el( 'div', { class: 'cv:rounded-lg cv:bg-slate-50 cv:px-3 cv:py-2' }, [
+						el( 'p', { class: 'cv:text-[11px] cv:text-slate-500 cv:m-0', text: labels[ k ] || k } ),
+						el( 'p', { class: 'cv:text-sm cv:font-bold cv:text-slate-900 cv:m-0', text: Number( d.stats[ k ] ).toLocaleString() } ),
+					] )
+				);
+			} );
+			logBox.innerHTML = '';
+			( d.log || [] ).forEach( function ( line ) {
+				logBox.appendChild( el( 'li', { text: line } ) );
+			} );
+		}
+
+		function step( payload, retries ) {
+			running = true;
+			window.onbeforeunload = function () {
+				return true;
+			};
+			post( 'tutor_import_step', payload || {} )
+				.then( function ( d ) {
+					render( d );
+					if ( d.status === 'running' ) {
+						step( {}, 0 );
+						return;
+					}
+					running = false;
+					window.onbeforeunload = null;
+					keep.hidden = true;
+					if ( resume ) {
+						resume.hidden = true;
+					}
+					toast( t.importDone );
+				} )
+				.catch( function ( err ) {
+					if ( retries < 3 ) {
+						setTimeout( function () {
+							step( {}, retries + 1 );
+						}, 3000 );
+						return;
+					}
+					running = false;
+					window.onbeforeunload = null;
+					cur.textContent = t.importStopped;
+					fail( err );
+					if ( resume ) {
+						resume.hidden = false;
+					}
+				} );
+		}
+
+		if ( start ) {
+			start.addEventListener( 'click', function () {
+				var courses = Array.prototype.map.call( root.querySelectorAll( '[data-cvlms-import-course]:checked' ), function ( c ) {
+					return c.value;
+				} );
+				if ( ! courses.length ) {
+					fail( new Error( t.select ) );
+					return;
+				}
+				var payload = { courses: courses.join( ',' ) };
+				root.querySelectorAll( '[data-cvlms-import-opt]' ).forEach( function ( o ) {
+					payload[ o.getAttribute( 'data-cvlms-import-opt' ) ] = o.checked ? '1' : '';
+				} );
+				start.disabled = true;
+				root.querySelectorAll( 'input' ).forEach( function ( i ) {
+					i.disabled = true;
+				} );
+				box.hidden = false;
+				step( payload, 0 );
+			} );
+		}
+		if ( resume ) {
+			resume.addEventListener( 'click', function () {
+				if ( ! running ) {
+					resume.hidden = true;
+					step( {}, 0 );
+				}
+			} );
+		}
+	}
+
 	/* ---------------------------------------------------------------- boot */
 
 	function boot() {
@@ -891,6 +1006,7 @@
 		initMedia();
 		initListHelpers();
 		initUserSearch();
+		initImporter();
 	}
 
 	if ( document.readyState === 'loading' ) {

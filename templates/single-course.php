@@ -279,7 +279,7 @@ while ( have_posts() ) :
 							<div class="cvlms-enroll-price"><?php echo wp_kses_post( $cvlms_pricing['price_html'] ); ?></div>
 						<?php endif; ?>
 
-						<a href="<?php echo esc_url( $cvlms_cta['url'] ); ?>" class="cvlms-btn cvlms-btn-primary cvlms-btn-lg cvlms-btn-full"><?php echo esc_html( $cvlms_cta['label'] ); ?></a>
+						<a href="<?php echo esc_url( $cvlms_cta['url'] ); ?>" class="cvlms-btn cvlms-btn-<?php echo esc_attr( $cvlms_cta['style'] ); ?> cvlms-btn-lg cvlms-btn-full"><?php echo esc_html( $cvlms_cta['label'] ); ?></a>
 
 						<?php if ( $cvlms_cert_url ) : ?>
 							<a href="<?php echo esc_url( $cvlms_cert_url ); ?>" class="cvlms-btn cvlms-btn-outline cvlms-btn-full" target="_blank" rel="noopener"><?php CVLMS_Frontend::the_icon( 'award', 16 ); ?> <?php esc_html_e( 'View certificate', 'cartvai-lms' ); ?></a>

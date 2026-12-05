@@ -318,6 +318,13 @@ class CVLMS_Frontend {
 			);
 		}
 		$pricing = CVLMS_Helpers::get_course_pricing( $course_id );
+		if ( ! empty( $pricing['unavailable'] ) ) {
+			return array(
+				'label' => __( 'Enrollment is not open yet', 'cartvai-lms' ),
+				'url'   => (string) get_permalink( $course_id ),
+				'style' => 'outline',
+			);
+		}
 		if ( ! $uid && ! $pricing['is_paid'] ) {
 			return array(
 				'label' => __( 'Log in to enroll', 'cartvai-lms' ),

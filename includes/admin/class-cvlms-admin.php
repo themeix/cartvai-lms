@@ -245,6 +245,8 @@ class CVLMS_Admin {
 					'confirmTopic'    => __( 'Delete this topic? Its lessons and quizzes will be moved to the trash.', 'cartvai-lms' ),
 					'true'            => __( 'True', 'cartvai-lms' ),
 					'false'           => __( 'False', 'cartvai-lms' ),
+					'importDone'      => __( 'Import finished.', 'cartvai-lms' ),
+					'importStopped'   => __( 'The import stopped. Press Resume to continue.', 'cartvai-lms' ),
 					/* translators: %d: number of questions */
 					'hiddenQuestions' => __( '%d imported question(s) use a type CartVai LMS cannot grade (short answer, open ended or fill in the blank) and are hidden from students. Recreate them as choice questions if needed.', 'cartvai-lms' ),
 				),
@@ -462,6 +464,9 @@ class CVLMS_Admin {
 			'replied'        => array( 'success', __( 'Reply posted.', 'cartvai-lms' ) ),
 			'reset'          => array( 'success', __( 'Progress reset.', 'cartvai-lms' ) ),
 			'migrated'       => array( 'success', __( 'Migration finished.', 'cartvai-lms' ) ),
+			'import_ready'   => array( 'success', __( 'Export file checked. Review what will be imported below.', 'cartvai-lms' ) ),
+			'import_failed'  => array( 'error', __( 'The export file could not be used.', 'cartvai-lms' ) ),
+			'import_discarded' => array( 'success', __( 'Uploaded file removed.', 'cartvai-lms' ) ),
 			'denied'         => array( 'error', __( 'You are not allowed to do that.', 'cartvai-lms' ) ),
 		);
 		if ( ! isset( $messages[ $key ] ) ) {

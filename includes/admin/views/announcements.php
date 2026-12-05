@@ -41,7 +41,7 @@ CVLMS_Admin::header( __( 'Announcements', 'cartvai-lms' ), __( 'Post updates to 
 				<p class="cv-form-help"><?php esc_html_e( 'Basic HTML such as links and bold text is allowed.', 'cartvai-lms' ); ?></p>
 			</div>
 			<label class="cv:flex cv:items-center cv:gap-3">
-				<span class="cv-toggle"><input type="checkbox" name="send_email" value="1" <?php checked( (bool) CVLMS_Settings::get( 'email_announcement' ) ); ?> <?php disabled( ! CVLMS_Settings::get( 'email_announcement' ) ); ?> /><span class="cv-toggle-slider"></span></span>
+				<label class="cv-toggle"><input type="checkbox" name="send_email" value="1" <?php checked( (bool) CVLMS_Settings::get( 'email_announcement' ) ); ?> <?php disabled( ! CVLMS_Settings::get( 'email_announcement' ) ); ?> /><span class="cv-toggle-slider"></span></label>
 				<span class="cv:text-xs cv:text-slate-700"><?php esc_html_e( 'Also email enrolled students', 'cartvai-lms' ); ?></span>
 			</label>
 			<button type="submit" class="cv-btn cv-btn-primary cv:w-full"><span class="dashicons dashicons-megaphone cv:text-sm"></span><?php esc_html_e( 'Publish announcement', 'cartvai-lms' ); ?></button>
