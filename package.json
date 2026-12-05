@@ -1,0 +1,14 @@
+{
+  "name": "cartvai-lms",
+  "version": "1.1.4",
+  "description": "White-label LMS extension for CartVai Ecommerce with Tailwind CSS v4 (cb: prefix).",
+  "scripts": {
+    "build:css": "tailwindcss -i assets/css/src/tailwind.css -o assets/css/cblms-tw.css --minify",
+    "watch:css": "tailwindcss -i assets/css/src/tailwind.css -o assets/css/cblms-tw.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "license": "GPL-2.0-or-later"
+}

@@ -1,0 +1,26 @@
+/*
+ * CartVai LMS Stylesheet Source
+ * Tailwind CSS v4 with `cb:` prefix and zero global Preflight leaks.
+ */
+
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme) prefix(cb);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(cb);
+
+@source "../../../includes/**/*.php";
+@source "../../../templates/**/*.php";
+@source "../../js/**/*.js";
+
+@layer base {
+	.cblms-admin-ui,
+	.cblms-admin-ui *,
+	.cblms-admin-ui ::before,
+	.cblms-admin-ui ::after {
+		box-sizing: border-box;
+	}
+
+	.cblms-admin-ui [hidden] {
+		display: none !important;
+	}
+}
