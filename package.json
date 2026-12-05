@@ -1,10 +1,12 @@
 {
   "name": "cartvai-lms",
-  "version": "1.1.4",
-  "description": "White-label LMS extension for CartVai Ecommerce with Tailwind CSS v4 (cb: prefix).",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Learning Management System extension for CartVai Ecommerce. Admin UI uses Tailwind CSS v4 with the shared cv: prefix.",
   "scripts": {
-    "build:css": "tailwindcss -i assets/css/src/tailwind.css -o assets/css/cblms-tw.css --minify",
-    "watch:css": "tailwindcss -i assets/css/src/tailwind.css -o assets/css/cblms-tw.css --watch"
+    "build:css": "tailwindcss -i assets/css/src/admin.css -o assets/css/admin.css --minify",
+    "watch:css": "tailwindcss -i assets/css/src/admin.css -o assets/css/admin.css --watch",
+    "build": "npm run build:css"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",

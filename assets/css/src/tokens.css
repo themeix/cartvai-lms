@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Cartvai - Design Tokens (Runtime CSS Variables)
+   ========================================================================== */
+
+:root {
+  /* Brand Accent (Cartvai Blue) */
+  --cartvai-primary: #2563eb;
+  --cartvai-primary-hover: #1d4ed8;
+  --cartvai-primary-light: #eff6ff;
+  --cartvai-primary-dark: #1e40af;
+  --cartvai-on-primary: #ffffff;
+  --cartvai-primary-soft: rgba(37, 99, 235, 0.08);
+  --cartvai-primary-ring: rgba(37, 99, 235, 0.25);
+
+  /* Neutrals & Surfaces */
+  --cartvai-bg: #f8fafc;
+  --cartvai-surface: #ffffff;
+  --cartvai-surface-subtle: #f1f5f9;
+  --cartvai-surface-hover: #f8fafc;
+
+  /* Borders & Dividers */
+  --cartvai-border: #e2e8f0;
+  --cartvai-border-subtle: #f1f5f9;
+  --cartvai-border-focus: #2563eb;
+
+  /* Typography */
+  --cartvai-text: #0f172a;
+  --cartvai-text-muted: #64748b;
+  --cartvai-text-subtle: #94a3b8;
+
+  /* Semantics */
+  --cartvai-success: #10b981;
+  --cartvai-success-light: #ecfdf5;
+  --cartvai-warning: #f59e0b;
+  --cartvai-warning-light: #fffbeb;
+  --cartvai-danger: #ef4444;
+  --cartvai-danger-light: #fef2f2;
+  --cartvai-info: #3b82f6;
+  --cartvai-info-light: #eff6ff;
+
+  /* Geometry & Shadows */
+  --cartvai-radius-sm: 6px;
+  --cartvai-radius: 8px;
+  --cartvai-radius-lg: 10px;
+  --cartvai-radius-xl: 12px;
+  --cartvai-radius-pill: 9999px;
+
+  --cartvai-shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --cartvai-shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+  --cartvai-shadow-dropdown: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.08);
+  --cartvai-shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  /* Legacy & Chart.js backward-compatible aliases */
+  --cartvai-accent: var(--cartvai-primary);
+  --cartvai-accent-dark: var(--cartvai-primary-dark);
+  --cartvai-accent-light: var(--cartvai-primary-light);
+  --cartvai-accent-shadow: rgba(37, 99, 235, 0.25);
+  --cartvai-accent-2: #7c3aed;
+  --cartvai-accent-2-dark: #6d28d9;
+  --cartvai-accent-2-light: #ede9fe;
+  --cartvai-ink: var(--cartvai-text);
+  --cartvai-ink-muted: var(--cartvai-text-muted);
+  --cartvai-ink-subtle: var(--cartvai-text-subtle);
+  --cartvai-shadow: var(--cartvai-shadow-card);
+}
+
+/* ==========================================================================
+   Dark Mode Theme Overrides
+   ========================================================================== */
+:is(html.cartvai-dark, html[data-theme="dark"], body.cartvai-dark, .cartvai-dark, [data-theme="dark"]) {
+  /* Brand Accent Adjustments for Dark Surface */
+  --cartvai-primary: #3b82f6;
+  --cartvai-primary-hover: #60a5fa;
+  --cartvai-primary-light: #1e293b;
+  --cartvai-primary-dark: #2563eb;
+  --cartvai-on-primary: #ffffff;
+  --cartvai-primary-soft: rgba(59, 130, 246, 0.15);
+  --cartvai-primary-ring: rgba(59, 130, 246, 0.4);
+
+  /* Dark Neutrals & Surfaces */
+  --cartvai-bg: #090d16;
+  --cartvai-surface: #0f172a;
+  --cartvai-surface-subtle: #1e293b;
+  --cartvai-surface-hover: #1e293b;
+
+  /* Borders & Dividers */
+  --cartvai-border: #1e293b;
+  --cartvai-border-subtle: #172033;
+  --cartvai-border-focus: #3b82f6;
+
+  /* Dark Typography */
+  --cartvai-text: #f8fafc;
+  --cartvai-text-muted: #94a3b8;
+  --cartvai-text-subtle: #64748b;
+
+  /* Semantics */
+  --cartvai-success: #10b981;
+  --cartvai-success-light: #064e3b;
+  --cartvai-warning: #f59e0b;
+  --cartvai-warning-light: #78350f;
+  --cartvai-danger: #f43f5e;
+  --cartvai-danger-light: #881337;
+  --cartvai-info: #38bdf8;
+  --cartvai-info-light: #0c4a6e;
+
+  /* Dark Shadows */
+  --cartvai-shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --cartvai-shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.6), 0 1px 2px -1px rgba(0, 0, 0, 0.6);
+  --cartvai-shadow-dropdown: 0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 8px 10px -6px rgba(0, 0, 0, 0.7);
+  --cartvai-shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+
+  --cartvai-accent: var(--cartvai-primary);
+  --cartvai-accent-dark: var(--cartvai-primary-dark);
+  --cartvai-accent-light: var(--cartvai-primary-light);
+  --cartvai-ink: var(--cartvai-text);
+  --cartvai-ink-muted: var(--cartvai-text-muted);
+  --cartvai-ink-subtle: var(--cartvai-text-subtle);
+  --cartvai-shadow: var(--cartvai-shadow-card);
+  --cv-color-slate-100: oklch(20.8% .042 265.755);
+  --cv-color-white: oklch(20.8% .042 265.755);
+
+
+
+  --cv-color-emerald-50: oklch(26.2% .051 172.552);
+--cv-color-emerald-100: oklch(37.8% .077 168.94);
+--cv-color-emerald-200: oklch(43.2% .095 166.913);
+--cv-color-emerald-300: oklch(50.8% .118 165.612);
+--cv-color-emerald-400: oklch(59.6% .145 163.225);
+--cv-color-emerald-500: oklch(69.6% .17 162.48);
+--cv-color-emerald-600: oklch(76.5% .177 163.223);
+--cv-color-emerald-700: oklch(84.5% .143 164.978);
+--cv-color-emerald-800: oklch(90.5% .093 164.15);
+--cv-color-emerald-900: oklch(95% .052 163.051);
+--cv-color-emerald-950: oklch(97.9% .021 166.113);
+
+--cv-color-red-50: oklch(44.4% .177 26.899);
+--cv-color-red-200: oklch(50.5% .213 27.518);
+--cv-color-red-300: oklch(63.7% .237 25.331);
+--cv-color-red-500: oklch(80.8% .114 19.571);
+--cv-color-red-700: oklch(88.5% .062 18.334);
+--cv-color-red-800: oklch(97.1% .013 17.38);
+
+--cv-color-orange-50: oklch(26.6% .079 36.259);
+--cv-color-orange-200: oklch(40.8% .123 38.172);
+--cv-color-orange-500: oklch(47% .157 37.304);
+--cv-color-orange-600: oklch(55.3% .195 38.402);
+--cv-color-orange-700: oklch(64.6% .222 41.116);
+--cv-color-orange-800: oklch(70.5% .213 47.604);
+--cv-color-orange-900: oklch(90.1% .076 70.697);
+--cv-color-orange-950: oklch(98% .016 73.684);
+    
+--cv-color-amber-50: oklch(27.9% .077 45.635);
+--cv-color-amber-100: oklch(41.4% .112 45.904);
+--cv-color-amber-200: oklch(47.3% .137 46.201);
+--cv-color-amber-300: oklch(55.5% .163 48.998);
+--cv-color-amber-400: oklch(66.6% .179 58.318);
+--cv-color-amber-500: oklch(76.9% .188 70.08);
+--cv-color-amber-600: oklch(82.8% .189 84.429);
+--cv-color-amber-700: oklch(87.9% .169 91.605);
+--cv-color-amber-800: oklch(92.4% .12 95.746);
+--cv-color-amber-900: oklch(96.2% .059 95.617);
+--cv-color-amber-950: oklch(98.7% .022 95.277);
+
+--cv-color-green-50: oklch(52.7% .154 150.069);
+--cv-color-green-200: oklch(62.7% .194 149.214);
+--cv-color-green-600: oklch(92.5% .084 155.995);
+--cv-color-green-700: oklch(98.2% .018 155.826);
+
+--cv-color-teal-50: oklch(51.1% .096 186.391);
+--cv-color-teal-200: oklch(60% .118 184.704);
+--cv-color-teal-600: oklch(91% .096 180.426);
+--cv-color-teal-700: oklch(98.4% .014 180.72);
+
+--cv-color-cyan-50: oklch(52% .105 223.128);
+--cv-color-cyan-600: oklch(60.9% .126 221.723);
+--cv-color-cyan-700: oklch(98.4% .019 200.873);
+
+--cv-color-sky-50: oklch(50% .134 242.749);
+--cv-color-sky-200: oklch(58.8% .158 241.966);
+--cv-color-sky-300: oklch(82.8% .111 230.318);
+--cv-color-sky-600: oklch(90.1% .058 230.902);
+--cv-color-sky-700: oklch(97.7% .013 236.62);
+
+
+
+--cv-color-blue-50: oklch(28.2% .091 267.935);
+--cv-color-blue-100: oklch(37.9% .146 265.522);
+--cv-color-blue-200: oklch(42.4% .199 265.638);
+--cv-color-blue-300: oklch(48.8% .243 264.376);
+--cv-color-blue-400: oklch(54.6% .245 262.881);
+--cv-color-blue-500: oklch(62.3% .214 259.815);
+--cv-color-blue-600: oklch(70.7% .165 254.624);
+--cv-color-blue-700: oklch(80.9% .105 251.813);
+--cv-color-blue-800: oklch(88.2% .059 254.128);
+--cv-color-blue-900: oklch(93.2% .032 255.585);
+--cv-color-blue-950: oklch(97% .014 254.604);
+
+--cv-color-indigo-50: oklch(25.7% .09 281.288);
+--cv-color-indigo-100: oklch(39.8% .195 277.366);
+--cv-color-indigo-200: oklch(45.7% .24 277.023);
+--cv-color-indigo-300: oklch(51.1% .262 276.966);
+--cv-color-indigo-400: oklch(58.5% .233 277.117);
+--cv-color-indigo-500: oklch(67.3% .182 276.935);
+--cv-color-indigo-600: oklch(78.5% .115 274.713);
+--cv-color-indigo-700: oklch(87% .065 274.039);
+--cv-color-indigo-800: oklch(93% .034 272.788);
+--cv-color-indigo-950: oklch(96.2% .018 272.314);
+
+--cv-color-violet-50: oklch(49.1% .27 292.581);
+--cv-color-violet-600: oklch(54.1% .281 293.009);
+--cv-color-violet-700: oklch(96.9% .016 293.756);
+
+--cv-color-purple-50: oklch(29.1% .149 302.717);
+--cv-color-purple-200: oklch(43.8% .218 303.724);
+--cv-color-purple-300: oklch(49.6% .265 301.924);
+--cv-color-purple-500: oklch(55.8% .288 302.321);
+--cv-color-purple-600: oklch(62.7% .265 303.9);
+--cv-color-purple-700: oklch(82.7% .119 306.383);
+--cv-color-purple-800: oklch(90.2% .063 306.703);
+--cv-color-purple-950: oklch(97.7% .014 308.299);
+
+--cv-color-fuchsia-50: oklch(51.8% .253 323.949);
+--cv-color-fuchsia-700: oklch(97.7% .017 320.058);
+
+--cv-color-rose-50: oklch(27.1% .105 12.094);
+--cv-color-rose-100: oklch(41% .159 10.272);
+--cv-color-rose-200: oklch(45.5% .188 13.697);
+--cv-color-rose-300: oklch(51.4% .222 16.935);
+--cv-color-rose-400: oklch(58.6% .253 17.585);
+--cv-color-rose-500: oklch(64.5% .246 16.439);
+--cv-color-rose-600: oklch(71.2% .194 13.428);
+--cv-color-rose-700: oklch(81% .117 11.638);
+--cv-color-rose-800: oklch(89.2% .058 10.001);
+--cv-color-rose-900: oklch(94.1% .03 12.58);
+--cv-color-rose-950: oklch(96.9% .015 12.422);
+
+--cv-color-slate-50: oklch(12.9% .042 264.695);
+--cv-color-slate-100: oklch(20.8% .042 265.755);
+--cv-color-slate-200: oklch(27.9% .041 260.031);
+--cv-color-slate-300: oklch(37.2% .044 257.287);
+--cv-color-slate-400: oklch(44.6% .043 257.281);
+--cv-color-slate-500: oklch(55.4% .046 257.417);
+--cv-color-slate-600: oklch(70.4% .04 256.788);
+--cv-color-slate-700: oklch(86.9% .022 252.894);
+--cv-color-slate-800: oklch(92.9% .013 255.508);
+--cv-color-slate-900: oklch(96.8% .007 247.896);
+--cv-color-slate-950: oklch(98.4% .003 247.858);
+
+--cv-color-gray-100: oklch(27.8% .033 256.848);
+--cv-color-gray-800: oklch(96.7% .003 264.542);
+
+--cv-color-zinc-100: oklch(37% .013 285.805);
+--cv-color-zinc-300: oklch(55.2% .016 285.938);
+--cv-color-zinc-500: oklch(87.1% .006 286.286);
+--cv-color-zinc-700: oklch(96.7% .001 286.375);
+
+
+    --cv-color-neutral-900: oklch(20.5% 0 none)
+
+
+
+
+
+}

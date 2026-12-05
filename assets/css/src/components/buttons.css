@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Component: Buttons (Precision Commerce Recipe)
+   ========================================================================== */
+@layer components {
+  .cv-btn,
+  .cartvai-btn {
+    @apply cv:inline-flex cv:items-center cv:justify-center cv:gap-1.5
+           cv:h-[38px] cv:px-3.5 cv:py-2 cv:rounded-lg cv:text-xs cv:font-semibold
+           cv:transition-all cv:duration-200 cv:ease-out
+           cv:cursor-pointer cv:select-none cv:no-underline cv:whitespace-nowrap
+           cv:shadow-xs cv:hover:shadow-sm cv:hover:-translate-y-0.5 cv:active:scale-[0.98]
+           cv:focus-visible:outline-none cv:focus-visible:ring-2 cv:focus-visible:ring-cartvai-primary/25
+           cv:disabled:opacity-50 cv:disabled:pointer-events-none cv:disabled:cursor-not-allowed cv:disabled:shadow-none;
+  }
+
+  .cv-btn .dashicons,
+  .cartvai-btn .dashicons {
+    @apply cv:text-[14px] cv:w-3.5 cv:h-3.5 cv:leading-none cv:shrink-0;
+  }
+
+  .cv-btn-primary,
+  .cartvai-btn-primary {
+    @apply cv:bg-cartvai-primary cv:text-white! cv:border cv:border-transparent
+           cv:hover:bg-cartvai-primary-hover cv:hover:shadow-sm;
+  }
+
+  .cv-btn-secondary,
+  .cartvai-btn-secondary {
+    @apply cv:bg-white cv:text-slate-700 cv:border cv:border-slate-300
+           cv:hover:bg-slate-50 cv:hover:text-slate-900! cv:hover:border-slate-400 cv:hover:shadow-sm;
+  }
+
+  .cv-btn-ghost {
+    @apply cv:bg-transparent cv:text-slate-600! cv:border cv:border-transparent cv:shadow-none
+           cv:hover:bg-slate-100 cv:hover:text-slate-900!;
+  }
+
+  .cv-btn-danger,
+  .cartvai-btn-danger {
+    @apply cv:bg-white cv:text-rose-600! cv:border cv:border-rose-300
+           cv:hover:bg-rose-50 cv:hover:text-rose-700! cv:hover:border-rose-400;
+  }
+
+  .cv-btn-xs,
+  .cartvai-btn-xs {
+    @apply cv:h-6 cv:px-2 cv:text-[10px] cv:rounded;
+  }
+
+  .cv-btn-sm,
+  .cartvai-btn-sm {
+    @apply cv:h-7 cv:px-2.5 cv:text-[11px] cv:rounded-md;
+  }
+
+  .cartvai-btn-lg {
+    @apply cv:h-10 cv:px-4.5 cv:text-sm cv:rounded-lg;
+  }
+
+  .cv-btn-icon,
+  .cartvai-btn-icon {
+    @apply cv:w-8 cv:h-8 cv:p-0 cv:rounded-md cv:shrink-0;
+  }
+}
+
+@layer components {
+  /* Filter pills (Shortcodes Cheat Sheet, cleanup presets) */
+  .cartvai-filter-pill {
+    @apply cv:inline-flex cv:items-center cv:h-8 cv:px-3 cv:rounded-lg
+           cv:text-xs cv:font-medium cv:text-slate-600
+           cv:bg-white cv:transition-colors cv:duration-150
+           cv:cursor-pointer cv:select-none;
+    border: 1px solid #e2e8f0;
+  }
+
+  .cartvai-filter-pill:hover {
+    @apply cv:text-slate-900;
+    border-color: #cbd5e1;
+  }
+
+  .cartvai-filter-pill.is-active {
+    @apply cv:font-semibold;
+    color: var(--cartvai-primary, #2563eb) !important;
+    background-color: color-mix(in srgb, var(--cartvai-primary, #2563eb) 8%, #ffffff) !important;
+    border: 1px solid color-mix(in srgb, var(--cartvai-primary, #2563eb) 45%, #ffffff) !important;
+  }
+}
+
+@layer components {
+  /* Cleanup Quick Presets (Data Cleanup) */
+  .cartvai-cleanup-preset-btn.active {
+    @apply cv:font-semibold;
+    color: var(--cartvai-primary, #2563eb) !important;
+    background-color: color-mix(in srgb, var(--cartvai-primary, #2563eb) 8%, #ffffff) !important;
+    border-color: color-mix(in srgb, var(--cartvai-primary, #2563eb) 45%, #ffffff) !important;
+  }
+}

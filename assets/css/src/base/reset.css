@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Base: Scoped Container Resets
+   Strictly scoped to Cartvai wraps — ZERO global bleeding into WordPress admin
+   ========================================================================== */
+ 
+#wpbody-content .cartvai-wrap,
+#wpbody-content .cartvai-admin-wrap,
+#wpbody-content .cartvai-app,
+#wpbody-content #cartvai-app,
+#wpbody-content .cartvai-dashboard-wrap,
+#cartvai-app,
+.cartvai-app,
+.cartvai-wrap,
+.cartvai-admin-wrap {
+ 
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  color: var(--cartvai-text);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 20px;
+
+
+  
+  *, *::before, *::after {
+    box-sizing: border-box;
+
+  }
+
+}
+
+@media (max-width: 782px) {
+  #wpbody-content .cartvai-wrap,
+  #wpbody-content .cartvai-dashboard-wrap,
+  .cartvai-wrap.cv\:w-full.cv\:space-y-4,
+  .cartvai-wrap {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* Reset WP core unlayered paragraph and heading margins cleanly via higher specificity */
+#wpbody-content .cartvai-wrap :is(p, h1, h2, h3, h4, h5, h6),
+#wpbody-content .cartvai-admin-wrap :is(p, h1, h2, h3, h4, h5, h6),
+#wpbody-content .cartvai-app :is(p, h1, h2, h3, h4, h5, h6),
+#wpbody-content #cartvai-app :is(p, h1, h2, h3, h4, h5, h6),
+#wpbody-content .cartvai-dashboard-wrap :is(p, h1, h2, h3, h4, h5, h6),
+.cartvai-wrap :is(p, h1, h2, h3, h4, h5, h6),
+.cartvai-admin-wrap :is(p, h1, h2, h3, h4, h5, h6),
+#cartvai-app :is(p, h1, h2, h3, h4, h5, h6) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Heading baseline inside Cartvai screens (unlayered skin h1-h6 override) */
+#wpbody-content .cartvai-wrap :is(h1, h2, h3, h4, h5, h6),
+#wpbody-content .cartvai-admin-wrap :is(h1, h2, h3, h4, h5, h6),
+#wpbody-content .cartvai-app :is(h1, h2, h3, h4, h5, h6),
+#wpbody-content #cartvai-app :is(h1, h2, h3, h4, h5, h6) {
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 600;
+  display: block;
+}
+
+/* Headings that opt into flex retain flex display */
+#wpbody-content .cartvai-wrap :is(h1, h2, h3, h4, h5, h6)[class*="cv:flex"],
+#wpbody-content .cartvai-admin-wrap :is(h1, h2, h3, h4, h5, h6)[class*="cv:flex"],
+#wpbody-content .cartvai-app :is(h1, h2, h3, h4, h5, h6)[class*="cv:flex"] {
+  display: flex;
+}

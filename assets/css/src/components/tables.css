@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Component: Data Tables (Precision Commerce Recipe)
+   ========================================================================== */
+@layer components {
+  .cv-table-wrapper,
+  .cartvai-table-responsive {
+    @apply cv:w-full cv:overflow-x-auto cv:rounded-lg cv:border cv:border-slate-200 cv:bg-white cv:shadow-xs;
+  }
+
+  .cv-table,
+  .cartvai-table {
+    @apply cv:w-full cv:text-left cv:border-collapse cv:text-xs;
+  }
+
+  .cv-table th,
+  .cartvai-table th {
+    @apply cv:px-4 cv:py-2.5 cv:bg-slate-50 cv:border-b cv:border-slate-200
+           cv:text-[11px] cv:font-semibold cv:uppercase cv:tracking-wider cv:text-slate-500 cv:whitespace-nowrap;
+  }
+
+  .cv-table td,
+  .cartvai-table td {
+    @apply cv:px-4 cv:py-3 cv:border-b cv:border-slate-100 cv:text-slate-900 cv:align-middle;
+  }
+
+  .cv-table tbody tr,
+  .cartvai-table tbody tr {
+    @apply cv:transition-colors cv:duration-100;
+  }
+
+  .cv-table tbody tr:hover td,
+  .cartvai-table tbody tr:hover td {
+    @apply cv:bg-slate-50/70;
+  }
+ 
+}

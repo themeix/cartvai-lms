@@ -1,0 +1,2886 @@
+# Copyright (C) 2026 CartVai
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: CartVai LMS 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cartvai-lms\n"
+"Last-Translator: CartVai\n"
+"Language-Team: Bengali\n"
+"Language: bn_BD\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-05T16:37:09+00:00\n"
+"PO-Revision-Date: 2026-12-05 16:40+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: cartvai-lms\n"
+
+#. Plugin Name of the plugin
+#: cartvai-lms.php
+#: includes/admin/class-cvlms-admin.php:94
+#: includes/admin/class-cvlms-admin.php:95
+#: includes/class-cvlms-privacy.php:34
+#: includes/class-cvlms-privacy.php:46
+#: includes/class-cvlms-privacy.php:59
+msgid "CartVai LMS"
+msgstr "CartVai LMS"
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: cartvai-lms.php
+msgid "https://cartvai.com/"
+msgstr "https://cartvai.com/"
+
+#. Description of the plugin
+#: cartvai-lms.php
+msgid "Learning Management System extension for CartVai Ecommerce: courses, lessons, quizzes, progress tracking, drip content, certificates, announcements, Q&A and reviews."
+msgstr "CartVai ই-কমার্সের লার্নিং ম্যানেজমেন্ট সিস্টেম এক্সটেনশন: কোর্স, লেসন, কুইজ, প্রোগ্রেস ট্র্যাকিং, ড্রিপ কনটেন্ট, সার্টিফিকেট, ঘোষণা, প্রশ্নোত্তর ও রিভিউ।"
+
+#. Author of the plugin
+#: cartvai-lms.php
+msgid "CartVai"
+msgstr "CartVai"
+
+#: includes/admin/class-cvlms-admin-ajax.php:49
+#: includes/admin/class-cvlms-admin-ajax.php:198
+#: includes/admin/class-cvlms-admin-ajax.php:243
+#: includes/admin/class-cvlms-admin-ajax.php:403
+#: includes/admin/class-cvlms-admin-ajax.php:444
+#: includes/class-cvlms-account.php:654
+#: includes/class-cvlms-engagement.php:217
+#: includes/class-cvlms-engagement.php:230
+#: includes/class-cvlms-engagement.php:472
+#: includes/class-cvlms-quizzes.php:591
+#: includes/class-cvlms-quizzes.php:605
+msgid "You are not allowed to do this."
+msgstr "আপনার এটি করার অনুমতি নেই।"
+
+#: includes/admin/class-cvlms-admin-ajax.php:88
+msgid "You cannot edit this course."
+msgstr "আপনি এই কোর্সটি সম্পাদনা করতে পারবেন না।"
+
+#: includes/admin/class-cvlms-admin-ajax.php:99
+msgid "You cannot edit this quiz."
+msgstr "আপনি এই কুইজটি সম্পাদনা করতে পারবেন না।"
+
+#. translators: %d: number of questions
+#: includes/admin/class-cvlms-admin-ajax.php:127
+#, php-format
+msgid "%d question"
+msgid_plural "%d questions"
+msgstr[0] "%dটি প্রশ্ন"
+msgstr[1] "%dটি প্রশ্ন"
+
+#: includes/admin/class-cvlms-admin-ajax.php:160
+#: includes/admin/class-cvlms-admin-ajax.php:194
+#: includes/admin/class-cvlms-admin-ajax.php:239
+msgid "Please enter a title."
+msgstr "অনুগ্রহ করে একটি শিরোনাম লিখুন।"
+
+#: includes/admin/class-cvlms-admin-ajax.php:187
+msgid "Topic not found."
+msgstr "টপিক পাওয়া যায়নি।"
+
+#: includes/admin/class-cvlms-admin-ajax.php:264
+msgid "Item not found."
+msgstr "আইটেম পাওয়া যায়নি।"
+
+#: includes/admin/class-cvlms-admin-ajax.php:285
+msgid "You are not allowed to delete this item."
+msgstr "এই আইটেমটি মুছে ফেলার অনুমতি আপনার নেই।"
+
+#: includes/admin/class-cvlms-admin-ajax.php:303
+msgid "Invalid order."
+msgstr "ভুল ক্রম।"
+
+#: includes/admin/class-cvlms-admin-ajax.php:361
+msgid "Invalid question data."
+msgstr "প্রশ্নের তথ্য সঠিক নয়।"
+
+#: includes/admin/class-cvlms-admin-ajax.php:378
+#: includes/class-cvlms-engagement.php:152
+msgid "Question not found."
+msgstr "প্রশ্ন পাওয়া যায়নি।"
+
+#: includes/admin/class-cvlms-admin-ajax.php:440
+#: includes/admin/views/attempts.php:20
+#: includes/class-cvlms-quizzes.php:622
+msgid "Attempt not found."
+msgstr "অ্যাটেম্পট পাওয়া যায়নি।"
+
+#: includes/admin/class-cvlms-admin-ajax.php:448
+#: includes/class-cvlms-quizzes.php:609
+msgid "Could not update the answer."
+msgstr "উত্তরটি আপডেট করা যায়নি।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:47
+#: templates/single-course.php:98
+msgid "Curriculum"
+msgstr "কারিকুলাম"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:48
+msgid "Course settings"
+msgstr "কোর্স সেটিংস"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:49
+msgid "Lesson settings"
+msgstr "লেসন সেটিংস"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:50
+#: templates/single-quiz.php:78
+msgid "Questions"
+msgstr "প্রশ্নসমূহ"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:51
+msgid "Quiz settings"
+msgstr "কুইজ সেটিংস"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:122
+msgid "Video URL"
+msgstr "ভিডিও URL"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:128
+msgid "Upload"
+msgstr "আপলোড"
+
+#. translators: %s: file name
+#: includes/admin/class-cvlms-admin-metaboxes.php:130
+#, php-format
+msgid "Media file: %s"
+msgstr "মিডিয়া ফাইল: %s"
+
+#. translators: %s: file name
+#: includes/admin/class-cvlms-admin-metaboxes.php:130
+msgid "YouTube, Vimeo or a direct .mp4 link."
+msgstr "YouTube, Vimeo অথবা সরাসরি .mp4 লিংক।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:134
+msgid "Poster image URL"
+msgstr "পোস্টার ছবির URL"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:137
+msgid "Optional — YouTube thumbnail is used by default"
+msgstr "ঐচ্ছিক — ডিফল্টভাবে YouTube থাম্বনেইল ব্যবহার হয়"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:202
+msgid "Save the course as a draft to start building the curriculum."
+msgstr "কারিকুলাম তৈরি শুরু করতে কোর্সটি ড্রাফট হিসেবে সংরক্ষণ করুন।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:205
+#: includes/admin/class-cvlms-admin-metaboxes.php:591
+#: includes/class-cvlms-frontend.php:195
+msgid "Loading…"
+msgstr "লোড হচ্ছে…"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:224
+#: includes/admin/views/settings.php:14
+msgid "General"
+msgstr "সাধারণ"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:225
+msgid "Pricing"
+msgstr "মূল্য নির্ধারণ"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:226
+msgid "Intro video"
+msgstr "পরিচিতি ভিডিও"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:227
+msgid "Access & completion"
+msgstr "অ্যাক্সেস ও সম্পন্নতা"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:235
+#: templates/archive-courses.php:40
+msgid "Level"
+msgstr "লেভেল"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:247
+msgid "Duration — hours"
+msgstr "সময়কাল — ঘণ্টা"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:254
+msgid "Duration — minutes"
+msgstr "সময়কাল — মিনিট"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:264
+msgid "What students will learn"
+msgstr "শিক্ষার্থীরা যা শিখবে"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:264
+msgid "One point per line."
+msgstr "প্রতি লাইনে একটি পয়েন্ট।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:265
+#: templates/single-course.php:126
+msgid "Requirements"
+msgstr "প্রয়োজনীয়তা"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:265
+msgid "One requirement per line."
+msgstr "প্রতি লাইনে একটি প্রয়োজনীয়তা।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:266
+msgid "This course includes"
+msgstr "এই কোর্সে যা আছে"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:266
+msgid "e.g. \"Downloadable resources\" — one per line."
+msgstr "যেমন \"ডাউনলোডযোগ্য রিসোর্স\" — প্রতি লাইনে একটি।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:287
+#: includes/class-cvlms-helpers.php:197
+msgid "Free"
+msgstr "ফ্রি"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:287
+msgid "Anyone logged in can enroll."
+msgstr "লগ ইন করা যে কেউ ভর্তি হতে পারবে।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:288
+msgid "Paid"
+msgstr "পেইড"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:288
+msgid "Sold through a CartVai product."
+msgstr "CartVai প্রোডাক্টের মাধ্যমে বিক্রি হয়।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:300
+msgid "CartVai product"
+msgstr "CartVai প্রোডাক্ট"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:314
+msgid "— Select a product —"
+msgstr "— একটি প্রোডাক্ট নির্বাচন করুন —"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:321
+msgid "Students who buy this product are enrolled automatically when the order reaches an access status."
+msgstr "এই প্রোডাক্ট কেনা শিক্ষার্থীরা অর্ডার অ্যাক্সেস স্ট্যাটাসে পৌঁছালে স্বয়ংক্রিয়ভাবে ভর্তি হয়ে যাবে।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:324
+msgid "Create a new product"
+msgstr "নতুন প্রোডাক্ট তৈরি করুন"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:332
+msgid "Shown on the course page above the enroll button. Falls back to the featured image."
+msgstr "কোর্স পেজে ভর্তি বাটনের উপরে দেখানো হয়। না থাকলে ফিচার্ড ইমেজ দেখানো হবে।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:337
+msgid "Sequential learning"
+msgstr "ধারাবাহিক শিক্ষা"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:337
+msgid "Students must complete each lesson before the next one unlocks."
+msgstr "পরের লেসন খোলার আগে শিক্ষার্থীদের প্রতিটি লেসন শেষ করতে হবে।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:338
+#: templates/single-course.php:307
+msgid "Certificate of completion"
+msgstr "সম্পন্নতার সার্টিফিকেট"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:338
+msgid "Award a certificate when the course is 100% complete."
+msgstr "কোর্স ১০০% সম্পন্ন হলে সার্টিফিকেট প্রদান করুন।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:340
+msgid "Drip schedules are set on each lesson (\"Unlock after N days\")."
+msgstr "ড্রিপ সময়সূচি প্রতিটি লেসনে সেট করা হয় (\"N দিন পর আনলক\")।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:422
+msgid "Course & topic"
+msgstr "কোর্স ও টপিক"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:425
+msgid "— Not assigned —"
+msgstr "— নির্ধারিত নয় —"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:448
+msgid "Tip: you can also add and arrange lessons from the course's curriculum builder."
+msgstr "টিপ: কোর্সের কারিকুলাম বিল্ডার থেকেও লেসন যোগ ও সাজাতে পারেন।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:506
+msgid "Unlock after (days)"
+msgstr "আনলক হবে (দিন পর)"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:511
+msgid "Drip content: days after enrollment before this lesson opens. 0 = immediately."
+msgstr "ড্রিপ কনটেন্ট: ভর্তির কত দিন পর এই লেসন খুলবে। 0 = সাথে সাথে।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:515
+msgid "Video"
+msgstr "ভিডিও"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:519
+msgid "Video length"
+msgstr "ভিডিওর দৈর্ঘ্য"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:524
+msgid "Shown in the curriculum, e.g. 12:30."
+msgstr "কারিকুলামে দেখানো হয়, যেমন 12:30।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:529
+msgid "Free preview"
+msgstr "ফ্রি প্রিভিউ"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:529
+msgid "Anyone can watch this lesson without enrolling."
+msgstr "ভর্তি না হয়েও যে কেউ এই লেসন দেখতে পারবে।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:533
+#: templates/single-lesson.php:82
+msgid "Resources"
+msgstr "রিসোর্স"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:534
+msgid "Downloadable files shown below the lesson for enrolled students."
+msgstr "ভর্তি হওয়া শিক্ষার্থীদের জন্য লেসনের নিচে দেখানো ডাউনলোডযোগ্য ফাইল।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:537
+#: includes/admin/class-cvlms-admin.php:234
+#: includes/admin/views/settings.php:267
+msgid "Remove"
+msgstr "সরান"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:539
+msgid "Add files"
+msgstr "ফাইল যোগ করুন"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:588
+msgid "Save the quiz as a draft to start adding questions."
+msgstr "প্রশ্ন যোগ করা শুরু করতে কুইজটি ড্রাফট হিসেবে সংরক্ষণ করুন।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:607
+msgid "Show correct answers"
+msgstr "সঠিক উত্তর দেখান"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:611
+msgid "After passing or using all attempts (recommended)"
+msgstr "পাস করার পর বা সব অ্যাটেম্পট শেষ হলে (প্রস্তাবিত)"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:612
+msgid "Always, right after each attempt"
+msgstr "সবসময়, প্রতিটি অ্যাটেম্পটের পরপরই"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:613
+msgid "Never"
+msgstr "কখনো না"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:621
+msgid "Hiding answers until the last attempt prevents students from simply retrying with the right answers."
+msgstr "শেষ অ্যাটেম্পট পর্যন্ত উত্তর লুকিয়ে রাখলে শিক্ষার্থীরা শুধু সঠিক উত্তর দিয়ে আবার চেষ্টা করতে পারে না।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:625
+msgid "Passing grade (%)"
+msgstr "পাস নম্বর (%)"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:632
+msgid "Attempts allowed"
+msgstr "অনুমোদিত অ্যাটেম্পট"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:637
+msgid "0 = unlimited"
+msgstr "0 = সীমাহীন"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:640
+msgid "Time limit (minutes)"
+msgstr "সময়সীমা (মিনিট)"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:645
+msgid "0 = no limit. Enforced on the server."
+msgstr "0 = কোনো সীমা নেই। সার্ভারে প্রয়োগ করা হয়।"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:648
+msgid "Shuffle questions"
+msgstr "প্রশ্ন এলোমেলো করুন"
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:649
+msgid "Shuffle answers"
+msgstr "উত্তর এলোমেলো করুন"
+
+#: includes/admin/class-cvlms-admin.php:102
+#: includes/admin/views/dashboard.php:44
+msgid "LMS Dashboard"
+msgstr "LMS ড্যাশবোর্ড"
+
+#: includes/admin/class-cvlms-admin.php:102
+msgid "Dashboard"
+msgstr "ড্যাশবোর্ড"
+
+#: includes/admin/class-cvlms-admin.php:109
+#: includes/class-cvlms-post-types.php:170
+msgid "Course Categories"
+msgstr "কোর্স ক্যাটাগরি"
+
+#: includes/admin/class-cvlms-admin.php:109
+#: includes/class-cvlms-post-types.php:172
+#: templates/archive-courses.php:51
+msgid "Categories"
+msgstr "ক্যাটাগরি"
+
+#: includes/admin/class-cvlms-admin.php:112
+#: includes/admin/class-cvlms-admin.php:747
+#: includes/admin/class-cvlms-admin.php:780
+#: includes/admin/views/students.php:28
+#: includes/class-cvlms-account.php:605
+msgid "Students"
+msgstr "শিক্ষার্থী"
+
+#: includes/admin/class-cvlms-admin.php:113
+#: includes/admin/views/dashboard.php:98
+#: includes/admin/views/enrollments.php:26
+#: includes/admin/views/students.php:89
+#: includes/class-cvlms-account.php:588
+#: includes/class-cvlms-post-types.php:152
+msgid "Enrollments"
+msgstr "ভর্তি"
+
+#: includes/admin/class-cvlms-admin.php:114
+#: includes/admin/views/attempts.php:125
+msgid "Quiz Attempts"
+msgstr "কুইজ অ্যাটেম্পট"
+
+#: includes/admin/class-cvlms-admin.php:115
+#: includes/admin/views/qa.php:25
+msgid "Q&A"
+msgstr "প্রশ্নোত্তর"
+
+#: includes/admin/class-cvlms-admin.php:116
+#: includes/admin/views/reviews.php:29
+#: templates/single-course.php:103
+msgid "Reviews"
+msgstr "রিভিউ"
+
+#: includes/admin/class-cvlms-admin.php:117
+#: includes/admin/views/announcements.php:23
+#: includes/admin/views/settings.php:285
+#: templates/single-course.php:100
+msgid "Announcements"
+msgstr "ঘোষণা"
+
+#: includes/admin/class-cvlms-admin.php:118
+#: includes/admin/views/certificates.php:24
+#: includes/admin/views/settings.php:17
+#: includes/class-cvlms-account.php:76
+#: includes/class-cvlms-account.php:372
+#: includes/class-cvlms-privacy.php:135
+msgid "Certificates"
+msgstr "সার্টিফিকেট"
+
+#: includes/admin/class-cvlms-admin.php:119
+#: includes/admin/class-cvlms-admin.php:858
+msgid "Settings"
+msgstr "সেটিংস"
+
+#: includes/admin/class-cvlms-admin.php:195
+#: includes/class-cvlms-frontend.php:175
+msgid "Delete this permanently?"
+msgstr "এটি স্থায়ীভাবে মুছে ফেলবেন?"
+
+#: includes/admin/class-cvlms-admin.php:196
+msgid "Move this item to the trash?"
+msgstr "এই আইটেমটি ট্র্যাশে সরাবেন?"
+
+#: includes/admin/class-cvlms-admin.php:197
+#: includes/class-cvlms-frontend.php:168
+msgid "Something went wrong. Please try again."
+msgstr "কিছু একটা ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+
+#: includes/admin/class-cvlms-admin.php:198
+msgid "Saved"
+msgstr "সংরক্ষিত হয়েছে"
+
+#: includes/admin/class-cvlms-admin.php:199
+#: includes/class-cvlms-frontend.php:169
+msgid "Saving…"
+msgstr "সংরক্ষণ হচ্ছে…"
+
+#: includes/admin/class-cvlms-admin.php:200
+msgid "Topic title"
+msgstr "টপিকের শিরোনাম"
+
+#: includes/admin/class-cvlms-admin.php:201
+msgid "Lesson title"
+msgstr "লেসনের শিরোনাম"
+
+#: includes/admin/class-cvlms-admin.php:202
+msgid "Quiz title"
+msgstr "কুইজের শিরোনাম"
+
+#: includes/admin/class-cvlms-admin.php:203
+msgid "New topic"
+msgstr "নতুন টপিক"
+
+#: includes/admin/class-cvlms-admin.php:204
+#: includes/admin/class-cvlms-admin.php:211
+#: includes/class-cvlms-post-types.php:95
+msgid "Lesson"
+msgstr "লেসন"
+
+#: includes/admin/class-cvlms-admin.php:205
+#: includes/admin/class-cvlms-admin.php:212
+#: includes/admin/views/attempts.php:154
+#: includes/admin/views/student.php:137
+#: includes/class-cvlms-account.php:325
+#: includes/class-cvlms-post-types.php:125
+#: includes/class-cvlms-privacy.php:113
+#: templates/partials/curriculum-sidebar.php:54
+#: templates/single-course.php:198
+msgid "Quiz"
+msgstr "কুইজ"
+
+#: includes/admin/class-cvlms-admin.php:206
+#: includes/class-cvlms-account.php:616
+msgid "Edit"
+msgstr "সম্পাদনা"
+
+#: includes/admin/class-cvlms-admin.php:207
+msgid "Rename"
+msgstr "নাম পরিবর্তন"
+
+#: includes/admin/class-cvlms-admin.php:208
+#: includes/admin/views/announcements.php:77
+#: includes/admin/views/enrollments.php:101
+#: includes/admin/views/qa.php:87
+#: includes/admin/views/qa.php:106
+#: includes/admin/views/reviews.php:81
+#: includes/class-cvlms-account.php:455
+msgid "Delete"
+msgstr "মুছুন"
+
+#: includes/admin/class-cvlms-admin.php:209
+msgid "No lessons yet. Add a lesson or quiz."
+msgstr "এখনো কোনো লেসন নেই। একটি লেসন বা কুইজ যোগ করুন।"
+
+#: includes/admin/class-cvlms-admin.php:210
+msgid "Start by adding your first topic."
+msgstr "প্রথম টপিক যোগ করে শুরু করুন।"
+
+#: includes/admin/class-cvlms-admin.php:213
+msgid "Draft"
+msgstr "ড্রাফট"
+
+#: includes/admin/class-cvlms-admin.php:214
+#: templates/single-course.php:195
+msgid "Preview"
+msgstr "প্রিভিউ"
+
+#: includes/admin/class-cvlms-admin.php:215
+msgid "Drag to reorder"
+msgstr "ক্রম পরিবর্তনে টেনে আনুন"
+
+#: includes/admin/class-cvlms-admin.php:216
+#: includes/admin/class-cvlms-admin.php:219
+#: includes/class-cvlms-frontend.php:189
+#: includes/class-cvlms-privacy.php:163
+msgid "Question"
+msgstr "প্রশ্ন"
+
+#: includes/admin/class-cvlms-admin.php:217
+msgid "Add question"
+msgstr "প্রশ্ন যোগ করুন"
+
+#: includes/admin/class-cvlms-admin.php:218
+msgid "Edit question"
+msgstr "প্রশ্ন সম্পাদনা"
+
+#: includes/admin/class-cvlms-admin.php:220
+msgid "Description (optional)"
+msgstr "বিবরণ (ঐচ্ছিক)"
+
+#: includes/admin/class-cvlms-admin.php:221
+msgid "Explanation shown after answering (optional)"
+msgstr "উত্তরের পর দেখানো ব্যাখ্যা (ঐচ্ছিক)"
+
+#: includes/admin/class-cvlms-admin.php:222
+msgid "Type"
+msgstr "ধরন"
+
+#: includes/admin/class-cvlms-admin.php:223
+#: includes/admin/views/attempts.php:40
+msgid "Marks"
+msgstr "নম্বর"
+
+#: includes/admin/class-cvlms-admin.php:224
+#: includes/admin/views/attempts.php:58
+msgid "Answers"
+msgstr "উত্তরসমূহ"
+
+#: includes/admin/class-cvlms-admin.php:225
+msgid "Answer text"
+msgstr "উত্তরের লেখা"
+
+#: includes/admin/class-cvlms-admin.php:226
+msgid "Add answer"
+msgstr "উত্তর যোগ করুন"
+
+#: includes/admin/class-cvlms-admin.php:227
+#: includes/admin/views/attempts.php:42
+#: includes/admin/views/attempts.php:71
+#: includes/class-cvlms-frontend.php:184
+msgid "Correct"
+msgstr "সঠিক"
+
+#: includes/admin/class-cvlms-admin.php:228
+msgid "Save"
+msgstr "সংরক্ষণ"
+
+#: includes/admin/class-cvlms-admin.php:229
+#: includes/admin/views/student.php:115
+msgid "Cancel"
+msgstr "বাতিল"
+
+#: includes/admin/class-cvlms-admin.php:230
+msgid "No questions yet."
+msgstr "এখনো কোনো প্রশ্ন নেই।"
+
+#: includes/admin/class-cvlms-admin.php:231
+msgid "Save the quiz once before adding questions."
+msgstr "প্রশ্ন যোগ করার আগে কুইজটি একবার সংরক্ষণ করুন।"
+
+#: includes/admin/class-cvlms-admin.php:233
+#: includes/admin/views/enrollments.php:94
+msgid "Select"
+msgstr "নির্বাচন করুন"
+
+#: includes/admin/class-cvlms-admin.php:235
+msgid "Searching…"
+msgstr "খোঁজা হচ্ছে…"
+
+#: includes/admin/class-cvlms-admin.php:236
+msgid "No results"
+msgstr "কোনো ফলাফল নেই"
+
+#: includes/admin/class-cvlms-admin.php:237
+#: includes/admin/views/settings.php:266
+msgid "Choose image"
+msgstr "ছবি নির্বাচন করুন"
+
+#: includes/admin/class-cvlms-admin.php:238
+msgid "Choose video"
+msgstr "ভিডিও নির্বাচন করুন"
+
+#: includes/admin/class-cvlms-admin.php:239
+msgid "Choose files"
+msgstr "ফাইল নির্বাচন করুন"
+
+#: includes/admin/class-cvlms-admin.php:240
+#: includes/class-cvlms-post-types.php:78
+msgid "Topic"
+msgstr "টপিক"
+
+#: includes/admin/class-cvlms-admin.php:241
+msgid "topics"
+msgstr "টপিক"
+
+#: includes/admin/class-cvlms-admin.php:242
+msgid "lessons & quizzes"
+msgstr "লেসন ও কুইজ"
+
+#: includes/admin/class-cvlms-admin.php:243
+msgid "questions"
+msgstr "প্রশ্ন"
+
+#: includes/admin/class-cvlms-admin.php:244
+msgid "Delete this topic? Its lessons and quizzes will be moved to the trash."
+msgstr "এই টপিকটি মুছবেন? এর লেসন ও কুইজগুলো ট্র্যাশে সরানো হবে।"
+
+#: includes/admin/class-cvlms-admin.php:245
+#: includes/class-cvlms-quizzes.php:870
+msgid "True"
+msgstr "সত্য"
+
+#: includes/admin/class-cvlms-admin.php:246
+#: includes/class-cvlms-quizzes.php:874
+msgid "False"
+msgstr "মিথ্যা"
+
+#. translators: %d: number of questions
+#: includes/admin/class-cvlms-admin.php:248
+#, php-format
+msgid "%d imported question(s) use a type CartVai LMS cannot grade (short answer, open ended or fill in the blank) and are hidden from students. Recreate them as choice questions if needed."
+msgstr "%dটি ইমপোর্ট করা প্রশ্নের ধরন CartVai LMS মূল্যায়ন করতে পারে না (সংক্ষিপ্ত উত্তর, উন্মুক্ত উত্তর বা শূন্যস্থান পূরণ), তাই শিক্ষার্থীদের কাছ থেকে লুকানো আছে। প্রয়োজনে এগুলো বহুনির্বাচনী প্রশ্ন হিসেবে আবার তৈরি করুন।"
+
+#: includes/admin/class-cvlms-admin.php:263
+msgid "Sorry, you are not allowed to access this page."
+msgstr "দুঃখিত, এই পেজে প্রবেশের অনুমতি আপনার নেই।"
+
+#. translators: 1: first row, 2: last row, 3: total rows.
+#: includes/admin/class-cvlms-admin.php:352
+#, php-format
+msgid "Showing %1$s–%2$s of %3$s"
+msgstr "%3$s এর মধ্যে %1$s–%2$s দেখানো হচ্ছে"
+
+#: includes/admin/class-cvlms-admin.php:434
+#: includes/admin/views/dashboard.php:148
+msgid "All courses"
+msgstr "সব কোর্স"
+
+#: includes/admin/class-cvlms-admin.php:451
+msgid "Changes saved."
+msgstr "পরিবর্তন সংরক্ষিত হয়েছে।"
+
+#: includes/admin/class-cvlms-admin.php:452
+msgid "Student enrolled."
+msgstr "শিক্ষার্থী ভর্তি করা হয়েছে।"
+
+#: includes/admin/class-cvlms-admin.php:453
+msgid "Could not enroll the student. Check the user and course."
+msgstr "শিক্ষার্থীকে ভর্তি করা যায়নি। ইউজার ও কোর্স যাচাই করুন।"
+
+#: includes/admin/class-cvlms-admin.php:454
+msgid "Enrollment status updated."
+msgstr "ভর্তির স্ট্যাটাস আপডেট হয়েছে।"
+
+#: includes/admin/class-cvlms-admin.php:455
+msgid "Deleted."
+msgstr "মুছে ফেলা হয়েছে।"
+
+#: includes/admin/class-cvlms-admin.php:456
+msgid "Certificate issued."
+msgstr "সার্টিফিকেট প্রদান করা হয়েছে।"
+
+#: includes/admin/class-cvlms-admin.php:457
+msgid "Could not issue the certificate."
+msgstr "সার্টিফিকেট প্রদান করা যায়নি।"
+
+#: includes/admin/class-cvlms-admin.php:458
+msgid "Certificate revoked."
+msgstr "সার্টিফিকেট বাতিল করা হয়েছে।"
+
+#: includes/admin/class-cvlms-admin.php:459
+msgid "Announcement published."
+msgstr "ঘোষণা প্রকাশিত হয়েছে।"
+
+#: includes/admin/class-cvlms-admin.php:460
+msgid "Please choose a course and fill in the title and message."
+msgstr "অনুগ্রহ করে একটি কোর্স নির্বাচন করে শিরোনাম ও বার্তা লিখুন।"
+
+#: includes/admin/class-cvlms-admin.php:461
+msgid "Reply posted."
+msgstr "উত্তর পোস্ট করা হয়েছে।"
+
+#: includes/admin/class-cvlms-admin.php:462
+msgid "Progress reset."
+msgstr "প্রোগ্রেস রিসেট করা হয়েছে।"
+
+#: includes/admin/class-cvlms-admin.php:463
+msgid "Migration finished."
+msgstr "মাইগ্রেশন সম্পন্ন হয়েছে।"
+
+#: includes/admin/class-cvlms-admin.php:464
+msgid "You are not allowed to do that."
+msgstr "আপনার এটি করার অনুমতি নেই।"
+
+#: includes/admin/class-cvlms-admin.php:486
+msgid "Sorry, you are not allowed to do that."
+msgstr "দুঃখিত, আপনার এটি করার অনুমতি নেই।"
+
+#: includes/admin/class-cvlms-admin.php:746
+msgid "Content"
+msgstr "কনটেন্ট"
+
+#: includes/admin/class-cvlms-admin.php:748
+msgid "Price"
+msgstr "মূল্য"
+
+#. translators: 1: lessons, 2: quizzes.
+#: includes/admin/class-cvlms-admin.php:766
+#, php-format
+msgid "%1$d lessons · %2$d quizzes"
+msgstr "%1$dটি লেসন · %2$dটি কুইজ"
+
+#: includes/admin/class-cvlms-admin.php:824
+msgid "Instructor profile"
+msgstr "ইন্সট্রাক্টর প্রোফাইল"
+
+#: includes/admin/class-cvlms-admin.php:827
+#: includes/class-cvlms-account.php:634
+msgid "Headline"
+msgstr "শিরোনাম"
+
+#: includes/admin/class-cvlms-admin.php:831
+#: includes/class-cvlms-account.php:638
+msgid "Short bio"
+msgstr "সংক্ষিপ্ত পরিচিতি"
+
+#: includes/admin/class-cvlms-admin.php:869
+msgid "CartVai LMS found Tutor LMS courses on this site."
+msgstr "CartVai LMS এই সাইটে Tutor LMS কোর্স খুঁজে পেয়েছে।"
+
+#: includes/admin/class-cvlms-admin.php:869
+msgid "Review the migration tool"
+msgstr "মাইগ্রেশন টুল দেখুন"
+
+#: includes/admin/views/announcements.php:23
+msgid "Post updates to everyone enrolled in a course."
+msgstr "কোর্সে ভর্তি সবার কাছে আপডেট পাঠান।"
+
+#: includes/admin/views/announcements.php:28
+msgid "New announcement"
+msgstr "নতুন ঘোষণা"
+
+#: includes/admin/views/announcements.php:31
+#: includes/admin/views/certificates.php:50
+#: includes/admin/views/enrollments.php:42
+#: includes/admin/views/enrollments.php:80
+#: includes/admin/views/reviews.php:63
+#: includes/admin/views/student.php:83
+#: includes/class-cvlms-account.php:605
+#: includes/class-cvlms-post-types.php:45
+#: includes/class-cvlms-privacy.php:89
+#: includes/class-cvlms-privacy.php:139
+msgid "Course"
+msgstr "কোর্স"
+
+#: includes/admin/views/announcements.php:35
+#: includes/admin/views/settings.php:229
+msgid "Title"
+msgstr "শিরোনাম"
+
+#: includes/admin/views/announcements.php:39
+msgid "Message"
+msgstr "বার্তা"
+
+#: includes/admin/views/announcements.php:41
+msgid "Basic HTML such as links and bold text is allowed."
+msgstr "লিংক ও বোল্ড লেখার মতো সাধারণ HTML ব্যবহার করা যাবে।"
+
+#: includes/admin/views/announcements.php:45
+msgid "Also email enrolled students"
+msgstr "ভর্তি শিক্ষার্থীদের ইমেইলও পাঠান"
+
+#: includes/admin/views/announcements.php:47
+msgid "Publish announcement"
+msgstr "ঘোষণা প্রকাশ করুন"
+
+#: includes/admin/views/announcements.php:53
+msgid "Published"
+msgstr "প্রকাশিত"
+
+#: includes/admin/views/announcements.php:57
+#: includes/admin/views/attempts.php:149
+#: includes/admin/views/certificates.php:46
+#: includes/admin/views/enrollments.php:68
+#: includes/admin/views/qa.php:49
+#: includes/admin/views/reviews.php:58
+#: includes/admin/views/students.php:39
+#: templates/archive-courses.php:47
+msgid "Filter"
+msgstr "ফিল্টার"
+
+#: includes/admin/views/announcements.php:62
+msgid "No announcements yet."
+msgstr "এখনো কোনো ঘোষণা নেই।"
+
+#. translators: %s: number of emails
+#: includes/admin/views/announcements.php:75
+#, php-format
+msgid "%s emailed"
+msgstr "%s জনকে ইমেইল পাঠানো হয়েছে"
+
+#: includes/admin/views/announcements.php:77
+msgid "Delete this announcement?"
+msgstr "এই ঘোষণাটি মুছবেন?"
+
+#: includes/admin/views/attempts.php:19
+msgid "Quiz attempt"
+msgstr "কুইজ অ্যাটেম্পট"
+
+#. translators: 1: student, 2: course
+#: includes/admin/views/attempts.php:27
+#, php-format
+msgid "Attempt by %1$s · %2$s"
+msgstr "%1$s এর অ্যাটেম্পট · %2$s"
+
+#: includes/admin/views/attempts.php:31
+msgid "All attempts"
+msgstr "সব অ্যাটেম্পট"
+
+#: includes/admin/views/attempts.php:38
+#: includes/admin/views/attempts.php:154
+#: includes/admin/views/student.php:137
+#: includes/class-cvlms-account.php:328
+msgid "Result"
+msgstr "ফলাফল"
+
+#: includes/admin/views/attempts.php:38
+#: includes/admin/views/attempts.php:133
+#: includes/admin/views/attempts.php:169
+#: includes/admin/views/student.php:147
+#: includes/class-cvlms-account.php:343
+#: templates/single-quiz.php:116
+msgid "Passed"
+msgstr "পাস"
+
+#: includes/admin/views/attempts.php:38
+#: includes/admin/views/attempts.php:134
+#: includes/admin/views/attempts.php:169
+#: includes/admin/views/student.php:147
+#: includes/class-cvlms-account.php:343
+#: templates/single-quiz.php:116
+msgid "Failed"
+msgstr "ফেল"
+
+#: includes/admin/views/attempts.php:39
+#: includes/admin/views/attempts.php:154
+#: includes/admin/views/student.php:137
+#: includes/class-cvlms-account.php:327
+#: includes/class-cvlms-frontend.php:180
+#: includes/class-cvlms-privacy.php:117
+msgid "Score"
+msgstr "স্কোর"
+
+#. translators: %d: number of minutes.
+#: includes/admin/views/attempts.php:41
+#: includes/class-cvlms-frontend.php:181
+#: templates/single-quiz.php:80
+msgid "Passing grade"
+msgstr "পাস নম্বর"
+
+#: includes/admin/views/attempts.php:43
+msgid "Time taken"
+msgstr "সময় লেগেছে"
+
+#: includes/admin/views/attempts.php:59
+msgid "Override a grade if an answer was marked incorrectly."
+msgstr "কোনো উত্তর ভুলভাবে মূল্যায়ন হলে নম্বর পরিবর্তন করুন।"
+
+#: includes/admin/views/attempts.php:67
+msgid "Answer:"
+msgstr "উত্তর:"
+
+#: includes/admin/views/attempts.php:68
+msgid "Correct:"
+msgstr "সঠিক:"
+
+#: includes/admin/views/attempts.php:71
+#: includes/class-cvlms-frontend.php:185
+msgid "Incorrect"
+msgstr "ভুল"
+
+#: includes/admin/views/attempts.php:74
+msgid "Mark incorrect"
+msgstr "ভুল হিসেবে চিহ্নিত করুন"
+
+#: includes/admin/views/attempts.php:74
+msgid "Mark correct"
+msgstr "সঠিক হিসেবে চিহ্নিত করুন"
+
+#: includes/admin/views/attempts.php:86
+msgid "Submitted"
+msgstr "জমা দেওয়া হয়েছে"
+
+#: includes/admin/views/attempts.php:87
+#: templates/single-quiz.php:79
+msgid "Time limit"
+msgstr "সময়সীমা"
+
+#: includes/admin/views/attempts.php:88
+msgid "Attempts by student"
+msgstr "শিক্ষার্থীর অ্যাটেম্পট"
+
+#: includes/admin/views/attempts.php:94
+msgid "Feedback for the student"
+msgstr "শিক্ষার্থীর জন্য মতামত"
+
+#: includes/admin/views/attempts.php:97
+msgid "Delete this attempt permanently?"
+msgstr "এই অ্যাটেম্পটটি স্থায়ীভাবে মুছবেন?"
+
+#: includes/admin/views/attempts.php:97
+msgid "Delete attempt"
+msgstr "অ্যাটেম্পট মুছুন"
+
+#: includes/admin/views/attempts.php:98
+msgid "Save feedback"
+msgstr "মতামত সংরক্ষণ করুন"
+
+#: includes/admin/views/attempts.php:125
+msgid "Review submissions, adjust grades and leave feedback."
+msgstr "জমা দেওয়া উত্তর দেখুন, নম্বর সংশোধন করুন ও মতামত দিন।"
+
+#: includes/admin/views/attempts.php:132
+#: includes/admin/views/enrollments.php:53
+#: includes/admin/views/qa.php:35
+#: includes/admin/views/reviews.php:36
+#: includes/class-cvlms-account.php:201
+#: templates/archive-courses.php:52
+msgid "All"
+msgstr "সব"
+
+#: includes/admin/views/attempts.php:147
+#: includes/admin/views/certificates.php:44
+#: includes/admin/views/enrollments.php:66
+#: includes/admin/views/reviews.php:56
+msgid "Search"
+msgstr "খুঁজুন"
+
+#: includes/admin/views/attempts.php:148
+msgid "Student or quiz…"
+msgstr "শিক্ষার্থী বা কুইজ…"
+
+#: includes/admin/views/attempts.php:154
+#: includes/admin/views/certificates.php:50
+#: includes/admin/views/enrollments.php:38
+#: includes/admin/views/enrollments.php:79
+#: includes/admin/views/reviews.php:63
+#: includes/admin/views/student.php:25
+#: includes/admin/views/students.php:56
+#: includes/admin/views/students.php:89
+#: includes/class-cvlms-account.php:415
+#: includes/class-cvlms-certificates.php:350
+msgid "Student"
+msgstr "শিক্ষার্থী"
+
+#: includes/admin/views/attempts.php:154
+#: includes/admin/views/enrollments.php:83
+#: includes/admin/views/student.php:137
+#: includes/class-cvlms-account.php:326
+#: includes/class-cvlms-privacy.php:121
+msgid "Date"
+msgstr "তারিখ"
+
+#: includes/admin/views/attempts.php:157
+msgid "No quiz attempts found."
+msgstr "কোনো কুইজ অ্যাটেম্পট পাওয়া যায়নি।"
+
+#: includes/admin/views/attempts.php:171
+msgid "Reviewed"
+msgstr "পর্যালোচিত"
+
+#: includes/admin/views/attempts.php:175
+#: includes/admin/views/reviews.php:63
+#: includes/admin/views/student.php:149
+msgid "Review"
+msgstr "রিভিউ"
+
+#: includes/admin/views/certificates.php:25
+msgid "Certificates earned by students. Each one has a public verification ID."
+msgstr "শিক্ষার্থীদের অর্জিত সার্টিফিকেট। প্রতিটির একটি পাবলিক যাচাই আইডি আছে।"
+
+#: includes/admin/views/certificates.php:29
+msgid "Design settings"
+msgstr "ডিজাইন সেটিংস"
+
+#: includes/admin/views/certificates.php:37
+msgid "Certificates are disabled in Settings. Existing certificates stay valid."
+msgstr "সেটিংসে সার্টিফিকেট বন্ধ আছে। আগের সার্টিফিকেটগুলো বৈধ থাকবে।"
+
+#: includes/admin/views/certificates.php:45
+msgid "ID, student or course…"
+msgstr "আইডি, শিক্ষার্থী বা কোর্স…"
+
+#: includes/admin/views/certificates.php:50
+#: includes/class-cvlms-certificates.php:376
+#: includes/class-cvlms-privacy.php:143
+msgid "Verification ID"
+msgstr "যাচাই আইডি"
+
+#: includes/admin/views/certificates.php:50
+msgid "Issued"
+msgstr "প্রদান করা হয়েছে"
+
+#: includes/admin/views/certificates.php:53
+msgid "No certificates issued yet."
+msgstr "এখনো কোনো সার্টিফিকেট প্রদান করা হয়নি।"
+
+#: includes/admin/views/certificates.php:62
+#: includes/admin/views/students.php:74
+#: includes/admin/views/students.php:101
+msgid "View"
+msgstr "দেখুন"
+
+#: includes/admin/views/certificates.php:63
+msgid "Revoke this certificate? The verification ID will stop working."
+msgstr "এই সার্টিফিকেট বাতিল করবেন? যাচাই আইডি আর কাজ করবে না।"
+
+#: includes/admin/views/certificates.php:63
+msgid "Revoke"
+msgstr "বাতিল করুন"
+
+#: includes/admin/views/dashboard.php:28
+msgid "View catalog"
+msgstr "ক্যাটালগ দেখুন"
+
+#: includes/admin/views/dashboard.php:36
+msgid "New course"
+msgstr "নতুন কোর্স"
+
+#: includes/admin/views/dashboard.php:45
+msgid "An overview of your courses, students and learning activity."
+msgstr "আপনার কোর্স, শিক্ষার্থী ও শেখার কার্যক্রমের সারসংক্ষেপ।"
+
+#: includes/admin/views/dashboard.php:45
+msgid "An overview of your own courses and students."
+msgstr "আপনার নিজের কোর্স ও শিক্ষার্থীদের সারসংক্ষেপ।"
+
+#: includes/admin/views/dashboard.php:51
+msgid "Active students"
+msgstr "সক্রিয় শিক্ষার্থী"
+
+#. translators: %s: number of learners
+#: includes/admin/views/dashboard.php:51
+#, php-format
+msgid "%s active in last 7 days"
+msgstr "গত ৭ দিনে %s জন সক্রিয়"
+
+#. translators: %s: number of learners
+#: includes/admin/views/dashboard.php:52
+msgid "New enrollments"
+msgstr "নতুন ভর্তি"
+
+#. translators: %s: percent change
+#: includes/admin/views/dashboard.php:52
+#, php-format
+msgid "%s vs previous 30 days"
+msgstr "আগের ৩০ দিনের তুলনায় %s"
+
+#. translators: %s: percent change
+#: includes/admin/views/dashboard.php:53
+msgid "Published courses"
+msgstr "প্রকাশিত কোর্স"
+
+#. translators: %s: percent change
+#: includes/admin/views/dashboard.php:53
+msgid "Live in your catalog"
+msgstr "আপনার ক্যাটালগে লাইভ"
+
+#: includes/admin/views/dashboard.php:54
+msgid "Certificates issued"
+msgstr "প্রদত্ত সার্টিফিকেট"
+
+#. translators: %s: pass rate
+#: includes/admin/views/dashboard.php:54
+#, php-format
+msgid "%s quiz pass rate"
+msgstr "কুইজে পাসের হার %s"
+
+#. translators: %s: number of questions.
+#: includes/admin/views/dashboard.php:79
+#, php-format
+msgid "%s question waiting for an answer"
+msgid_plural "%s questions waiting for an answer"
+msgstr[0] "%sটি প্রশ্ন উত্তরের অপেক্ষায়"
+msgstr[1] "%sটি প্রশ্ন উত্তরের অপেক্ষায়"
+
+#. translators: %s: number of reviews.
+#: includes/admin/views/dashboard.php:88
+#, php-format
+msgid "%s review pending approval"
+msgid_plural "%s reviews pending approval"
+msgstr[0] "%sটি রিভিউ অনুমোদনের অপেক্ষায়"
+msgstr[1] "%sটি রিভিউ অনুমোদনের অপেক্ষায়"
+
+#: includes/admin/views/dashboard.php:99
+msgid "New enrollments per day, last 30 days"
+msgstr "প্রতিদিনের নতুন ভর্তি, গত ৩০ দিন"
+
+#. translators: %s: total
+#: includes/admin/views/dashboard.php:101
+#, php-format
+msgid "Total: %s"
+msgstr "মোট: %s"
+
+#: includes/admin/views/dashboard.php:119
+msgid "Enrollments per day"
+msgstr "প্রতিদিনের ভর্তি"
+
+#: includes/admin/views/dashboard.php:147
+msgid "Top courses"
+msgstr "শীর্ষ কোর্স"
+
+#: includes/admin/views/dashboard.php:152
+msgid "No published courses yet."
+msgstr "এখনো কোনো কোর্স প্রকাশিত হয়নি।"
+
+#. translators: %s: number of students.
+#: includes/admin/views/dashboard.php:168
+#: templates/single-course.php:77
+#, php-format
+msgid "%s student"
+msgid_plural "%s students"
+msgstr[0] "%s জন শিক্ষার্থী"
+msgstr[1] "%s জন শিক্ষার্থী"
+
+#: includes/admin/views/dashboard.php:180
+msgid "Recent activity"
+msgstr "সাম্প্রতিক কার্যক্রম"
+
+#: includes/admin/views/dashboard.php:184
+msgid "No activity yet."
+msgstr "এখনো কোনো কার্যক্রম নেই।"
+
+#: includes/admin/views/dashboard.php:188
+msgid "enrolled in"
+msgstr "ভর্তি হয়েছেন"
+
+#: includes/admin/views/dashboard.php:189
+msgid "passed"
+msgstr "পাস করেছেন"
+
+#: includes/admin/views/dashboard.php:190
+msgid "failed"
+msgstr "ফেল করেছেন"
+
+#: includes/admin/views/dashboard.php:191
+msgid "earned a certificate for"
+msgstr "সার্টিফিকেট অর্জন করেছেন"
+
+#. translators: %s: human time difference.
+#: includes/admin/views/dashboard.php:206
+#, php-format
+msgid "%s ago"
+msgstr "%s আগে"
+
+#: includes/admin/views/enrollments.php:26
+msgid "Manage who has access to which course."
+msgstr "কে কোন কোর্সে অ্যাক্সেস পাবে তা পরিচালনা করুন।"
+
+#: includes/admin/views/enrollments.php:31
+msgid "Enroll a student manually"
+msgstr "শিক্ষার্থীকে ম্যানুয়ালি ভর্তি করুন"
+
+#: includes/admin/views/enrollments.php:32
+msgid "Use a user ID, username or email address of an existing account."
+msgstr "বিদ্যমান অ্যাকাউন্টের ইউজার আইডি, ইউজারনেম বা ইমেইল ঠিকানা ব্যবহার করুন।"
+
+#: includes/admin/views/enrollments.php:45
+#: includes/admin/views/student.php:73
+msgid "Enroll"
+msgstr "ভর্তি করুন"
+
+#: includes/admin/views/enrollments.php:67
+msgid "Search student or course…"
+msgstr "শিক্ষার্থী বা কোর্স খুঁজুন…"
+
+#: includes/admin/views/enrollments.php:78
+msgid "Select all"
+msgstr "সব নির্বাচন করুন"
+
+#: includes/admin/views/enrollments.php:81
+#: includes/admin/views/reviews.php:63
+#: includes/admin/views/student.php:83
+#: includes/admin/views/students.php:56
+#: includes/class-cvlms-account.php:605
+msgid "Status"
+msgstr "স্ট্যাটাস"
+
+#: includes/admin/views/enrollments.php:82
+msgid "Order"
+msgstr "অর্ডার"
+
+#: includes/admin/views/enrollments.php:89
+msgid "No enrollments found."
+msgstr "কোনো ভর্তি পাওয়া যায়নি।"
+
+#: includes/admin/views/enrollments.php:98
+msgid "Manual"
+msgstr "ম্যানুয়াল"
+
+#: includes/admin/views/enrollments.php:101
+msgid "Delete this enrollment permanently?"
+msgstr "এই ভর্তিটি স্থায়ীভাবে মুছবেন?"
+
+#: includes/admin/views/enrollments.php:109
+msgid "Change status to"
+msgstr "স্ট্যাটাস পরিবর্তন করুন"
+
+#. translators: %s: status
+#: includes/admin/views/enrollments.php:112
+#, php-format
+msgid "Set to: %s"
+msgstr "সেট করুন: %s"
+
+#: includes/admin/views/enrollments.php:115
+msgid "Apply to selected"
+msgstr "নির্বাচিতগুলোতে প্রয়োগ করুন"
+
+#: includes/admin/views/qa.php:25
+msgid "Answer questions students ask inside lessons."
+msgstr "লেসনের ভেতরে শিক্ষার্থীদের প্রশ্নের উত্তর দিন।"
+
+#: includes/admin/views/qa.php:28
+msgid "Q&A is turned off in Settings, so students cannot ask new questions."
+msgstr "সেটিংসে প্রশ্নোত্তর বন্ধ আছে, তাই শিক্ষার্থীরা নতুন প্রশ্ন করতে পারবে না।"
+
+#: includes/admin/views/qa.php:36
+#: includes/admin/views/qa.php:77
+msgid "Unanswered"
+msgstr "উত্তরহীন"
+
+#: includes/admin/views/qa.php:37
+#: includes/admin/views/qa.php:77
+#: includes/class-cvlms-account.php:424
+msgid "Open"
+msgstr "খোলা"
+
+#: includes/admin/views/qa.php:38
+#: includes/admin/views/qa.php:77
+#: includes/class-cvlms-account.php:424
+msgid "Resolved"
+msgstr "সমাধানকৃত"
+
+#: includes/admin/views/qa.php:56
+msgid "No questions here. Nice work!"
+msgstr "এখানে কোনো প্রশ্ন নেই। দারুণ!"
+
+#: includes/admin/views/qa.php:87
+msgid "Delete this reply?"
+msgstr "এই উত্তরটি মুছবেন?"
+
+#: includes/admin/views/qa.php:98
+#: includes/admin/views/qa.php:107
+#: includes/class-cvlms-account.php:450
+msgid "Reply"
+msgstr "উত্তর দিন"
+
+#: includes/admin/views/qa.php:99
+msgid "Write your answer…"
+msgstr "আপনার উত্তর লিখুন…"
+
+#: includes/admin/views/qa.php:102
+msgid "Mark as resolved"
+msgstr "সমাধানকৃত হিসেবে চিহ্নিত করুন"
+
+#: includes/admin/views/qa.php:105
+#: includes/class-cvlms-account.php:452
+msgid "Reopen"
+msgstr "আবার খুলুন"
+
+#: includes/admin/views/qa.php:105
+msgid "Resolve"
+msgstr "সমাধান করুন"
+
+#: includes/admin/views/qa.php:106
+msgid "Delete this question and all replies?"
+msgstr "এই প্রশ্ন ও এর সব উত্তর মুছবেন?"
+
+#: includes/admin/views/reviews.php:29
+msgid "Approve, hide or remove course reviews."
+msgstr "কোর্স রিভিউ অনুমোদন, লুকানো বা মুছে ফেলুন।"
+
+#: includes/admin/views/reviews.php:37
+#: includes/admin/views/reviews.php:78
+msgid "Approved"
+msgstr "অনুমোদিত"
+
+#: includes/admin/views/reviews.php:38
+#: includes/admin/views/reviews.php:78
+#: includes/class-cvlms-post-types.php:238
+msgid "Pending"
+msgstr "অপেক্ষমাণ"
+
+#: includes/admin/views/reviews.php:49
+#: includes/class-cvlms-account.php:605
+msgid "Rating"
+msgstr "রেটিং"
+
+#: includes/admin/views/reviews.php:51
+msgid "Any rating"
+msgstr "যেকোনো রেটিং"
+
+#: includes/admin/views/reviews.php:57
+msgid "Search…"
+msgstr "খুঁজুন…"
+
+#: includes/admin/views/reviews.php:66
+msgid "No reviews found."
+msgstr "কোনো রিভিউ পাওয়া যায়নি।"
+
+#: includes/admin/views/reviews.php:80
+msgid "Unapprove"
+msgstr "অনুমোদন বাতিল"
+
+#: includes/admin/views/reviews.php:80
+msgid "Approve"
+msgstr "অনুমোদন করুন"
+
+#: includes/admin/views/reviews.php:81
+msgid "Delete this review permanently?"
+msgstr "এই রিভিউটি স্থায়ীভাবে মুছবেন?"
+
+#: includes/admin/views/settings.php:15
+msgid "Learning"
+msgstr "শেখা"
+
+#: includes/admin/views/settings.php:16
+msgid "Video player"
+msgstr "ভিডিও প্লেয়ার"
+
+#: includes/admin/views/settings.php:18
+msgid "Emails"
+msgstr "ইমেইল"
+
+#: includes/admin/views/settings.php:19
+msgid "Tools"
+msgstr "টুলস"
+
+#: includes/admin/views/settings.php:72
+msgid "LMS Settings"
+msgstr "LMS সেটিংস"
+
+#: includes/admin/views/settings.php:72
+msgid "Configure enrollment, learning rules, the player, certificates and emails."
+msgstr "ভর্তি, শেখার নিয়ম, প্লেয়ার, সার্টিফিকেট ও ইমেইল কনফিগার করুন।"
+
+#: includes/admin/views/settings.php:75
+msgid "Settings sections"
+msgstr "সেটিংস বিভাগ"
+
+#: includes/admin/views/settings.php:92
+msgid "Import from Tutor LMS"
+msgstr "Tutor LMS থেকে ইমপোর্ট"
+
+#: includes/admin/views/settings.php:93
+msgid "Moves courses, topics, lessons, quizzes, enrollments, attempts, ratings, Q&A and lesson progress into CartVai LMS. Post IDs and URLs are kept."
+msgstr "কোর্স, টপিক, লেসন, কুইজ, ভর্তি, অ্যাটেম্পট, রেটিং, প্রশ্নোত্তর ও লেসনের প্রোগ্রেস CartVai LMS-এ নিয়ে আসে। পোস্ট আইডি ও URL একই থাকে।"
+
+#. translators: %s: date
+#: includes/admin/views/settings.php:100
+#, php-format
+msgid "Last migration ran on %s."
+msgstr "সর্বশেষ মাইগ্রেশন হয়েছে %s তারিখে।"
+
+#: includes/admin/views/settings.php:115
+msgid "The migration changes post types and meta keys in place. Tutor LMS will no longer see these courses afterwards. Make a full database backup first."
+msgstr "মাইগ্রেশন পোস্ট টাইপ ও মেটা কী সরাসরি পরিবর্তন করে। এরপর Tutor LMS এই কোর্সগুলো আর দেখতে পাবে না। আগে পুরো ডাটাবেসের ব্যাকআপ নিন।"
+
+#: includes/admin/views/settings.php:117
+msgid "I have a recent backup of this site."
+msgstr "এই সাইটের সাম্প্রতিক একটি ব্যাকআপ আমার কাছে আছে।"
+
+#: includes/admin/views/settings.php:118
+msgid "Run migration"
+msgstr "মাইগ্রেশন চালান"
+
+#: includes/admin/views/settings.php:121
+msgid "No Tutor LMS data was found on this site."
+msgstr "এই সাইটে কোনো Tutor LMS ডেটা পাওয়া যায়নি।"
+
+#: includes/admin/views/settings.php:127
+msgid "Shortcodes"
+msgstr "শর্টকোড"
+
+#: includes/admin/views/settings.php:133
+msgid "Course grid. Optional: category=\"slug\", orderby=\"title\"."
+msgstr "কোর্স গ্রিড। ঐচ্ছিক: category=\"slug\", orderby=\"title\"।"
+
+#: includes/admin/views/settings.php:134
+msgid "The logged-in student's courses with progress."
+msgstr "লগ ইন করা শিক্ষার্থীর কোর্স ও প্রোগ্রেস।"
+
+#: includes/admin/views/settings.php:135
+msgid "Login / register form."
+msgstr "লগইন / রেজিস্ট্রেশন ফর্ম।"
+
+#: includes/admin/views/settings.php:136
+msgid "Public instructor profile with their courses."
+msgstr "ইন্সট্রাক্টরের পাবলিক প্রোফাইল ও তাঁর কোর্সসমূহ।"
+
+#: includes/admin/views/settings.php:137
+msgid "Certificate verification form."
+msgstr "সার্টিফিকেট যাচাই ফর্ম।"
+
+#: includes/admin/views/settings.php:138
+msgid "Stand-alone video player."
+msgstr "আলাদা ভিডিও প্লেয়ার।"
+
+#: includes/admin/views/settings.php:158
+msgid "Confirmed"
+msgstr "নিশ্চিত"
+
+#: includes/admin/views/settings.php:159
+msgid "Processing"
+msgstr "প্রসেসিং"
+
+#: includes/admin/views/settings.php:160
+msgid "Delivered"
+msgstr "ডেলিভারড"
+
+#: includes/admin/views/settings.php:163
+msgid "Grant access when an order is"
+msgstr "অর্ডার যখন এই অবস্থায় থাকবে তখন অ্যাক্সেস দিন"
+
+#: includes/admin/views/settings.php:165
+msgid "Students get course access as soon as their CartVai order reaches one of these statuses. Cancelled, returned and refunded orders remove access."
+msgstr "CartVai অর্ডার এই স্ট্যাটাসগুলোর কোনো একটিতে পৌঁছালেই শিক্ষার্থী কোর্স অ্যাক্সেস পাবে। বাতিল, ফেরত ও রিফান্ড হওয়া অর্ডারে অ্যাক্সেস সরিয়ে নেওয়া হয়।"
+
+#: includes/admin/views/settings.php:176
+#: includes/class-cvlms-account.php:77
+#: includes/class-cvlms-account.php:481
+msgid "Course Q&A"
+msgstr "কোর্স প্রশ্নোত্তর"
+
+#: includes/admin/views/settings.php:176
+msgid "Let enrolled students ask questions inside lessons."
+msgstr "ভর্তি হওয়া শিক্ষার্থীদের লেসনের ভেতরে প্রশ্ন করতে দিন।"
+
+#: includes/admin/views/settings.php:177
+msgid "Course reviews"
+msgstr "কোর্স রিভিউ"
+
+#: includes/admin/views/settings.php:177
+msgid "Let enrolled students rate and review courses."
+msgstr "ভর্তি হওয়া শিক্ষার্থীদের কোর্সে রেটিং ও রিভিউ দিতে দিন।"
+
+#: includes/admin/views/settings.php:178
+msgid "Hold reviews for approval"
+msgstr "রিভিউ অনুমোদনের জন্য রাখুন"
+
+#: includes/admin/views/settings.php:178
+msgid "New and edited reviews stay hidden until approved."
+msgstr "নতুন ও সম্পাদিত রিভিউ অনুমোদন না হওয়া পর্যন্ত লুকানো থাকবে।"
+
+#: includes/admin/views/settings.php:179
+msgid "Delete all data on uninstall"
+msgstr "আনইনস্টলে সব ডেটা মুছুন"
+
+#: includes/admin/views/settings.php:179
+msgid "Removes courses, enrollments, progress, quizzes and settings when the plugin is deleted. This cannot be undone."
+msgstr "প্লাগইন মুছে ফেললে কোর্স, ভর্তি, প্রোগ্রেস, কুইজ ও সেটিংস মুছে যাবে। এটি আর ফেরানো যাবে না।"
+
+#: includes/admin/views/settings.php:184
+msgid "Auto-complete lessons at"
+msgstr "লেসন স্বয়ংক্রিয়ভাবে সম্পন্ন হবে"
+
+#: includes/admin/views/settings.php:186
+msgid "Mark a video lesson complete after the student has watched this share of it. Set 0 to require the \"Mark as complete\" button."
+msgstr "শিক্ষার্থী ভিডিওর এই অংশ দেখলে লেসনটি সম্পন্ন হিসেবে চিহ্নিত হবে। \"সম্পন্ন হিসেবে চিহ্নিত করুন\" বাটন বাধ্যতামূলক করতে 0 দিন।"
+
+#: includes/admin/views/settings.php:191
+msgid "Quizzes must be passed"
+msgstr "কুইজে পাস করতে হবে"
+
+#: includes/admin/views/settings.php:191
+msgid "A quiz only counts as completed once the student reaches the passing grade."
+msgstr "শিক্ষার্থী পাস নম্বর পেলেই কেবল কুইজটি সম্পন্ন হিসেবে গণ্য হবে।"
+
+#: includes/admin/views/settings.php:193
+msgid "Sequential learning and drip schedules are set per course and per lesson in the course editor."
+msgstr "ধারাবাহিক শিক্ষা ও ড্রিপ সময়সূচি কোর্স এডিটরে প্রতিটি কোর্স ও লেসনে সেট করা হয়।"
+
+#: includes/admin/views/settings.php:196
+msgid "Custom YouTube controls"
+msgstr "কাস্টম YouTube কন্ট্রোল"
+
+#: includes/admin/views/settings.php:196
+msgid "Use the CartVai control bar and hide YouTube's title bar, share buttons and end-screen suggestions as far as YouTube allows."
+msgstr "CartVai কন্ট্রোল বার ব্যবহার করুন এবং YouTube যতটুকু অনুমতি দেয় ততটুকু টাইটেল বার, শেয়ার বাটন ও শেষের সাজেশন লুকান।"
+
+#: includes/admin/views/settings.php:197
+msgid "Playback speed menu"
+msgstr "প্লেব্যাক স্পিড মেনু"
+
+#: includes/admin/views/settings.php:197
+msgid "Show 0.5×–2× speed options."
+msgstr "0.5×–2× স্পিড অপশন দেখান।"
+
+#: includes/admin/views/settings.php:198
+msgid "Discourage downloads"
+msgstr "ডাউনলোড নিরুৎসাহিত করুন"
+
+#: includes/admin/views/settings.php:198
+msgid "Hide the download button and right-click menu on self-hosted videos."
+msgstr "নিজস্ব হোস্ট করা ভিডিওতে ডাউনলোড বাটন ও রাইট-ক্লিক মেনু লুকান।"
+
+#: includes/admin/views/settings.php:202
+msgid "YouTube videos are embedded from youtube-nocookie.com. YouTube's terms do not allow removing its branding entirely, so a small YouTube watermark can still appear briefly when a video starts. For full control, upload videos to your media library or use a private video host."
+msgstr "YouTube ভিডিও youtube-nocookie.com থেকে এমবেড করা হয়। YouTube-এর শর্তাবলি অনুযায়ী এর ব্র্যান্ডিং সম্পূর্ণ সরানো যায় না, তাই ভিডিও শুরুর সময় ছোট একটি YouTube ওয়াটারমার্ক কিছুক্ষণ দেখা যেতে পারে। সম্পূর্ণ নিয়ন্ত্রণের জন্য ভিডিও আপনার মিডিয়া লাইব্রেরিতে আপলোড করুন বা প্রাইভেট ভিডিও হোস্ট ব্যবহার করুন।"
+
+#: includes/admin/views/settings.php:206
+msgid "Enable certificates"
+msgstr "সার্টিফিকেট চালু করুন"
+
+#: includes/admin/views/settings.php:206
+msgid "Students who complete 100% of a course can get a certificate."
+msgstr "কোর্স ১০০% সম্পন্ন করা শিক্ষার্থীরা সার্টিফিকেট পেতে পারে।"
+
+#: includes/admin/views/settings.php:207
+msgid "Issue automatically"
+msgstr "স্বয়ংক্রিয়ভাবে প্রদান করুন"
+
+#: includes/admin/views/settings.php:207
+msgid "Create the certificate the moment a student finishes the course."
+msgstr "শিক্ষার্থী কোর্স শেষ করার সাথে সাথে সার্টিফিকেট তৈরি করুন।"
+
+#: includes/admin/views/settings.php:209
+msgid "Template"
+msgstr "টেমপ্লেট"
+
+#: includes/admin/views/settings.php:214
+msgid "Classic"
+msgstr "ক্লাসিক"
+
+#: includes/admin/views/settings.php:215
+msgid "Modern"
+msgstr "মডার্ন"
+
+#: includes/admin/views/settings.php:216
+msgid "Minimal"
+msgstr "মিনিমাল"
+
+#: includes/admin/views/settings.php:233
+#: includes/class-cvlms-settings.php:122
+msgid "Certificate of Completion"
+msgstr "সম্পন্নতার সার্টিফিকেট"
+
+#: includes/admin/views/settings.php:237
+msgid "Body text"
+msgstr "মূল লেখা"
+
+#: includes/admin/views/settings.php:239
+msgid "Shown between the student name and the course title. Placeholders: {student}, {course}, {date}, {site}."
+msgstr "শিক্ষার্থীর নাম ও কোর্সের শিরোনামের মাঝে দেখানো হয়। প্লেসহোল্ডার: {student}, {course}, {date}, {site}।"
+
+#: includes/admin/views/settings.php:241
+#: includes/class-cvlms-settings.php:130
+msgid "has successfully completed the course"
+msgstr "সফলভাবে কোর্সটি সম্পন্ন করেছেন"
+
+#: includes/admin/views/settings.php:245
+msgid "Accent colour"
+msgstr "অ্যাকসেন্ট রং"
+
+#: includes/admin/views/settings.php:253
+msgid "Logo"
+msgstr "লোগো"
+
+#: includes/admin/views/settings.php:254
+msgid "Signature image"
+msgstr "স্বাক্ষরের ছবি"
+
+#: includes/admin/views/settings.php:273
+msgid "Signer"
+msgstr "স্বাক্ষরকারী"
+
+#: includes/admin/views/settings.php:275
+msgid "Leave empty to use the course instructor's name."
+msgstr "কোর্স ইন্সট্রাক্টরের নাম ব্যবহার করতে খালি রাখুন।"
+
+#: includes/admin/views/settings.php:277
+msgid "Name"
+msgstr "নাম"
+
+#: includes/admin/views/settings.php:277
+msgid "Signer title"
+msgstr "স্বাক্ষরকারীর পদবি"
+
+#: includes/admin/views/settings.php:277
+#: includes/class-cvlms-account.php:437
+#: includes/class-cvlms-certificates.php:346
+msgid "Instructor"
+msgstr "ইন্সট্রাক্টর"
+
+#: includes/admin/views/settings.php:283
+msgid "Enrollment confirmation"
+msgstr "ভর্তির নিশ্চিতকরণ"
+
+#: includes/admin/views/settings.php:283
+msgid "Email students when they get access to a course."
+msgstr "শিক্ষার্থীরা কোর্সে অ্যাক্সেস পেলে ইমেইল পাঠান।"
+
+#: includes/admin/views/settings.php:284
+msgid "Certificate earned"
+msgstr "সার্টিফিকেট অর্জিত"
+
+#: includes/admin/views/settings.php:284
+msgid "Email students a link to their new certificate."
+msgstr "শিক্ষার্থীদের নতুন সার্টিফিকেটের লিংক ইমেইলে পাঠান।"
+
+#: includes/admin/views/settings.php:285
+msgid "Allow announcements to be emailed to enrolled students (sent in small batches)."
+msgstr "ভর্তি হওয়া শিক্ষার্থীদের কাছে ঘোষণা ইমেইল করার অনুমতি দিন (ছোট ছোট ব্যাচে পাঠানো হয়)।"
+
+#: includes/admin/views/settings.php:287
+msgid "Emails are sent with wp_mail() using your site name and the certificate accent colour. Use an SMTP plugin for reliable delivery."
+msgstr "ইমেইল wp_mail() দিয়ে আপনার সাইটের নাম ও সার্টিফিকেটের অ্যাকসেন্ট রং ব্যবহার করে পাঠানো হয়। নির্ভরযোগ্য ডেলিভারির জন্য একটি SMTP প্লাগইন ব্যবহার করুন।"
+
+#: includes/admin/views/settings.php:291
+msgid "Save changes"
+msgstr "পরিবর্তন সংরক্ষণ করুন"
+
+#: includes/admin/views/student.php:26
+msgid "Student not found."
+msgstr "শিক্ষার্থী পাওয়া যায়নি।"
+
+#: includes/admin/views/student.php:41
+msgid "All students"
+msgstr "সব শিক্ষার্থী"
+
+#: includes/admin/views/student.php:48
+msgid "Edit user"
+msgstr "ইউজার সম্পাদনা"
+
+#: includes/admin/views/student.php:54
+msgid "Student profile and learning progress"
+msgstr "শিক্ষার্থীর প্রোফাইল ও শেখার অগ্রগতি"
+
+#. translators: %s: date
+#: includes/admin/views/student.php:61
+#, php-format
+msgid "Member since %s"
+msgstr "সদস্য হয়েছেন %s"
+
+#: includes/admin/views/student.php:63
+#: includes/admin/views/student.php:80
+#: includes/class-cvlms-account.php:587
+#: includes/class-cvlms-post-types.php:44
+#: includes/class-cvlms-post-types.php:54
+#: includes/class-cvlms-post-types.php:55
+#: templates/archive-courses.php:30
+msgid "Courses"
+msgstr "কোর্সসমূহ"
+
+#: includes/admin/views/student.php:64
+#: includes/class-cvlms-privacy.php:109
+msgid "Quiz attempts"
+msgstr "কুইজ অ্যাটেম্পট"
+
+#: includes/admin/views/student.php:70
+msgid "Enroll in another course"
+msgstr "অন্য কোর্সে ভর্তি করুন"
+
+#: includes/admin/views/student.php:83
+#: includes/admin/views/students.php:56
+#: includes/class-cvlms-privacy.php:93
+msgid "Progress"
+msgstr "অগ্রগতি"
+
+#: includes/admin/views/student.php:83
+msgid "Certificate"
+msgstr "সার্টিফিকেট"
+
+#. translators: %s: date
+#: includes/admin/views/student.php:94
+#, php-format
+msgid "Enrolled %s"
+msgstr "ভর্তি %s"
+
+#: includes/admin/views/student.php:107
+msgid "Issue"
+msgstr "প্রদান করুন"
+
+#: includes/admin/views/student.php:117
+msgid "Activate"
+msgstr "সক্রিয় করুন"
+
+#: includes/admin/views/student.php:119
+msgid "Reset all progress for this course?"
+msgstr "এই কোর্সের সব অগ্রগতি রিসেট করবেন?"
+
+#: includes/admin/views/student.php:119
+msgid "Reset progress"
+msgstr "অগ্রগতি রিসেট"
+
+#: includes/admin/views/student.php:132
+msgid "Recent quiz attempts"
+msgstr "সাম্প্রতিক কুইজ অ্যাটেম্পট"
+
+#: includes/admin/views/student.php:133
+msgid "View all"
+msgstr "সব দেখুন"
+
+#: includes/admin/views/student.php:140
+msgid "No quiz attempts yet."
+msgstr "এখনো কোনো কুইজ অ্যাটেম্পট নেই।"
+
+#. translators: %s: course title
+#: includes/admin/views/students.php:29
+#, php-format
+msgid "Students enrolled in %s"
+msgstr "%s কোর্সে ভর্তি শিক্ষার্থী"
+
+#. translators: %s: course title
+#: includes/admin/views/students.php:29
+msgid "Everyone enrolled in your courses."
+msgstr "আপনার কোর্সে ভর্তি সবাই।"
+
+#: includes/admin/views/students.php:37
+msgid "Search students"
+msgstr "শিক্ষার্থী খুঁজুন"
+
+#: includes/admin/views/students.php:38
+msgid "Search name or email…"
+msgstr "নাম বা ইমেইল খুঁজুন…"
+
+#: includes/admin/views/students.php:56
+#: templates/partials/course-card.php:32
+msgid "Enrolled"
+msgstr "ভর্তি"
+
+#: includes/admin/views/students.php:59
+msgid "No students found."
+msgstr "কোনো শিক্ষার্থী পাওয়া যায়নি।"
+
+#. translators: 1: completed items, 2: total items.
+#: includes/admin/views/students.php:70
+#: includes/class-cvlms-account.php:247
+#, php-format
+msgid "%1$d of %2$d items"
+msgstr "%2$dটির মধ্যে %1$dটি আইটেম"
+
+#: includes/admin/views/students.php:89
+msgid "Active courses"
+msgstr "সক্রিয় কোর্স"
+
+#: includes/admin/views/students.php:89
+msgid "Last enrolled"
+msgstr "সর্বশেষ ভর্তি"
+
+#: includes/admin/views/students.php:89
+msgid "Registered"
+msgstr "নিবন্ধিত"
+
+#: includes/admin/views/students.php:92
+msgid "No students yet."
+msgstr "এখনো কোনো শিক্ষার্থী নেই।"
+
+#: includes/class-cvlms-account.php:74
+#: includes/class-cvlms-account.php:169
+msgid "My Courses"
+msgstr "আমার কোর্স"
+
+#: includes/class-cvlms-account.php:75
+#: includes/class-cvlms-account.php:314
+msgid "Quiz Results"
+msgstr "কুইজের ফলাফল"
+
+#: includes/class-cvlms-account.php:78
+#: includes/class-cvlms-account.php:505
+msgid "Course Reviews"
+msgstr "কোর্স রিভিউ"
+
+#: includes/class-cvlms-account.php:108
+#: includes/class-cvlms-account.php:584
+msgid "LMS Management"
+msgstr "LMS ব্যবস্থাপনা"
+
+#: includes/class-cvlms-account.php:108
+#: includes/class-cvlms-account.php:584
+msgid "Instructor Hub"
+msgstr "ইন্সট্রাক্টর হাব"
+
+#: includes/class-cvlms-account.php:169
+msgid "Pick up where you left off."
+msgstr "যেখানে থেমেছিলেন সেখান থেকে শুরু করুন।"
+
+#: includes/class-cvlms-account.php:173
+msgid "You have not enrolled in any course yet."
+msgstr "আপনি এখনো কোনো কোর্সে ভর্তি হননি।"
+
+#: includes/class-cvlms-account.php:176
+msgid "Browse courses"
+msgstr "কোর্স দেখুন"
+
+#: includes/class-cvlms-account.php:202
+msgid "In progress"
+msgstr "চলমান"
+
+#: includes/class-cvlms-account.php:203
+#: includes/class-cvlms-account.php:238
+#: includes/class-cvlms-frontend.php:170
+#: templates/single-lesson.php:56
+msgid "Completed"
+msgstr "সম্পন্ন"
+
+#: includes/class-cvlms-account.php:220
+msgid "Nothing here yet."
+msgstr "এখানে এখনো কিছু নেই।"
+
+#: includes/class-cvlms-account.php:254
+#: includes/class-cvlms-emails.php:88
+#: includes/class-cvlms-frontend.php:315
+msgid "Start learning"
+msgstr "শেখা শুরু করুন"
+
+#: includes/class-cvlms-account.php:254
+msgid "Review course"
+msgstr "কোর্স রিভিউ করুন"
+
+#: includes/class-cvlms-account.php:254
+#: includes/class-cvlms-frontend.php:315
+msgid "Continue learning"
+msgstr "শেখা চালিয়ে যান"
+
+#: includes/class-cvlms-account.php:257
+#: includes/class-cvlms-certificates.php:280
+#: includes/class-cvlms-certificates.php:395
+#: includes/class-cvlms-frontend.php:192
+#: templates/single-course.php:285
+msgid "View certificate"
+msgstr "সার্টিফিকেট দেখুন"
+
+#: includes/class-cvlms-account.php:259
+msgid "Get certificate"
+msgstr "সার্টিফিকেট নিন"
+
+#: includes/class-cvlms-account.php:314
+msgid "Your quiz attempts and scores."
+msgstr "আপনার কুইজ অ্যাটেম্পট ও স্কোর।"
+
+#: includes/class-cvlms-account.php:316
+msgid "You have not taken any quiz yet."
+msgstr "আপনি এখনো কোনো কুইজ দেননি।"
+
+#: includes/class-cvlms-account.php:329
+msgid "Actions"
+msgstr "অ্যাকশন"
+
+#: includes/class-cvlms-account.php:345
+msgid "Feedback"
+msgstr "মতামত"
+
+#: includes/class-cvlms-account.php:348
+#: templates/partials/course-card.php:59
+#: templates/single-quiz.php:117
+msgid "Details"
+msgstr "বিস্তারিত"
+
+#: includes/class-cvlms-account.php:372
+msgid "Certificates you have earned by completing courses."
+msgstr "কোর্স সম্পন্ন করে আপনার অর্জিত সার্টিফিকেট।"
+
+#: includes/class-cvlms-account.php:374
+msgid "Complete a course to earn your first certificate."
+msgstr "প্রথম সার্টিফিকেট পেতে একটি কোর্স সম্পন্ন করুন।"
+
+#. translators: 1: issue date, 2: verification ID.
+#: includes/class-cvlms-account.php:388
+#, php-format
+msgid "Issued %1$s · ID %2$s"
+msgstr "প্রদান %1$s · আইডি %2$s"
+
+#: includes/class-cvlms-account.php:391
+msgid "View & print"
+msgstr "দেখুন ও প্রিন্ট করুন"
+
+#: includes/class-cvlms-account.php:435
+msgid "User"
+msgstr "ইউজার"
+
+#: includes/class-cvlms-account.php:447
+msgid "Write a reply"
+msgstr "একটি উত্তর লিখুন"
+
+#: includes/class-cvlms-account.php:448
+msgid "Write a reply…"
+msgstr "একটি উত্তর লিখুন…"
+
+#: includes/class-cvlms-account.php:452
+msgid "Mark resolved"
+msgstr "সমাধানকৃত চিহ্নিত করুন"
+
+#: includes/class-cvlms-account.php:481
+msgid "Questions you asked and the answers you received."
+msgstr "আপনার করা প্রশ্ন ও প্রাপ্ত উত্তর।"
+
+#: includes/class-cvlms-account.php:483
+msgid "You have not asked any question yet. Use the Q&A section inside a lesson to ask one."
+msgstr "আপনি এখনো কোনো প্রশ্ন করেননি। প্রশ্ন করতে লেসনের ভেতরের প্রশ্নোত্তর অংশ ব্যবহার করুন।"
+
+#: includes/class-cvlms-account.php:505
+msgid "Share your experience to help other students."
+msgstr "অন্য শিক্ষার্থীদের সাহায্য করতে আপনার অভিজ্ঞতা শেয়ার করুন।"
+
+#: includes/class-cvlms-account.php:507
+msgid "Enroll in a course to leave a review."
+msgstr "রিভিউ দিতে একটি কোর্সে ভর্তি হোন।"
+
+#. translators: %d: rating
+#: includes/class-cvlms-account.php:519
+#, php-format
+msgid "Rated %d out of 5"
+msgstr "৫ এর মধ্যে %d রেটিং"
+
+#: includes/class-cvlms-account.php:521
+msgid "Pending approval"
+msgstr "অনুমোদনের অপেক্ষায়"
+
+#: includes/class-cvlms-account.php:524
+msgid "Not reviewed"
+msgstr "রিভিউ দেওয়া হয়নি"
+
+#: includes/class-cvlms-account.php:530
+msgid "Your rating"
+msgstr "আপনার রেটিং"
+
+#: includes/class-cvlms-account.php:536
+msgid "Your review"
+msgstr "আপনার রিভিউ"
+
+#: includes/class-cvlms-account.php:537
+msgid "What did you like about this course?"
+msgstr "এই কোর্সের কোন বিষয়টি আপনার ভালো লেগেছে?"
+
+#: includes/class-cvlms-account.php:538
+msgid "Update review"
+msgstr "রিভিউ আপডেট করুন"
+
+#: includes/class-cvlms-account.php:538
+msgid "Submit review"
+msgstr "রিভিউ জমা দিন"
+
+#: includes/class-cvlms-account.php:584
+msgid "A quick overview of your teaching."
+msgstr "আপনার শিক্ষাদানের সংক্ষিপ্ত চিত্র।"
+
+#: includes/class-cvlms-account.php:589
+msgid "Unanswered questions"
+msgstr "উত্তরহীন প্রশ্ন"
+
+#: includes/class-cvlms-account.php:593
+msgid "Open LMS dashboard"
+msgstr "LMS ড্যাশবোর্ড খুলুন"
+
+#: includes/class-cvlms-account.php:595
+msgid "Create a course"
+msgstr "একটি কোর্স তৈরি করুন"
+
+#: includes/class-cvlms-account.php:599
+msgid "Your courses"
+msgstr "আপনার কোর্সসমূহ"
+
+#: includes/class-cvlms-account.php:601
+msgid "You have not created any course yet."
+msgstr "আপনি এখনো কোনো কোর্স তৈরি করেননি।"
+
+#: includes/class-cvlms-account.php:627
+msgid "Questions waiting for an answer"
+msgstr "উত্তরের অপেক্ষায় থাকা প্রশ্ন"
+
+#: includes/class-cvlms-account.php:631
+msgid "Public instructor profile"
+msgstr "পাবলিক ইন্সট্রাক্টর প্রোফাইল"
+
+#: includes/class-cvlms-account.php:635
+msgid "e.g. Senior Web Developer"
+msgstr "যেমন সিনিয়র ওয়েব ডেভেলপার"
+
+#: includes/class-cvlms-account.php:641
+msgid "Save profile"
+msgstr "প্রোফাইল সংরক্ষণ করুন"
+
+#: includes/class-cvlms-account.php:658
+msgid "Profile saved."
+msgstr "প্রোফাইল সংরক্ষিত হয়েছে।"
+
+#: includes/class-cvlms-account.php:724
+msgid "Courses by this instructor"
+msgstr "এই ইন্সট্রাক্টরের কোর্স"
+
+#. translators: 1: course title, 2: announcement title.
+#: includes/class-cvlms-announcements.php:156
+#, php-format
+msgid "[%1$s] %2$s"
+msgstr "[%1$s] %2$s"
+
+#: includes/class-cvlms-announcements.php:160
+msgid "Open course"
+msgstr "কোর্স খুলুন"
+
+#. translators: %s: course title.
+#: includes/class-cvlms-certificates.php:271
+#, php-format
+msgid "Your certificate for %s"
+msgstr "%s কোর্সের জন্য আপনার সার্টিফিকেট"
+
+#: includes/class-cvlms-certificates.php:272
+msgid "Congratulations on completing your course!"
+msgstr "কোর্স সম্পন্ন করার জন্য অভিনন্দন!"
+
+#. translators: 1: course title, 2: certificate code.
+#: includes/class-cvlms-certificates.php:275
+#, php-format
+msgid "You have earned a certificate for %1$s. Verification ID: %2$s"
+msgstr "আপনি %1$s কোর্সের জন্য একটি সার্টিফিকেট অর্জন করেছেন। যাচাই আইডি: %2$s"
+
+#: includes/class-cvlms-certificates.php:294
+msgid "Please log in."
+msgstr "অনুগ্রহ করে লগ ইন করুন।"
+
+#. translators: %d: progress percentage.
+#: includes/class-cvlms-certificates.php:303
+#, php-format
+msgid "Complete the whole course to get your certificate. Your progress: %d%%."
+msgstr "সার্টিফিকেট পেতে পুরো কোর্স সম্পন্ন করুন। আপনার অগ্রগতি: %d%%।"
+
+#: includes/class-cvlms-certificates.php:327
+msgid "This certificate could not be found. Please check the verification ID."
+msgstr "এই সার্টিফিকেটটি পাওয়া যায়নি। অনুগ্রহ করে যাচাই আইডি পরীক্ষা করুন।"
+
+#: includes/class-cvlms-certificates.php:327
+msgid "Certificate not found"
+msgstr "সার্টিফিকেট পাওয়া যায়নি"
+
+#: includes/class-cvlms-certificates.php:374
+msgid "Verify a certificate"
+msgstr "সার্টিফিকেট যাচাই করুন"
+
+#: includes/class-cvlms-certificates.php:378
+msgid "Verify"
+msgstr "যাচাই করুন"
+
+#: includes/class-cvlms-certificates.php:383
+msgid "Valid certificate"
+msgstr "বৈধ সার্টিফিকেট"
+
+#. translators: 1: student name, 2: course title, 3: issue date.
+#: includes/class-cvlms-certificates.php:388
+#, php-format
+msgid "Student: %1$s · Course: %2$s · Issued: %3$s"
+msgstr "শিক্ষার্থী: %1$s · কোর্স: %2$s · প্রদান: %3$s"
+
+#: includes/class-cvlms-certificates.php:398
+msgid "No certificate matches this verification ID."
+msgstr "এই যাচাই আইডির সাথে কোনো সার্টিফিকেট মেলেনি।"
+
+#. translators: %s: course title.
+#: includes/class-cvlms-emails.php:79
+#, php-format
+msgid "You are enrolled in %s"
+msgstr "আপনি %s কোর্সে ভর্তি হয়েছেন"
+
+#: includes/class-cvlms-emails.php:80
+msgid "Welcome to your new course!"
+msgstr "আপনার নতুন কোর্সে স্বাগতম!"
+
+#. translators: 1: student name, 2: course title.
+#: includes/class-cvlms-emails.php:83
+#, php-format
+msgid "Hi %1$s, you now have access to %2$s. Start learning whenever you are ready."
+msgstr "হ্যালো %1$s, আপনি এখন %2$s কোর্সে অ্যাক্সেস পেয়েছেন। যখন প্রস্তুত তখনই শেখা শুরু করুন।"
+
+#: includes/class-cvlms-engagement.php:136
+msgid "Please log in to ask a question."
+msgstr "প্রশ্ন করতে অনুগ্রহ করে লগ ইন করুন।"
+
+#: includes/class-cvlms-engagement.php:146
+msgid "Please write your message."
+msgstr "অনুগ্রহ করে আপনার বার্তা লিখুন।"
+
+#: includes/class-cvlms-engagement.php:165
+msgid "You must be enrolled in this course."
+msgstr "আপনাকে এই কোর্সে ভর্তি হতে হবে।"
+
+#: includes/class-cvlms-engagement.php:185
+msgid "Your message has been posted."
+msgstr "আপনার বার্তা পোস্ট করা হয়েছে।"
+
+#: includes/class-cvlms-engagement.php:434
+msgid "Your review could not be saved. You must be enrolled in the course."
+msgstr "আপনার রিভিউ সংরক্ষণ করা যায়নি। আপনাকে কোর্সে ভর্তি হতে হবে।"
+
+#: includes/class-cvlms-engagement.php:439
+msgid "Thanks! Your review will appear after approval."
+msgstr "ধন্যবাদ! অনুমোদনের পর আপনার রিভিউ দেখা যাবে।"
+
+#: includes/class-cvlms-engagement.php:439
+msgid "Thanks! Your review has been saved."
+msgstr "ধন্যবাদ! আপনার রিভিউ সংরক্ষিত হয়েছে।"
+
+#: includes/class-cvlms-engagement.php:453
+msgid "You are not allowed to edit this review."
+msgstr "এই রিভিউ সম্পাদনার অনুমতি আপনার নেই।"
+
+#: includes/class-cvlms-engagement.php:462
+msgid "Review updated."
+msgstr "রিভিউ আপডেট হয়েছে।"
+
+#: includes/class-cvlms-engagement.php:474
+msgid "Updated."
+msgstr "আপডেট হয়েছে।"
+
+#. translators: 1: user ID, 2: course ID.
+#: includes/class-cvlms-enrollment.php:199
+#, php-format
+msgid "Enrollment – User #%1$d – Course #%2$d"
+msgstr "ভর্তি – ইউজার #%1$d – কোর্স #%2$d"
+
+#: includes/class-cvlms-frontend.php:171
+#: templates/single-lesson.php:56
+msgid "Mark as complete"
+msgstr "সম্পন্ন হিসেবে চিহ্নিত করুন"
+
+#: includes/class-cvlms-frontend.php:172
+msgid "Mark as incomplete"
+msgstr "অসম্পন্ন হিসেবে চিহ্নিত করুন"
+
+#: includes/class-cvlms-frontend.php:173
+msgid "Submit your answers now?"
+msgstr "এখনই আপনার উত্তর জমা দেবেন?"
+
+#: includes/class-cvlms-frontend.php:174
+msgid "Some questions are unanswered. Submit anyway?"
+msgstr "কিছু প্রশ্নের উত্তর দেওয়া হয়নি। তবুও জমা দেবেন?"
+
+#: includes/class-cvlms-frontend.php:176
+msgid "Time is up! Submitting your answers…"
+msgstr "সময় শেষ! আপনার উত্তর জমা দেওয়া হচ্ছে…"
+
+#: includes/class-cvlms-frontend.php:177
+msgid "Congratulations, you passed!"
+msgstr "অভিনন্দন, আপনি পাস করেছেন!"
+
+#: includes/class-cvlms-frontend.php:178
+msgid "You did not reach the passing grade."
+msgstr "আপনি পাস নম্বর পাননি।"
+
+#: includes/class-cvlms-frontend.php:179
+msgid "Time limit exceeded. This attempt was marked as failed."
+msgstr "সময়সীমা পেরিয়ে গেছে। এই অ্যাটেম্পটটি ফেল হিসেবে গণ্য হয়েছে।"
+
+#: includes/class-cvlms-frontend.php:182
+msgid "Attempts left"
+msgstr "বাকি অ্যাটেম্পট"
+
+#: includes/class-cvlms-frontend.php:183
+msgid "Unlimited"
+msgstr "সীমাহীন"
+
+#: includes/class-cvlms-frontend.php:186
+msgid "Your answer"
+msgstr "আপনার উত্তর"
+
+#: includes/class-cvlms-frontend.php:187
+msgid "Correct answer"
+msgstr "সঠিক উত্তর"
+
+#: includes/class-cvlms-frontend.php:188
+msgid "Explanation"
+msgstr "ব্যাখ্যা"
+
+#: includes/class-cvlms-frontend.php:190
+msgid "Try again"
+msgstr "আবার চেষ্টা করুন"
+
+#: includes/class-cvlms-frontend.php:191
+msgid "Next lesson"
+msgstr "পরের লেসন"
+
+#: includes/class-cvlms-frontend.php:193
+#: templates/single-quiz.php:129
+msgid "Submit quiz"
+msgstr "কুইজ জমা দিন"
+
+#: includes/class-cvlms-frontend.php:194
+msgid "Select all that apply"
+msgstr "প্রযোজ্য সবগুলো নির্বাচন করুন"
+
+#: includes/class-cvlms-frontend.php:196
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+#: includes/class-cvlms-frontend.php:197
+msgid "Instructor feedback"
+msgstr "ইন্সট্রাক্টরের মতামত"
+
+#: includes/class-cvlms-frontend.php:198
+msgid "Correct answers will be shown after you pass or use all attempts."
+msgstr "পাস করার পর বা সব অ্যাটেম্পট শেষ হলে সঠিক উত্তর দেখানো হবে।"
+
+#: includes/class-cvlms-frontend.php:201
+msgid "Play"
+msgstr "চালান"
+
+#: includes/class-cvlms-frontend.php:202
+msgid "Pause"
+msgstr "বিরতি"
+
+#: includes/class-cvlms-frontend.php:203
+msgid "Mute"
+msgstr "মিউট"
+
+#: includes/class-cvlms-frontend.php:204
+msgid "Unmute"
+msgstr "আনমিউট"
+
+#: includes/class-cvlms-frontend.php:205
+msgid "Fullscreen"
+msgstr "ফুলস্ক্রিন"
+
+#: includes/class-cvlms-frontend.php:206
+msgid "Playback speed"
+msgstr "প্লেব্যাক স্পিড"
+
+#: includes/class-cvlms-frontend.php:207
+msgid "Seek"
+msgstr "সামনে-পেছনে যান"
+
+#: includes/class-cvlms-frontend.php:208
+msgid "Volume"
+msgstr "ভলিউম"
+
+#: includes/class-cvlms-frontend.php:209
+msgid "Replay"
+msgstr "আবার চালান"
+
+#: includes/class-cvlms-frontend.php:210
+msgid "Back 10 seconds"
+msgstr "১০ সেকেন্ড পেছনে"
+
+#: includes/class-cvlms-frontend.php:211
+msgid "Forward 10 seconds"
+msgstr "১০ সেকেন্ড সামনে"
+
+#: includes/class-cvlms-frontend.php:247
+msgid "This content is available to enrolled students."
+msgstr "এই কনটেন্ট ভর্তি হওয়া শিক্ষার্থীদের জন্য।"
+
+#: includes/class-cvlms-frontend.php:287
+msgid "All levels"
+msgstr "সব লেভেল"
+
+#: includes/class-cvlms-frontend.php:288
+msgid "Beginner"
+msgstr "প্রাথমিক"
+
+#: includes/class-cvlms-frontend.php:289
+msgid "Intermediate"
+msgstr "মধ্যবর্তী"
+
+#: includes/class-cvlms-frontend.php:290
+msgid "Expert"
+msgstr "দক্ষ"
+
+#: includes/class-cvlms-frontend.php:323
+msgid "Log in to enroll"
+msgstr "ভর্তি হতে লগ ইন করুন"
+
+#: includes/class-cvlms-frontend.php:329
+msgid "Buy now"
+msgstr "এখনই কিনুন"
+
+#: includes/class-cvlms-frontend.php:329
+msgid "Enroll for free"
+msgstr "ফ্রিতে ভর্তি হোন"
+
+#: includes/class-cvlms-frontend.php:368
+msgid "Pagination"
+msgstr "পেজিনেশন"
+
+#. translators: %d: percentage complete.
+#: includes/class-cvlms-frontend.php:383
+#, php-format
+msgid "%d%% complete"
+msgstr "%d%% সম্পন্ন"
+
+#: includes/class-cvlms-frontend.php:501
+#: includes/class-cvlms-post-types.php:52
+msgid "No courses found."
+msgstr "কোনো কোর্স পাওয়া যায়নি।"
+
+#. translators: %d: number of hours.
+#: includes/class-cvlms-helpers.php:265
+#, php-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d ঘণ্টা"
+msgstr[1] "%d ঘণ্টা"
+
+#. translators: %d: number of minutes.
+#: includes/class-cvlms-helpers.php:269
+#: templates/single-quiz.php:79
+#, php-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d মিনিট"
+msgstr[1] "%d মিনিট"
+
+#. translators: 1: minutes, 2: seconds.
+#: includes/class-cvlms-helpers.php:384
+#, php-format
+msgid "%1$dm %2$ds"
+msgstr "%1$dমি %2$dসে"
+
+#. translators: %d: user ID.
+#: includes/class-cvlms-helpers.php:410
+#, php-format
+msgid "User #%d"
+msgstr "ইউজার #%d"
+
+#: includes/class-cvlms-install.php:282
+msgid "LMS Instructor"
+msgstr "LMS ইন্সট্রাক্টর"
+
+#: includes/class-cvlms-post-types.php:46
+#: includes/class-cvlms-post-types.php:47
+msgid "Add New Course"
+msgstr "নতুন কোর্স যোগ করুন"
+
+#: includes/class-cvlms-post-types.php:48
+msgid "Edit Course"
+msgstr "কোর্স সম্পাদনা"
+
+#: includes/class-cvlms-post-types.php:49
+msgid "New Course"
+msgstr "নতুন কোর্স"
+
+#: includes/class-cvlms-post-types.php:50
+msgid "View Course"
+msgstr "কোর্স দেখুন"
+
+#: includes/class-cvlms-post-types.php:51
+msgid "Search Courses"
+msgstr "কোর্স খুঁজুন"
+
+#: includes/class-cvlms-post-types.php:53
+msgid "No courses found in Trash."
+msgstr "ট্র্যাশে কোনো কোর্স পাওয়া যায়নি।"
+
+#: includes/class-cvlms-post-types.php:77
+msgid "Topics"
+msgstr "টপিকসমূহ"
+
+#: includes/class-cvlms-post-types.php:94
+#: includes/class-cvlms-post-types.php:101
+msgid "Lessons"
+msgstr "লেসনসমূহ"
+
+#: includes/class-cvlms-post-types.php:96
+#: includes/class-cvlms-post-types.php:97
+msgid "Add New Lesson"
+msgstr "নতুন লেসন যোগ করুন"
+
+#: includes/class-cvlms-post-types.php:98
+msgid "Edit Lesson"
+msgstr "লেসন সম্পাদনা"
+
+#: includes/class-cvlms-post-types.php:99
+msgid "Search Lessons"
+msgstr "লেসন খুঁজুন"
+
+#: includes/class-cvlms-post-types.php:100
+msgid "No lessons found."
+msgstr "কোনো লেসন পাওয়া যায়নি।"
+
+#: includes/class-cvlms-post-types.php:124
+#: includes/class-cvlms-post-types.php:131
+msgid "Quizzes"
+msgstr "কুইজসমূহ"
+
+#: includes/class-cvlms-post-types.php:126
+#: includes/class-cvlms-post-types.php:127
+msgid "Add New Quiz"
+msgstr "নতুন কুইজ যোগ করুন"
+
+#: includes/class-cvlms-post-types.php:128
+msgid "Edit Quiz"
+msgstr "কুইজ সম্পাদনা"
+
+#: includes/class-cvlms-post-types.php:129
+msgid "Search Quizzes"
+msgstr "কুইজ খুঁজুন"
+
+#: includes/class-cvlms-post-types.php:130
+msgid "No quizzes found."
+msgstr "কোনো কুইজ পাওয়া যায়নি।"
+
+#: includes/class-cvlms-post-types.php:153
+msgid "Enrollment"
+msgstr "ভর্তি"
+
+#: includes/class-cvlms-post-types.php:171
+msgid "Course Category"
+msgstr "কোর্স ক্যাটাগরি"
+
+#: includes/class-cvlms-post-types.php:196
+msgid "Course Tags"
+msgstr "কোর্স ট্যাগ"
+
+#: includes/class-cvlms-post-types.php:197
+msgid "Course Tag"
+msgstr "কোর্স ট্যাগ"
+
+#: includes/class-cvlms-post-types.php:237
+msgid "Active"
+msgstr "সক্রিয়"
+
+#: includes/class-cvlms-post-types.php:239
+msgid "Cancelled"
+msgstr "বাতিল"
+
+#: includes/class-cvlms-privacy.php:35
+msgid "When you enroll in a course we store your enrollments, lesson progress, quiz attempts (including the IP address used), course questions, reviews and certificates. Certificate verification pages show your display name and course title to anyone with the verification ID."
+msgstr "আপনি কোনো কোর্সে ভর্তি হলে আমরা আপনার ভর্তি, লেসনের অগ্রগতি, কুইজ অ্যাটেম্পট (ব্যবহৃত IP ঠিকানাসহ), কোর্সের প্রশ্ন, রিভিউ ও সার্টিফিকেট সংরক্ষণ করি। যাচাই আইডি থাকা যে কেউ সার্টিফিকেট যাচাই পেজে আপনার প্রদর্শিত নাম ও কোর্সের শিরোনাম দেখতে পারে।"
+
+#: includes/class-cvlms-privacy.php:85
+msgid "Course enrollments"
+msgstr "কোর্স ভর্তি"
+
+#: includes/class-cvlms-privacy.php:125
+msgid "IP address"
+msgstr "IP ঠিকানা"
+
+#: includes/class-cvlms-privacy.php:159
+msgid "Course questions"
+msgstr "কোর্সের প্রশ্ন"
+
+#: includes/class-cvlms-privacy.php:209
+msgid "Course enrollments were kept because they are linked to orders."
+msgstr "অর্ডারের সাথে যুক্ত থাকায় কোর্স ভর্তি রেখে দেওয়া হয়েছে।"
+
+#. translators: %s: date the content unlocks.
+#: includes/class-cvlms-progress.php:98
+#, php-format
+msgid "This content unlocks on %s."
+msgstr "এই কনটেন্ট %s তারিখে আনলক হবে।"
+
+#. translators: %s: previous lesson title.
+#: includes/class-cvlms-progress.php:104
+#, php-format
+msgid "Complete \"%s\" first to unlock this content."
+msgstr "এই কনটেন্ট আনলক করতে আগে \"%s\" সম্পন্ন করুন।"
+
+#: includes/class-cvlms-progress.php:316
+msgid "You cannot complete this lesson."
+msgstr "আপনি এই লেসনটি সম্পন্ন করতে পারবেন না।"
+
+#: includes/class-cvlms-progress.php:320
+msgid "Enroll in this course to track your progress."
+msgstr "অগ্রগতি ট্র্যাক করতে এই কোর্সে ভর্তি হোন।"
+
+#: includes/class-cvlms-quizzes.php:37
+msgid "Single choice"
+msgstr "একক উত্তর"
+
+#: includes/class-cvlms-quizzes.php:38
+msgid "Multiple choice"
+msgstr "বহু উত্তর"
+
+#: includes/class-cvlms-quizzes.php:39
+msgid "True / False"
+msgstr "সত্য / মিথ্যা"
+
+#: includes/class-cvlms-quizzes.php:263
+#: includes/class-cvlms-quizzes.php:647
+msgid "You are not allowed to take this quiz."
+msgstr "আপনি এই কুইজে অংশ নিতে পারবেন না।"
+
+#: includes/class-cvlms-quizzes.php:267
+#: includes/class-cvlms-quizzes.php:653
+#: templates/single-quiz.php:97
+msgid "You have used all attempts for this quiz."
+msgstr "এই কুইজের সব অ্যাটেম্পট আপনি ব্যবহার করে ফেলেছেন।"
+
+#: includes/class-cvlms-quizzes.php:465
+msgid "No limit"
+msgstr "কোনো সীমা নেই"
+
+#: includes/class-cvlms-quizzes.php:626
+msgid "You are not allowed to view this attempt."
+msgstr "এই অ্যাটেম্পট দেখার অনুমতি আপনার নেই।"
+
+#: includes/class-cvlms-quizzes.php:641
+msgid "Please log in to take this quiz."
+msgstr "কুইজে অংশ নিতে অনুগ্রহ করে লগ ইন করুন।"
+
+#: includes/class-cvlms-quizzes.php:881
+msgid "Question text is required."
+msgstr "প্রশ্নের লেখা আবশ্যক।"
+
+#: includes/class-cvlms-quizzes.php:884
+msgid "Add at least two answers."
+msgstr "অন্তত দুটি উত্তর যোগ করুন।"
+
+#: includes/class-cvlms-quizzes.php:888
+msgid "Mark at least one answer as correct."
+msgstr "অন্তত একটি উত্তর সঠিক হিসেবে চিহ্নিত করুন।"
+
+#: includes/class-cvlms-quizzes.php:891
+msgid "Single choice questions can only have one correct answer."
+msgstr "একক উত্তরের প্রশ্নে শুধু একটি সঠিক উত্তর থাকতে পারে।"
+
+#: includes/class-cvlms-quizzes.php:907
+msgid "Question not found in this quiz."
+msgstr "এই কুইজে প্রশ্নটি পাওয়া যায়নি।"
+
+#: includes/class-cvlms-video-player.php:225
+msgid "Play video"
+msgstr "ভিডিও চালান"
+
+#: includes/class-cvlms-video-player.php:246
+msgid "Lesson video"
+msgstr "লেসন ভিডিও"
+
+#: templates/archive-courses.php:34
+msgid "Learn new skills at your own pace."
+msgstr "নিজের গতিতে নতুন দক্ষতা শিখুন।"
+
+#: templates/archive-courses.php:38
+msgid "Search courses"
+msgstr "কোর্স খুঁজুন"
+
+#: templates/archive-courses.php:39
+msgid "Search courses…"
+msgstr "কোর্স খুঁজুন…"
+
+#: templates/archive-courses.php:42
+msgid "Any level"
+msgstr "যেকোনো লেভেল"
+
+#: templates/archive-courses.php:82
+msgid "No courses match your filters."
+msgstr "আপনার ফিল্টারের সাথে কোনো কোর্স মেলেনি।"
+
+#. translators: 1: student name, 2: course title.
+#: templates/certificate.php:34
+#, php-format
+msgid "Certificate – %1$s – %2$s"
+msgstr "সার্টিফিকেট – %1$s – %2$s"
+
+#. translators: %s: verification ID
+#: templates/certificate.php:42
+#, php-format
+msgid "Verification ID: %s"
+msgstr "যাচাই আইডি: %s"
+
+#. translators: %s: verification ID
+#: templates/certificate.php:43
+msgid "Print / Save as PDF"
+msgstr "প্রিন্ট / PDF হিসেবে সংরক্ষণ"
+
+#: templates/certificate.php:57
+msgid "This is proudly presented to"
+msgstr "এটি গর্বের সাথে প্রদান করা হলো"
+
+#: templates/certificate.php:65
+msgid "Date of issue"
+msgstr "প্রদানের তারিখ"
+
+#. translators: %s: verification ID
+#: templates/certificate.php:79
+#, php-format
+msgid "Verify this certificate with ID %s"
+msgstr "%s আইডি দিয়ে এই সার্টিফিকেট যাচাই করুন"
+
+#. translators: %d: number of lessons.
+#: templates/partials/course-card.php:46
+#: templates/single-course.php:292
+#, php-format
+msgid "%d lesson"
+msgid_plural "%d lessons"
+msgstr[0] "%dটি লেসন"
+msgstr[1] "%dটি লেসন"
+
+#: templates/partials/course-card.php:57
+msgid "Continue"
+msgstr "চালিয়ে যান"
+
+#: templates/partials/curriculum-sidebar.php:21
+#: templates/single-course.php:154
+#: templates/single-lesson.php:43
+#: templates/single-quiz.php:55
+msgid "Course content"
+msgstr "কোর্সের বিষয়বস্তু"
+
+#: templates/partials/curriculum-sidebar.php:27
+msgid "Close course content"
+msgstr "কোর্সের বিষয়বস্তু বন্ধ করুন"
+
+#: templates/partials/locked.php:21
+msgid "This content is not available yet"
+msgstr "এই কনটেন্ট এখনো উপলব্ধ নয়"
+
+#: templates/partials/locked.php:25
+msgid "Go to previous lesson"
+msgstr "আগের লেসনে যান"
+
+#: templates/partials/locked.php:29
+msgid "Enroll to unlock this lesson"
+msgstr "এই লেসন আনলক করতে ভর্তি হোন"
+
+#: templates/partials/locked.php:33
+msgid "Join the course to get full access to every lesson and quiz."
+msgstr "প্রতিটি লেসন ও কুইজে পূর্ণ অ্যাক্সেস পেতে কোর্সে যোগ দিন।"
+
+#: templates/partials/locked.php:34
+msgid "Already enrolled? Log in to continue learning."
+msgstr "আগেই ভর্তি হয়েছেন? শেখা চালিয়ে যেতে লগ ইন করুন।"
+
+#: templates/partials/locked.php:39
+msgid "Log in"
+msgstr "লগ ইন"
+
+#: templates/partials/locked.php:41
+msgid "View course"
+msgstr "কোর্স দেখুন"
+
+#. translators: %s: number of reviews.
+#: templates/single-course.php:69
+#, php-format
+msgid "(%s review)"
+msgid_plural "(%s reviews)"
+msgstr[0] "(%sটি রিভিউ)"
+msgstr[1] "(%sটি রিভিউ)"
+
+#. translators: %s: date
+#: templates/single-course.php:84
+#, php-format
+msgid "Updated %s"
+msgstr "আপডেট %s"
+
+#. translators: %s: instructor name
+#: templates/single-course.php:88
+#, php-format
+msgid "Created by %s"
+msgstr "তৈরি করেছেন %s"
+
+#: templates/single-course.php:96
+msgid "Course sections"
+msgstr "কোর্সের অংশসমূহ"
+
+#: templates/single-course.php:97
+msgid "Overview"
+msgstr "সংক্ষিপ্ত বিবরণ"
+
+#: templates/single-course.php:110
+msgid "What you will learn"
+msgstr "আপনি যা শিখবেন"
+
+#: templates/single-course.php:120
+msgid "About this course"
+msgstr "এই কোর্স সম্পর্কে"
+
+#: templates/single-course.php:136
+msgid "Your instructor"
+msgstr "আপনার ইন্সট্রাক্টর"
+
+#. translators: 1: sections, 2: lessons, 3: quizzes.
+#: templates/single-course.php:158
+#, php-format
+msgid "%1$d sections · %2$d lessons · %3$d quizzes"
+msgstr "%1$dটি অংশ · %2$dটি লেসন · %3$dটি কুইজ"
+
+#: templates/single-course.php:163
+msgid "The curriculum is being prepared."
+msgstr "কারিকুলাম তৈরি করা হচ্ছে।"
+
+#. translators: %d: number of items.
+#: templates/single-course.php:173
+#, php-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%dটি আইটেম"
+msgstr[1] "%dটি আইটেম"
+
+#. translators: %s: number of reviews.
+#: templates/single-course.php:237
+#, php-format
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] "%sটি রিভিউ"
+msgstr[1] "%sটি রিভিউ"
+
+#: templates/single-course.php:242
+msgid "Write a review"
+msgstr "রিভিউ লিখুন"
+
+#: templates/single-course.php:246
+msgid "No reviews yet."
+msgstr "এখনো কোনো রিভিউ নেই।"
+
+#: templates/single-course.php:275
+msgid "Your progress"
+msgstr "আপনার অগ্রগতি"
+
+#. translators: %d: number of quizzes.
+#: templates/single-course.php:299
+#, php-format
+msgid "%d quiz"
+msgid_plural "%d quizzes"
+msgstr[0] "%dটি কুইজ"
+msgstr[1] "%dটি কুইজ"
+
+#. translators: 1: current item number, 2: total items.
+#: templates/single-lesson.php:49
+#, php-format
+msgid "Item %1$d of %2$d"
+msgstr "%2$dটির মধ্যে %1$d নম্বর আইটেম"
+
+#: templates/single-lesson.php:106
+msgid "Questions about this lesson"
+msgstr "এই লেসন সম্পর্কে প্রশ্ন"
+
+#: templates/single-lesson.php:110
+msgid "Question title"
+msgstr "প্রশ্নের শিরোনাম"
+
+#: templates/single-lesson.php:111
+msgid "Question title (optional)"
+msgstr "প্রশ্নের শিরোনাম (ঐচ্ছিক)"
+
+#: templates/single-lesson.php:112
+msgid "Your question"
+msgstr "আপনার প্রশ্ন"
+
+#: templates/single-lesson.php:113
+msgid "Ask the instructor about this lesson…"
+msgstr "এই লেসন সম্পর্কে ইন্সট্রাক্টরকে জিজ্ঞেস করুন…"
+
+#: templates/single-lesson.php:114
+msgid "Ask question"
+msgstr "প্রশ্ন করুন"
+
+#: templates/single-lesson.php:121
+#: templates/single-quiz.php:137
+msgid "Lesson navigation"
+msgstr "লেসন নেভিগেশন"
+
+#: templates/single-lesson.php:124
+#: templates/single-quiz.php:140
+msgid "Previous"
+msgstr "আগের"
+
+#: templates/single-lesson.php:129
+#: templates/single-quiz.php:145
+msgid "Next"
+msgstr "পরের"
+
+#. translators: %d: number of minutes.
+#: templates/single-quiz.php:79
+msgid "None"
+msgstr "নেই"
+
+#: templates/single-quiz.php:81
+msgid "Attempts"
+msgstr "অ্যাটেম্পট"
+
+#. translators: %d: attempts used
+#: templates/single-quiz.php:84
+#, php-format
+msgid "%d used · unlimited"
+msgstr "%dটি ব্যবহৃত · সীমাহীন"
+
+#. translators: 1: used, 2: allowed
+#: templates/single-quiz.php:85
+#, php-format
+msgid "%1$d of %2$d used"
+msgstr "%2$dটির মধ্যে %1$dটি ব্যবহৃত"
+
+#: templates/single-quiz.php:91
+msgid "You have already passed this quiz."
+msgstr "আপনি ইতিমধ্যে এই কুইজে পাস করেছেন।"
+
+#: templates/single-quiz.php:95
+msgid "This quiz has no questions yet."
+msgstr "এই কুইজে এখনো কোনো প্রশ্ন নেই।"
+
+#: templates/single-quiz.php:100
+msgid "Retake quiz"
+msgstr "আবার কুইজ দিন"
+
+#: templates/single-quiz.php:100
+msgid "Start quiz"
+msgstr "কুইজ শুরু করুন"
+
+#: templates/single-quiz.php:103
+msgid "The timer starts when you press Start and keeps running if you leave the page."
+msgstr "\"কুইজ শুরু করুন\" চাপলে টাইমার শুরু হয় এবং পেজ ছেড়ে গেলেও চলতে থাকে।"
+
+#: templates/single-quiz.php:109
+msgid "Previous attempts"
+msgstr "আগের অ্যাটেম্পট"
+
+#: templates/single-quiz.php:126
+msgid "answered"
+msgstr "উত্তর দেওয়া হয়েছে"

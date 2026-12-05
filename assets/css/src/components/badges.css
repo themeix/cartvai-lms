@@ -1,0 +1,406 @@
+/* ==========================================================================
+   Component: Badges, Status Pills & Quick Status Dropdown (Tailwind v4)
+   ========================================================================== */
+
+@layer components {
+  .cv-badge,
+  .cartvai-status-badge,
+  .cartvai-status-pill,
+  .cartvai-order-status-pill {
+    @apply cv:inline-flex cv:items-center cv:gap-1.5 cv:px-2.5 cv:py-1
+           cv:rounded-full cv:!text-xs cv:font-semibold cv:whitespace-nowrap cv:border cv:transition-all;
+  }
+
+  .cartvai-order-status-pill--interactive {
+    @apply cv:cursor-pointer cv:shadow-xs cv:hover:brightness-95;
+  }
+
+  .cartvai-order-status-pill .cartvai-status-arrow {
+    @apply cv:!text-[16px] cv:transition-transform cv:duration-150;
+  }
+
+  .cartvai-quick-status-wrap.is-open .cartvai-status-arrow {
+    @apply cv:rotate-180;
+  }
+
+  .cartvai-status-dot {
+    @apply cv:w-1.5 cv:h-1.5 cv:rounded-full cv:shrink-0;
+  }
+
+  /* Status Colors */
+  .cartvai-order-status-pill--pending,
+  .cartvai-status-badge--pending,
+  .cv-badge-warning {
+    @apply cv:bg-amber-50 cv:text-amber-800 cv:border-amber-200;
+  }
+  .cartvai-order-status-pill--pending .cartvai-status-dot,
+  .cartvai-status-badge--pending .cartvai-status-dot {
+    @apply cv:bg-amber-500;
+  }
+
+  .cartvai-order-status-pill--confirmed,
+  .cartvai-status-badge--confirmed {
+    @apply cv:bg-blue-50 cv:text-blue-800 cv:border-blue-200;
+  }
+  .cartvai-order-status-pill--confirmed .cartvai-status-dot,
+  .cartvai-status-badge--confirmed .cartvai-status-dot {
+    @apply cv:bg-blue-500;
+  }
+
+  .cartvai-order-status-pill--processing,
+  .cartvai-status-badge--processing,
+  .cv-badge-info {
+    @apply cv:bg-blue-50 cv:text-blue-800 cv:border-blue-200;
+  }
+  .cartvai-order-status-pill--processing .cartvai-status-dot,
+  .cartvai-status-badge--processing .cartvai-status-dot {
+    @apply cv:bg-blue-500;
+  }
+
+  .cartvai-order-status-pill--shipped,
+  .cartvai-status-badge--shipped {
+    @apply cv:bg-purple-50 cv:text-purple-800 cv:border-purple-200;
+  }
+  .cartvai-order-status-pill--shipped .cartvai-status-dot,
+  .cartvai-status-badge--shipped .cartvai-status-dot {
+    @apply cv:bg-purple-500;
+  }
+
+  .cartvai-order-status-pill--delivered,
+  .cartvai-order-status-pill--completed,
+  .cartvai-status-badge--delivered,
+  .cartvai-status-badge--completed,
+  .cv-badge-success {
+    @apply cv:bg-emerald-50 cv:text-emerald-800 cv:border-emerald-200;
+  }
+  .cartvai-order-status-pill--delivered .cartvai-status-dot,
+  .cartvai-order-status-pill--completed .cartvai-status-dot,
+  .cartvai-status-badge--delivered .cartvai-status-dot,
+  .cartvai-status-badge--completed .cartvai-status-dot {
+    @apply cv:bg-emerald-500;
+  }
+
+  .cartvai-order-status-pill--cancelled,
+  .cartvai-status-badge--cancelled,
+  .cv-badge-neutral {
+    @apply cv:bg-slate-100 cv:text-slate-700 cv:border-slate-200;
+  }
+  .cartvai-order-status-pill--cancelled .cartvai-status-dot,
+  .cartvai-status-badge--cancelled .cartvai-status-dot {
+    @apply cv:bg-slate-400;
+  }
+
+  .cartvai-order-status-pill--returned,
+  .cartvai-status-badge--returned {
+    @apply cv:bg-orange-50 cv:text-orange-800 cv:border-orange-200;
+  }
+  .cartvai-order-status-pill--returned .cartvai-status-dot,
+  .cartvai-status-badge--returned .cartvai-status-dot {
+    @apply cv:bg-orange-500;
+  }
+
+  .cartvai-order-status-pill--fraud,
+  .cartvai-status-badge--fraud,
+  .cv-badge-danger {
+    @apply cv:bg-rose-50 cv:text-rose-800 cv:border-rose-200;
+  }
+  .cartvai-order-status-pill--fraud .cartvai-status-dot,
+  .cartvai-status-badge--fraud .cartvai-status-dot {
+    @apply cv:bg-rose-500;
+  }
+
+  .cartvai-order-status-pill--pending-payment,
+  .cartvai-order-status-pill--pending_payment,
+  .cartvai-status-badge--pending-payment {
+    @apply cv:bg-amber-50 cv:text-amber-900 cv:border-amber-300;
+  }
+  .cartvai-order-status-pill--pending-payment .cartvai-status-dot,
+  .cartvai-order-status-pill--pending_payment .cartvai-status-dot {
+    @apply cv:bg-amber-500;
+  }
+
+  .cartvai-order-status-pill--on-hold,
+  .cartvai-order-status-pill--on_hold,
+  .cartvai-status-badge--on-hold {
+    @apply cv:bg-zinc-100 cv:text-zinc-700 cv:border-zinc-300;
+  }
+  .cartvai-order-status-pill--on-hold .cartvai-status-dot,
+  .cartvai-order-status-pill--on_hold .cartvai-status-dot {
+    @apply cv:bg-zinc-500;
+  }
+
+  .cartvai-order-status-pill--failed,
+  .cartvai-status-badge--failed {
+    @apply cv:bg-red-50 cv:text-red-800 cv:border-red-200;
+  }
+  .cartvai-order-status-pill--failed .cartvai-status-dot,
+  .cartvai-status-badge--failed .cartvai-status-dot {
+    @apply cv:bg-red-500;
+  }
+
+  .cv-badge-dot {
+    @apply cv:w-1.5 cv:h-1.5 cv:rounded-full;
+  }
+
+  .cartvai-live-chip {
+    @apply cv:bg-slate-100 cv:text-slate-700 cv:border-slate-200;
+  }
+
+  .cartvai-live-chip__pulse {
+    @apply cv:w-1.5 cv:h-1.5 cv:rounded-full cv:bg-emerald-500 cv:animate-pulse;
+  }
+}
+
+/* ==========================================================================
+   Quick Status Dropdown & Copy Tooltips
+   ========================================================================== */
+.cartvai-quick-status-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.cartvai-quick-status-menu {
+  position: fixed;
+  z-index: 99999;
+  min-width: 220px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px -4px rgba(15, 23, 42, 0.15), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cartvai-quick-status-menu[hidden] {
+  display: none !important;
+}
+
+.cartvai-quick-status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px 8px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 6px;
+}
+
+.cartvai-quick-status-order-id {
+  font-size: 11px;
+  font-weight: 700;
+  color: #2563eb;
+  background-color: #eff6ff;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.cartvai-quick-status-group-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  padding: 6px 10px 3px 10px;
+}
+
+.cartvai-quick-status-divider {
+  height: 1px;
+  background-color: #f1f5f9;
+  margin: 6px 4px;
+}
+
+.cartvai-quick-status-options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.cartvai-quick-status-options::-webkit-scrollbar {
+  width: 4px;
+}
+
+.cartvai-quick-status-options::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.cartvai-quick-status-opt {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: #1e293b;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.cartvai-quick-status-opt:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+.cartvai-quick-status-opt.is-selected {
+  background-color: #eff6ff !important;
+  color: #1d4ed8 !important;
+  font-weight: 600;
+}
+
+.cartvai-quick-status-opt .cartvai-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+
+.cartvai-quick-status-opt-label {
+  flex-grow: 1;
+  font-size: 13px;
+}
+
+.cartvai-quick-status-check {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 15px !important;
+  width: 15px !important;
+  height: 15px !important;
+  line-height: 15px !important;
+  color: #2563eb !important;
+}
+
+/* Copy Tooltip */
+.cartvai-copy-tooltip {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%) translateY(3px);
+  padding: 2px 7px;
+  background-color: #0f172a;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+  z-index: 60;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
+}
+
+.cartvai-copy-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 4px;
+  border-style: solid;
+  border-color: #0f172a transparent transparent transparent;
+}
+
+.cartvai-phone-copy-btn.is-copied .cartvai-copy-tooltip,
+.cartvai-copy-btn.is-copied .cartvai-copy-tooltip,
+.is-copied > .cartvai-copy-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Staff Assignment Indicator & Hover Tooltip */
+.cartvai-assigned-info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: help;
+  color: var(--cartvai-text-subtle, #94a3b8);
+  border-radius: 9999px;
+  padding: 1px;
+  outline: none;
+  line-height: 1;
+  vertical-align: middle;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.cartvai-assigned-info:hover,
+.cartvai-assigned-info:focus-visible {
+  color: var(--cartvai-primary, #2563eb);
+  background-color: var(--cartvai-primary-soft, rgba(37, 99, 235, 0.08));
+}
+
+.cartvai-assigned-info-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.cartvai-assigned-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(3px);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+}
+
+.cartvai-assigned-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 4px;
+  border-style: solid;
+  border-color: #0f172a transparent transparent transparent;
+}
+
+.cartvai-assigned-info:hover .cartvai-assigned-tooltip,
+.cartvai-assigned-info:focus-visible .cartvai-assigned-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.cartvai-assigned-tooltip-label {
+  opacity: 0.75;
+}
+
+.cartvai-assigned-tooltip-name {
+  font-weight: 600;
+  color: #ffffff;
+}
+ 

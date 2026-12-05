@@ -1,0 +1,258 @@
+<?php
+/**
+ * Course video player (YouTube with custom controls, Vimeo, self-hosted/HTML5).
+ *
+ * @package CartVai_LMS
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Video player renderer.
+ */
+class CVLMS_Video_Player {
+
+	/**
+	 * Hooks.
+	 */
+	public static function init(): void {
+		add_action( 'init', array( __CLASS__, 'register_shortcodes' ), 20 );
+	}
+
+	/**
+	 * Shortcodes.
+	 */
+	public static function register_shortcodes(): void {
+		add_shortcode( 'cartvai_video', array( __CLASS__, 'shortcode_video' ) );
+		// Legacy FV Player shortcodes from migrated sites only.
+		if ( get_option( 'cvlms_has_legacy_videos' ) && ! shortcode_exists( 'fvplayer' ) ) {
+			add_shortcode( 'fvplayer', array( __CLASS__, 'shortcode_legacy_player' ) );
+		}
+	}
+
+	/**
+	 * Detect source type from a URL.
+	 *
+	 * @param string $url URL.
+	 */
+	public static function detect_source_type( string $url ): string {
+		if ( '' !== self::extract_youtube_id( $url ) ) {
+			return 'youtube';
+		}
+		if ( '' !== self::extract_vimeo_id( $url ) ) {
+			return 'vimeo';
+		}
+		return 'html5';
+	}
+
+	/**
+	 * [cartvai_video id="" url="" poster=""].
+	 *
+	 * @param array|string $atts Attributes.
+	 */
+	public static function shortcode_video( $atts ): string {
+		$atts   = shortcode_atts(
+			array(
+				'id'     => 0,
+				'url'    => '',
+				'poster' => '',
+			),
+			$atts,
+			'cartvai_video'
+		);
+		$url    = trim( (string) $atts['url'] );
+		$poster = trim( (string) $atts['poster'] );
+		if ( '' === $url && (int) $atts['id'] > 0 ) {
+			$row = self::get_video_by_id( (int) $atts['id'] );
+			if ( $row ) {
+				$url    = (string) $row->video_url;
+				$poster = $poster ?: (string) $row->poster_url;
+			}
+		}
+		CVLMS_Frontend::enqueue_assets();
+		return self::render_player( $url, $poster );
+	}
+
+	/**
+	 * Legacy [fvplayer id=""] from the migrated videos table.
+	 *
+	 * @param array|string $atts Attributes.
+	 */
+	public static function shortcode_legacy_player( $atts ): string {
+		$atts   = shortcode_atts(
+			array(
+				'id'     => 0,
+				'src'    => '',
+				'splash' => '',
+			),
+			$atts,
+			'fvplayer'
+		);
+		$url    = trim( (string) $atts['src'] );
+		$poster = trim( (string) $atts['splash'] );
+		if ( '' === $url && (int) $atts['id'] > 0 ) {
+			$row = self::get_video_by_id( (int) $atts['id'], true );
+			if ( $row ) {
+				$url    = (string) $row->video_url;
+				$poster = $poster ?: (string) $row->poster_url;
+			}
+		}
+		CVLMS_Frontend::enqueue_assets();
+		return self::render_player( $url, $poster );
+	}
+
+	/**
+	 * Resolve the video URL saved on a course/lesson.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return array{url: string, poster: string}
+	 */
+	public static function get_post_video( int $post_id ): array {
+		$meta = get_post_meta( $post_id, '_cvlms_video', true );
+		$out  = array(
+			'url'    => '',
+			'poster' => '',
+		);
+		if ( ! is_array( $meta ) || empty( $meta ) || '-1' === (string) ( $meta['source'] ?? '' ) ) {
+			return $out;
+		}
+		$out['poster'] = (string) ( $meta['poster_url'] ?? $meta['poster'] ?? '' );
+
+		if ( ! empty( $meta['attachment_id'] ) ) {
+			$out['url'] = (string) wp_get_attachment_url( (int) $meta['attachment_id'] );
+		} elseif ( ! empty( $meta['url'] ) ) {
+			$out['url'] = (string) $meta['url'];
+		} elseif ( ! empty( $meta['video_id'] ) ) {
+			$row        = self::get_video_by_id( (int) $meta['video_id'] );
+			$out['url'] = $row ? (string) $row->video_url : '';
+		} elseif ( ! empty( $meta['source_shortcode'] ) && preg_match( '/\[(cartvai_video|fvplayer)[^\]]*\bid=["\']?(\d+)/i', (string) $meta['source_shortcode'], $m ) ) {
+			$row        = self::get_video_by_id( (int) $m[2], 'fvplayer' === strtolower( $m[1] ) );
+			$out['url'] = $row ? (string) $row->video_url : '';
+			if ( $row && '' === $out['poster'] ) {
+				$out['poster'] = (string) $row->poster_url;
+			}
+		} else {
+			foreach ( array( 'source_youtube', 'source_vimeo', 'source_external_url' ) as $key ) {
+				if ( ! empty( $meta[ $key ] ) ) {
+					$out['url'] = (string) $meta[ $key ];
+					break;
+				}
+			}
+			if ( '' === $out['url'] && ! empty( $meta['source_video_id'] ) ) {
+				$out['url'] = (string) wp_get_attachment_url( (int) $meta['source_video_id'] );
+			}
+			if ( '' === $out['url'] && ! empty( $meta['source_embedded'] ) && preg_match( '/src=["\']([^"\']+)["\']/i', (string) $meta['source_embedded'], $m ) ) {
+				$out['url'] = $m[1];
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Player HTML for a course/lesson.
+	 *
+	 * @param int $post_id Post ID.
+	 */
+	public static function get_post_video_html( int $post_id ): string {
+		$video = self::get_post_video( $post_id );
+		$track = 'cvlms_lesson' === get_post_type( $post_id ) ? $post_id : 0;
+		return self::render_player( $video['url'], $video['poster'], $track );
+	}
+
+	/**
+	 * Row from the videos table.
+	 *
+	 * @param int  $id           ID.
+	 * @param bool $by_legacy_id Match legacy player ID.
+	 */
+	public static function get_video_by_id( int $id, bool $by_legacy_id = false ): ?object {
+		global $wpdb;
+		$tbl = CVLMS_Install::table( 'videos' );
+		$sql = $by_legacy_id
+			? "SELECT * FROM {$tbl} WHERE legacy_player_id = %d LIMIT 1"
+			: "SELECT * FROM {$tbl} WHERE id = %d LIMIT 1";
+		return $wpdb->get_row( $wpdb->prepare( $sql, $id ) ) ?: null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+	}
+
+	/**
+	 * 11-char YouTube ID from any YouTube URL.
+	 *
+	 * @param string $url URL.
+	 */
+	public static function extract_youtube_id( string $url ): string {
+		if ( preg_match( '~(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:embed/|v/|shorts/|live/|watch\?(?:.*&)?v=))([A-Za-z0-9_-]{11})~', $url, $m ) ) {
+			return $m[1];
+		}
+		return '';
+	}
+
+	/**
+	 * Numeric Vimeo ID.
+	 *
+	 * @param string $url URL.
+	 */
+	public static function extract_vimeo_id( string $url ): string {
+		if ( preg_match( '~vimeo\.com/(?:video/|channels/[^/]+/|groups/[^/]+/videos/)?(\d+)~', $url, $m ) ) {
+			return $m[1];
+		}
+		return '';
+	}
+
+	/**
+	 * Render player markup (behaviour is attached by assets/js/player.js).
+	 *
+	 * @param string $url     Video URL.
+	 * @param string $poster  Poster URL.
+	 * @param int    $item_id Lesson ID for progress tracking (0 = none).
+	 */
+	public static function render_player( string $url, string $poster = '', int $item_id = 0 ): string {
+		$url = trim( $url );
+		if ( '' === $url ) {
+			return '';
+		}
+		$custom = (bool) CVLMS_Settings::get( 'player_custom_controls' );
+		$speed  = (bool) CVLMS_Settings::get( 'player_speed_control' );
+
+		$yt_id = self::extract_youtube_id( $url );
+		if ( '' !== $yt_id ) {
+			$thumb = $poster ?: sprintf( 'https://i.ytimg.com/vi/%s/hqdefault.jpg', $yt_id );
+			ob_start();
+			?>
+			<div class="cvlms-player" data-provider="youtube" data-video-id="<?php echo esc_attr( $yt_id ); ?>" data-item-id="<?php echo esc_attr( (string) $item_id ); ?>" data-custom="<?php echo $custom ? '1' : '0'; ?>" data-speed="<?php echo $speed ? '1' : '0'; ?>" data-poster="<?php echo esc_url( $thumb ); ?>">
+				<div class="cvlms-player__ratio">
+					<button type="button" class="cvlms-player__facade" aria-label="<?php esc_attr_e( 'Play video', 'cartvai-lms' ); ?>">
+						<img src="<?php echo esc_url( $thumb ); ?>" alt="" loading="lazy" decoding="async" />
+						<span class="cvlms-player__bigplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+					</button>
+				</div>
+			</div>
+			<?php
+			return (string) ob_get_clean();
+		}
+
+		$vimeo_id = self::extract_vimeo_id( $url );
+		if ( '' !== $vimeo_id ) {
+			$embed = add_query_arg(
+				array(
+					'dnt'      => 1,
+					'title'    => 0,
+					'byline'   => 0,
+					'portrait' => 0,
+				),
+				'https://player.vimeo.com/video/' . $vimeo_id
+			);
+			return '<div class="cvlms-player" data-provider="vimeo" data-item-id="' . esc_attr( (string) $item_id ) . '"><div class="cvlms-player__ratio"><iframe src="' . esc_url( $embed ) . '" title="' . esc_attr__( 'Lesson video', 'cartvai-lms' ) . '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>';
+		}
+
+		$attrs = 'controls playsinline preload="metadata"';
+		if ( CVLMS_Settings::get( 'player_disable_download' ) ) {
+			$attrs .= ' controlsList="nodownload" disablePictureInPicture';
+		}
+		if ( $poster ) {
+			$attrs .= ' poster="' . esc_url( $poster ) . '"';
+		}
+		return '<div class="cvlms-player" data-provider="html5" data-item-id="' . esc_attr( (string) $item_id ) . '"><div class="cvlms-player__ratio"><video ' . $attrs . '><source src="' . esc_url( $url ) . '" /></video></div></div>';
+	}
+}

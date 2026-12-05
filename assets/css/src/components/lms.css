@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Component: LMS-specific admin pieces (builder, editor boxes, thumbnails)
+   ========================================================================== */
+@layer components {
+  /* Meta boxes on course / lesson / quiz screens */
+  .cvlms-postbox .inside {
+    @apply cv:px-4 cv:py-4 cv:m-0;
+  }
+  .cvlms-postbox .postbox-header h2 {
+    @apply cv:text-sm cv:font-semibold;
+  }
+  .cvlms-postbox [hidden] {
+    display: none !important;
+  }
+
+  /* Drag & drop */
+  .cvlms-handle {
+    @apply cv:inline-flex cv:items-center cv:justify-center cv:select-none;
+  }
+  .cvlms-handle:active {
+    cursor: grabbing;
+  }
+  .cvlms-topic.is-dragging,
+  .cvlms-item.is-dragging,
+  [data-cvlms-q].is-dragging {
+    @apply cv:opacity-50 cv:border-dashed cv:border-blue-400;
+  }
+  .cvlms-items:empty::after {
+    content: "";
+    @apply cv:block cv:h-8;
+  }
+
+  /* Toast */
+  .cvlms-toast[hidden] {
+    display: none !important;
+  }
+
+  /* Modal overlay above the WP admin bar */
+  .cvlms-modal {
+    z-index: 100001;
+  }
+
+  /* Certificate template thumbnails (settings) */
+  .cvlms-tpl-thumb::before,
+  .cvlms-tpl-thumb::after {
+    content: "";
+    position: absolute;
+  }
+  .cvlms-tpl-thumb--classic::before {
+    inset: 6px;
+    border: 2px double var(--cartvai-primary, #2563eb);
+  }
+  .cvlms-tpl-thumb--classic::after {
+    left: 25%;
+    right: 25%;
+    top: 45%;
+    height: 4px;
+    border-radius: 2px;
+    background: #cbd5e1;
+    box-shadow: 0 -12px 0 -1px #94a3b8, 0 10px 0 #e2e8f0;
+  }
+  .cvlms-tpl-thumb--modern::before {
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 28%;
+    background: var(--cartvai-primary, #2563eb);
+  }
+  .cvlms-tpl-thumb--modern::after {
+    left: 36%;
+    right: 10%;
+    top: 40%;
+    height: 4px;
+    border-radius: 2px;
+    background: #cbd5e1;
+    box-shadow: 0 -12px 0 -1px #94a3b8, 0 10px 0 #e2e8f0;
+  }
+  .cvlms-tpl-thumb--minimal::before {
+    left: 12%;
+    right: 12%;
+    bottom: 22%;
+    height: 1px;
+    background: #94a3b8;
+  }
+  .cvlms-tpl-thumb--minimal::after {
+    left: 12%;
+    width: 40%;
+    top: 30%;
+    height: 5px;
+    border-radius: 2px;
+    background: #1e293b;
+    box-shadow: 0 10px 0 -1px #cbd5e1;
+  }
+}

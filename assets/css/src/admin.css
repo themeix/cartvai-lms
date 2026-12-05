@@ -1,0 +1,403 @@
+/* ==========================================================================
+   CartVai LMS - Admin Stylesheet (shares the CartVai Ecommerce design system)
+   Powered by Tailwind CSS v4.3+ (Layered, Prefixed, Zero Preflight)
+   ========================================================================== */
+
+/* 1. Declare layers */
+@layer theme, base, components, utilities;
+
+/* 2. Import Tailwind theme and utilities with cv: prefix — NO Preflight! */
+@import "tailwindcss/theme.css" layer(theme) prefix(cv);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(cv);
+
+/* 3. Explicit source paths for utility class generation (LMS only) */
+@source "../../../includes/**/*.php";
+@source "../../js/admin.js";
+
+/* 4. Runtime design tokens */
+@import "./tokens.css";
+
+/* 5. Tailwind v4 theme mapping */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+               'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
+               'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-3xs: 0.625rem;
+  --text-3xs--line-height: 0.875rem;
+  --color-cartvai-primary: var(--cartvai-primary);
+  --color-cartvai-primary-hover: var(--cartvai-primary-hover);
+  --color-cartvai-primary-light: var(--cartvai-primary-light);
+  --color-cartvai-surface: var(--cartvai-surface);
+  --color-cartvai-bg: var(--cartvai-bg);
+  --color-cartvai-border: var(--cartvai-border);
+  --color-cartvai-text: var(--cartvai-text);
+  --color-cartvai-text-muted: var(--cartvai-text-muted);
+  --color-cartvai-success: var(--cartvai-success);
+  --color-cartvai-warning: var(--cartvai-warning);
+  --color-cartvai-danger: var(--cartvai-danger);
+  --color-cartvai-info: var(--cartvai-info);
+}
+
+/* 6. Base resets & WordPress skin neutralization */
+@import "./base/reset.css" layer(base);
+@import "./base/wordpress.css" layer(base);
+
+/* 7. Reusable Tailwind component recipes */
+@import "./components/buttons.css" layer(components);
+@import "./components/forms.css" layer(components);
+@import "./components/cards.css" layer(components);
+@import "./components/tables.css" layer(components);
+@import "./components/badges.css" layer(components);
+@import "./components/modals.css" layer(components);
+@import "./components/layout.css" layer(components);
+@import "./components/pagination.css" layer(components);
+@import "./components/lms.css" layer(components);
+
+
+
+/* ==========================================================
+   CARTVAI / WORDPRESS CORE COMPATIBILITY (INTENTIONALLY UNLAYERED)
+   Overrides unlayered WordPress forms.css, common.css & wp-admin.css
+   with modern CSS :is() & :not() — zero selector repetition
+   ========================================================== */
+
+/* 1. Neutralize WP typography and link resets */
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) {
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+               'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
+               'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(h1, h2, h3, h4, h5, h6, p, blockquote, figure, dl, dd) {
+  margin: 0;
+}
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(a) {
+ color: inherit;
+ }
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(h1, h2, h3, h4, h5, h6) {
+  padding: 0;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  color: inherit;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) p {
+  font-size: inherit;
+  line-height: inherit;
+ 
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(h1, h2, h3, h4, h5, h6, p, blockquote, figure, dl, dd):is([class*="cv:mt-"], [class*="mt-"]) {
+  margin-top: revert-layer;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(h1, h2, h3, h4, h5, h6, p, blockquote, figure, dl, dd):is([class*="cv:mb-"], [class*="mb-"]) {
+  margin-bottom: revert-layer;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(h1, h2, h3, h4, h5, h6, p, blockquote, figure, dl, dd):is([class*="cv:my-"], [class*="my-"]) {
+  margin-top: revert-layer;
+  margin-bottom: revert-layer;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(h1, h2, h3, h4, h5, h6, p, blockquote, figure, dl, dd):is([class*="cv:m-"], [class*="m-"]) {
+  margin: revert-layer;
+}
+
+/* WP core hardcodes p, h1, h2, h3, and input/select/button typography unlayered (e.g. font-size/font-weight inheritance or fixed px),
+   which beats layered cv:text-* and cv:font-* utilities. All elements that opt into
+   utility sizes and weights re-assert them unlayered with !important mirrors. */
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:text-2xs"] {
+  font-size: 0.6875rem !important;
+  line-height: 1rem !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:text-xs"] {
+  font-size: 0.75rem !important;
+  line-height: 1rem !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:text-sm"] {
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:text-base"] {
+  font-size: 1rem !important;
+  line-height: 1.5rem !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:text-lg"] {
+  font-size: 1.125rem !important;
+  line-height: 1.75rem !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:text-xl"] {
+  font-size: 1.25rem !important;
+  line-height: 1.75rem !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:text-2xl"] {
+  font-size: 1.5rem !important;
+  line-height: 2rem !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:text-3xl"] {
+  font-size: 1.875rem !important;
+  line-height: 2.25rem !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:font-normal"] {
+  font-weight: 400 !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:font-medium"] {
+  font-weight: 500 !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:font-semibold"] {
+  font-weight: 600 !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:font-bold"] {
+  font-weight: 700 !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:leading-relaxed"] {
+  line-height: 1.625 !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:leading-tight"] {
+  line-height: 1.25 !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) [class*="cv:leading-none"] {
+  line-height: 1 !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) a:where(:not(.button, .button-primary, .button-link, .button-link-delete, [class*="text-"], [class*="cv:text-"])) {
+  color: inherit;
+  text-decoration: none;
+  transition-property: inherit;
+  transition-duration: inherit;
+  transition-timing-function: ease-in;
+  box-shadow: none;
+}
+
+/* 2. Unlayered Button & Action Controls Reset */
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(button, input[type="button"], input[type="submit"], .cv-btn, .cartvai-btn) {
+  font-family: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Solid WooCommerce migration buttons: drop the wp-admin default border ring */
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) .cartvai-btn-woo {
+  border: none;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(.cv-btn, .cartvai-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(.cv-btn, .cartvai-btn, button):is([class*="cv:h-"], [class*="h-"]) {
+  height: revert-layer;
+  min-height: revert-layer;
+}
+
+/* Quick Order Status Control Active Checkmark & Loading States */
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) .cartvai-status-btn.active:not(.is-loading)::before {
+  content: "✓ ";
+  font-weight: 800;
+  color: #2563eb;
+  margin-right: 0.25rem;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) .cartvai-status-btn.is-loading {
+  opacity: 0.85;
+  cursor: wait !important;
+  pointer-events: none;
+}
+
+@keyframes cv-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cartvai-btn-spinner {
+  animation: cv-spin 0.75s linear infinite;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) .cartvai-order-status-pill.is-loading {
+  opacity: 0.85;
+  cursor: wait !important;
+  pointer-events: none;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) .cartvai-order-status-pill.is-loading .cartvai-status-dot {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid currentColor;
+  border-top-color: transparent !important;
+  border-radius: 9999px;
+  animation: cv-spin 0.65s linear infinite;
+  background-color: transparent !important;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) .cartvai-order-status-pill.is-loading .cartvai-status-arrow {
+  opacity: 0.4;
+}
+
+/* 3. Universal Form Controls Reset (Single-line inputs, selects) */
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(
+  input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="file"], [type="range"], [type="hidden"], [type="image"], [type="color"]),
+  select,
+  .wp-core-ui select
+) {
+  border: 1px solid var(--cartvai-border, #cbd5e1);
+  border-radius: var(--cartvai-radius, 8px);
+  background-color: var(--cartvai-surface, #ffffff);
+  color: var(--cartvai-text, #0f172a);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 12px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* 3. Textarea: multi-line box model, auto-height, comfortable padding */
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) textarea {
+  border: 1px solid var(--cartvai-border, #cbd5e1);
+  border-radius: var(--cartvai-radius, 8px);
+  background-color: var(--cartvai-surface, #ffffff);
+  color: var(--cartvai-text, #0f172a);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  height: auto;
+  min-height: 72px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  resize: vertical;
+}
+
+/* Allow explicit Tailwind utility height and padding to override unlayered resets */
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(input, select, textarea):is([class*="cv:h-"], [class*="h-"]) {
+  height: revert-layer;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(input, select, textarea):is([class*="cv:min-h-"], [class*="min-h-"]) {
+  min-height: revert-layer;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(input, select, textarea):is([class*="cv:p-"], [class*="cv:px-"], [class*="cv:py-"], [class*="cv:pl-"], [class*="cv:pr-"], [class*="cv:pt-"], [class*="cv:pb-"], [class*="p-"], [class*="px-"], [class*="py-"]) {
+  padding: revert-layer;
+}
+
+/* 4. Select dropdown styling & chevron arrow space */
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(select, .wp-core-ui select) {
+  padding-right: 32px;
+  background-position: right 10px center;
+  background-size: 16px 16px;
+  cursor: pointer;
+}
+
+/* 5. Universal Focus State */
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(
+  input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="file"], [type="range"], [type="hidden"], [type="image"], [type="color"]),
+  select,
+  .wp-core-ui select,
+  textarea
+):focus {
+  border-color: var(--cartvai-primary, #2563eb);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* 6. Dashicons relative scaling & optical centering */
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app, .cartvai-pro-admin) .dashicons,
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app, .cartvai-pro-admin) span.dashicons,
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app, .cartvai-pro-admin) [class*="dashicons"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto;
+  height: auto;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app, .cartvai-pro-admin) .dashicons:before,
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app, .cartvai-pro-admin) span.dashicons:before,
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app, .cartvai-pro-admin) [class*="dashicons"]:before {
+  display: inline-block !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  width: auto !important;
+  height: auto !important;
+  font-size: inherit !important;
+  color: inherit;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 7. Unlayered normalization for action buttons and status dropdowns */
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) button.cartvai-quick-status-opt {
+  min-height: auto !important;
+  line-height: normal !important;
+}
+
+:is(.cartvai-wrap, .cartvai-admin-wrap, #cartvai-app) :is(.js-save-modal-note, .js-save-quick-note, [class*="cv:border-none"], [class*="cv:border-0"]) {
+  border: none !important;
+  border-width: 0 !important;
+  outline: none !important;
+}
+ 
+/* --------------------------------------------------------------------------
+   WooCommerce migration progress — in-flight shimmer so the bar shows
+   activity while a chunk request is processing.
+   -------------------------------------------------------------------------- */
+.cartvai-woo-import-progress__bar.is-busy {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.3) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.3) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 14px 14px;
+  animation: cartvai-progress-shimmer 0.7s linear infinite;
+}
+
+@keyframes cartvai-progress-shimmer {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 14px 0;
+  }
+}

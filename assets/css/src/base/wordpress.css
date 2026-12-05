@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Base: WordPress Admin Skin & Control Neutralization
+   Strictly scoped to Cartvai screens — zero global bleed into wp-admin
+   ========================================================================== */
+
+/* Dashicons: WP core hard-codes 20px box and shorthand, preventing scaling.
+   Inside Cartvai screens, icons scale relative to font-size. */
+#wpbody-content .cartvai-wrap .dashicons,
+#wpbody-content .cartvai-admin-wrap .dashicons,
+#wpbody-content .cartvai-app .dashicons,
+#wpbody-content #cartvai-app .dashicons {
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+#wpbody-content .cartvai-wrap .dashicons:before,
+#wpbody-content .cartvai-admin-wrap .dashicons:before,
+#wpbody-content .cartvai-app .dashicons:before,
+#wpbody-content #cartvai-app .dashicons:before {
+  font-size: inherit;
+  line-height: 1;
+}
+
+/* Neutralize unlayered WP admin link blue (#2271b1) and forced underline.
+   :where() maintains specificity above skin rules, below component classes. */
+#wpbody-content .cartvai-wrap a:where(:not(.button, .button-primary, .button-link, .button-link-delete)),
+#wpbody-content .cartvai-admin-wrap a:where(:not(.button, .button-primary, .button-link, .button-link-delete)),
+#wpbody-content .cartvai-app a:where(:not(.button, .button-primary, .button-link, .button-link-delete)),
+#wpbody-content #cartvai-app a:where(:not(.button, .button-primary, .button-link, .button-link-delete)),
+#cartvai-app a:where(:not(.button, .button-primary, .button-link, .button-link-delete)) {
+  color: unset;
+  text-decoration: none;
+  transition-property: all;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+#wpbody-content .cartvai-wrap a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):hover,
+#wpbody-content .cartvai-wrap a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):active,
+#wpbody-content .cartvai-wrap a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):focus,
+#wpbody-content .cartvai-admin-wrap a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):hover,
+#wpbody-content .cartvai-admin-wrap a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):active,
+#wpbody-content .cartvai-admin-wrap a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):focus,
+#wpbody-content .cartvai-app a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):hover,
+#wpbody-content .cartvai-app a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):active,
+#wpbody-content .cartvai-app a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):focus,
+#wpbody-content #cartvai-app a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):hover,
+#wpbody-content #cartvai-app a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):active,
+#wpbody-content #cartvai-app a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):focus,
+#cartvai-app a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):hover,
+#cartvai-app a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):active,
+#cartvai-app a:where(:not(.button, .button-primary, .button-link, .button-link-delete)):focus {
+  color: inherit;
+}
+
+/* Neutralize unlayered WP forms.css inputs (40px height, 2px radius, #8c8f94 border)
+   so layered Tailwind utilities win cleanly with clean SaaS defaults. */
+#wpbody-content .cartvai-wrap :is(input[type="text"], input[type="search"], input[type="email"], input[type="tel"], input[type="number"], input[type="password"], select),
+#wpbody-content .cartvai-admin-wrap :is(input[type="text"], input[type="search"], input[type="email"], input[type="tel"], input[type="number"], input[type="password"], select),
+#wpbody-content .cartvai-app :is(input[type="text"], input[type="search"], input[type="email"], input[type="tel"], input[type="number"], input[type="password"], select),
+#wpbody-content #cartvai-app :is(input[type="text"], input[type="search"], input[type="email"], input[type="tel"], input[type="number"], input[type="password"], select) {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 12px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+#wpbody-content .cartvai-wrap textarea,
+#wpbody-content .cartvai-admin-wrap textarea,
+#wpbody-content .cartvai-app textarea,
+#wpbody-content #cartvai-app textarea {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  height: auto;
+  min-height: 72px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+#wpbody-content .cartvai-wrap :is(input[type="text"], input[type="search"], input[type="email"], input[type="tel"], input[type="number"], input[type="password"], select, textarea):focus,
+#wpbody-content .cartvai-admin-wrap :is(input[type="text"], input[type="search"], input[type="email"], input[type="tel"], input[type="number"], input[type="password"], select, textarea):focus,
+#wpbody-content .cartvai-app :is(input[type="text"], input[type="search"], input[type="email"], input[type="tel"], input[type="number"], input[type="password"], select, textarea):focus,
+#wpbody-content #cartvai-app :is(input[type="text"], input[type="search"], input[type="email"], input[type="tel"], input[type="number"], input[type="password"], select, textarea):focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+#wpbody-content .cartvai-wrap select,
+#wpbody-content .cartvai-admin-wrap select,
+#wpbody-content .cartvai-app select,
+#wpbody-content #cartvai-app select {
+  padding-right: 32px;
+  background-position: right 10px center;
+  background-size: 16px 16px;
+}
+
+/* Header subtitles: intentional tight 4px top margin under heading */
+#wpbody-content .cartvai-wrap .cartvai-page-header p,
+#wpbody-content .cartvai-wrap .cartvai-dashboard-header__desc,
+#wpbody-content .cartvai-wrap .cartvai-page-header__subtitle,
+.cartvai-page-header p,
+.cartvai-dashboard-header__desc,
+.cartvai-page-header__subtitle {
+  margin-top: 4px;
+  margin-bottom: 0;
+  line-height: 1.4;
+}

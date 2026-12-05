@@ -1,0 +1,2884 @@
+# Copyright (C) 2026 CartVai
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: CartVai LMS 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cartvai-lms\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-05T16:37:09+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: cartvai-lms\n"
+
+#. Plugin Name of the plugin
+#: cartvai-lms.php
+#: includes/admin/class-cvlms-admin.php:94
+#: includes/admin/class-cvlms-admin.php:95
+#: includes/class-cvlms-privacy.php:34
+#: includes/class-cvlms-privacy.php:46
+#: includes/class-cvlms-privacy.php:59
+msgid "CartVai LMS"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: cartvai-lms.php
+msgid "https://cartvai.com/"
+msgstr ""
+
+#. Description of the plugin
+#: cartvai-lms.php
+msgid "Learning Management System extension for CartVai Ecommerce: courses, lessons, quizzes, progress tracking, drip content, certificates, announcements, Q&A and reviews."
+msgstr ""
+
+#. Author of the plugin
+#: cartvai-lms.php
+msgid "CartVai"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-ajax.php:49
+#: includes/admin/class-cvlms-admin-ajax.php:198
+#: includes/admin/class-cvlms-admin-ajax.php:243
+#: includes/admin/class-cvlms-admin-ajax.php:403
+#: includes/admin/class-cvlms-admin-ajax.php:444
+#: includes/class-cvlms-account.php:654
+#: includes/class-cvlms-engagement.php:217
+#: includes/class-cvlms-engagement.php:230
+#: includes/class-cvlms-engagement.php:472
+#: includes/class-cvlms-quizzes.php:591
+#: includes/class-cvlms-quizzes.php:605
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-ajax.php:88
+msgid "You cannot edit this course."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-ajax.php:99
+msgid "You cannot edit this quiz."
+msgstr ""
+
+#. translators: %d: number of questions
+#: includes/admin/class-cvlms-admin-ajax.php:127
+#, php-format
+msgid "%d question"
+msgid_plural "%d questions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-cvlms-admin-ajax.php:160
+#: includes/admin/class-cvlms-admin-ajax.php:194
+#: includes/admin/class-cvlms-admin-ajax.php:239
+msgid "Please enter a title."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-ajax.php:187
+msgid "Topic not found."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-ajax.php:264
+msgid "Item not found."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-ajax.php:285
+msgid "You are not allowed to delete this item."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-ajax.php:303
+msgid "Invalid order."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-ajax.php:361
+msgid "Invalid question data."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-ajax.php:378
+#: includes/class-cvlms-engagement.php:152
+msgid "Question not found."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-ajax.php:440
+#: includes/admin/views/attempts.php:20
+#: includes/class-cvlms-quizzes.php:622
+msgid "Attempt not found."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-ajax.php:448
+#: includes/class-cvlms-quizzes.php:609
+msgid "Could not update the answer."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:47
+#: templates/single-course.php:98
+msgid "Curriculum"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:48
+msgid "Course settings"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:49
+msgid "Lesson settings"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:50
+#: templates/single-quiz.php:78
+msgid "Questions"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:51
+msgid "Quiz settings"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:122
+msgid "Video URL"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:128
+msgid "Upload"
+msgstr ""
+
+#. translators: %s: file name
+#: includes/admin/class-cvlms-admin-metaboxes.php:130
+#, php-format
+msgid "Media file: %s"
+msgstr ""
+
+#. translators: %s: file name
+#: includes/admin/class-cvlms-admin-metaboxes.php:130
+msgid "YouTube, Vimeo or a direct .mp4 link."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:134
+msgid "Poster image URL"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:137
+msgid "Optional — YouTube thumbnail is used by default"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:202
+msgid "Save the course as a draft to start building the curriculum."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:205
+#: includes/admin/class-cvlms-admin-metaboxes.php:591
+#: includes/class-cvlms-frontend.php:195
+msgid "Loading…"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:224
+#: includes/admin/views/settings.php:14
+msgid "General"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:225
+msgid "Pricing"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:226
+msgid "Intro video"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:227
+msgid "Access & completion"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:235
+#: templates/archive-courses.php:40
+msgid "Level"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:247
+msgid "Duration — hours"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:254
+msgid "Duration — minutes"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:264
+msgid "What students will learn"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:264
+msgid "One point per line."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:265
+#: templates/single-course.php:126
+msgid "Requirements"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:265
+msgid "One requirement per line."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:266
+msgid "This course includes"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:266
+msgid "e.g. \"Downloadable resources\" — one per line."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:287
+#: includes/class-cvlms-helpers.php:197
+msgid "Free"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:287
+msgid "Anyone logged in can enroll."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:288
+msgid "Paid"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:288
+msgid "Sold through a CartVai product."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:300
+msgid "CartVai product"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:314
+msgid "— Select a product —"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:321
+msgid "Students who buy this product are enrolled automatically when the order reaches an access status."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:324
+msgid "Create a new product"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:332
+msgid "Shown on the course page above the enroll button. Falls back to the featured image."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:337
+msgid "Sequential learning"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:337
+msgid "Students must complete each lesson before the next one unlocks."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:338
+#: templates/single-course.php:307
+msgid "Certificate of completion"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:338
+msgid "Award a certificate when the course is 100% complete."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:340
+msgid "Drip schedules are set on each lesson (\"Unlock after N days\")."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:422
+msgid "Course & topic"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:425
+msgid "— Not assigned —"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:448
+msgid "Tip: you can also add and arrange lessons from the course's curriculum builder."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:506
+msgid "Unlock after (days)"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:511
+msgid "Drip content: days after enrollment before this lesson opens. 0 = immediately."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:515
+msgid "Video"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:519
+msgid "Video length"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:524
+msgid "Shown in the curriculum, e.g. 12:30."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:529
+msgid "Free preview"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:529
+msgid "Anyone can watch this lesson without enrolling."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:533
+#: templates/single-lesson.php:82
+msgid "Resources"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:534
+msgid "Downloadable files shown below the lesson for enrolled students."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:537
+#: includes/admin/class-cvlms-admin.php:234
+#: includes/admin/views/settings.php:267
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:539
+msgid "Add files"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:588
+msgid "Save the quiz as a draft to start adding questions."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:607
+msgid "Show correct answers"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:611
+msgid "After passing or using all attempts (recommended)"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:612
+msgid "Always, right after each attempt"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:613
+msgid "Never"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:621
+msgid "Hiding answers until the last attempt prevents students from simply retrying with the right answers."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:625
+msgid "Passing grade (%)"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:632
+msgid "Attempts allowed"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:637
+msgid "0 = unlimited"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:640
+msgid "Time limit (minutes)"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:645
+msgid "0 = no limit. Enforced on the server."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:648
+msgid "Shuffle questions"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:649
+msgid "Shuffle answers"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:102
+#: includes/admin/views/dashboard.php:44
+msgid "LMS Dashboard"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:102
+msgid "Dashboard"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:109
+#: includes/class-cvlms-post-types.php:170
+msgid "Course Categories"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:109
+#: includes/class-cvlms-post-types.php:172
+#: templates/archive-courses.php:51
+msgid "Categories"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:112
+#: includes/admin/class-cvlms-admin.php:747
+#: includes/admin/class-cvlms-admin.php:780
+#: includes/admin/views/students.php:28
+#: includes/class-cvlms-account.php:605
+msgid "Students"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:113
+#: includes/admin/views/dashboard.php:98
+#: includes/admin/views/enrollments.php:26
+#: includes/admin/views/students.php:89
+#: includes/class-cvlms-account.php:588
+#: includes/class-cvlms-post-types.php:152
+msgid "Enrollments"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:114
+#: includes/admin/views/attempts.php:125
+msgid "Quiz Attempts"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:115
+#: includes/admin/views/qa.php:25
+msgid "Q&A"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:116
+#: includes/admin/views/reviews.php:29
+#: templates/single-course.php:103
+msgid "Reviews"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:117
+#: includes/admin/views/announcements.php:23
+#: includes/admin/views/settings.php:285
+#: templates/single-course.php:100
+msgid "Announcements"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:118
+#: includes/admin/views/certificates.php:24
+#: includes/admin/views/settings.php:17
+#: includes/class-cvlms-account.php:76
+#: includes/class-cvlms-account.php:372
+#: includes/class-cvlms-privacy.php:135
+msgid "Certificates"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:119
+#: includes/admin/class-cvlms-admin.php:858
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:195
+#: includes/class-cvlms-frontend.php:175
+msgid "Delete this permanently?"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:196
+msgid "Move this item to the trash?"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:197
+#: includes/class-cvlms-frontend.php:168
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:198
+msgid "Saved"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:199
+#: includes/class-cvlms-frontend.php:169
+msgid "Saving…"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:200
+msgid "Topic title"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:201
+msgid "Lesson title"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:202
+msgid "Quiz title"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:203
+msgid "New topic"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:204
+#: includes/admin/class-cvlms-admin.php:211
+#: includes/class-cvlms-post-types.php:95
+msgid "Lesson"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:205
+#: includes/admin/class-cvlms-admin.php:212
+#: includes/admin/views/attempts.php:154
+#: includes/admin/views/student.php:137
+#: includes/class-cvlms-account.php:325
+#: includes/class-cvlms-post-types.php:125
+#: includes/class-cvlms-privacy.php:113
+#: templates/partials/curriculum-sidebar.php:54
+#: templates/single-course.php:198
+msgid "Quiz"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:206
+#: includes/class-cvlms-account.php:616
+msgid "Edit"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:207
+msgid "Rename"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:208
+#: includes/admin/views/announcements.php:77
+#: includes/admin/views/enrollments.php:101
+#: includes/admin/views/qa.php:87
+#: includes/admin/views/qa.php:106
+#: includes/admin/views/reviews.php:81
+#: includes/class-cvlms-account.php:455
+msgid "Delete"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:209
+msgid "No lessons yet. Add a lesson or quiz."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:210
+msgid "Start by adding your first topic."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:213
+msgid "Draft"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:214
+#: templates/single-course.php:195
+msgid "Preview"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:215
+msgid "Drag to reorder"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:216
+#: includes/admin/class-cvlms-admin.php:219
+#: includes/class-cvlms-frontend.php:189
+#: includes/class-cvlms-privacy.php:163
+msgid "Question"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:217
+msgid "Add question"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:218
+msgid "Edit question"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:220
+msgid "Description (optional)"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:221
+msgid "Explanation shown after answering (optional)"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:222
+msgid "Type"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:223
+#: includes/admin/views/attempts.php:40
+msgid "Marks"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:224
+#: includes/admin/views/attempts.php:58
+msgid "Answers"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:225
+msgid "Answer text"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:226
+msgid "Add answer"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:227
+#: includes/admin/views/attempts.php:42
+#: includes/admin/views/attempts.php:71
+#: includes/class-cvlms-frontend.php:184
+msgid "Correct"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:228
+msgid "Save"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:229
+#: includes/admin/views/student.php:115
+msgid "Cancel"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:230
+msgid "No questions yet."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:231
+msgid "Save the quiz once before adding questions."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:233
+#: includes/admin/views/enrollments.php:94
+msgid "Select"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:235
+msgid "Searching…"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:236
+msgid "No results"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:237
+#: includes/admin/views/settings.php:266
+msgid "Choose image"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:238
+msgid "Choose video"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:239
+msgid "Choose files"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:240
+#: includes/class-cvlms-post-types.php:78
+msgid "Topic"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:241
+msgid "topics"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:242
+msgid "lessons & quizzes"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:243
+msgid "questions"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:244
+msgid "Delete this topic? Its lessons and quizzes will be moved to the trash."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:245
+#: includes/class-cvlms-quizzes.php:870
+msgid "True"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:246
+#: includes/class-cvlms-quizzes.php:874
+msgid "False"
+msgstr ""
+
+#. translators: %d: number of questions
+#: includes/admin/class-cvlms-admin.php:248
+#, php-format
+msgid "%d imported question(s) use a type CartVai LMS cannot grade (short answer, open ended or fill in the blank) and are hidden from students. Recreate them as choice questions if needed."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:263
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#. translators: 1: first row, 2: last row, 3: total rows.
+#: includes/admin/class-cvlms-admin.php:352
+#, php-format
+msgid "Showing %1$s–%2$s of %3$s"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:434
+#: includes/admin/views/dashboard.php:148
+msgid "All courses"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:451
+msgid "Changes saved."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:452
+msgid "Student enrolled."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:453
+msgid "Could not enroll the student. Check the user and course."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:454
+msgid "Enrollment status updated."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:455
+msgid "Deleted."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:456
+msgid "Certificate issued."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:457
+msgid "Could not issue the certificate."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:458
+msgid "Certificate revoked."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:459
+msgid "Announcement published."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:460
+msgid "Please choose a course and fill in the title and message."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:461
+msgid "Reply posted."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:462
+msgid "Progress reset."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:463
+msgid "Migration finished."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:464
+msgid "You are not allowed to do that."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:486
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:746
+msgid "Content"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:748
+msgid "Price"
+msgstr ""
+
+#. translators: 1: lessons, 2: quizzes.
+#: includes/admin/class-cvlms-admin.php:766
+#, php-format
+msgid "%1$d lessons · %2$d quizzes"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:824
+msgid "Instructor profile"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:827
+#: includes/class-cvlms-account.php:634
+msgid "Headline"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:831
+#: includes/class-cvlms-account.php:638
+msgid "Short bio"
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:869
+msgid "CartVai LMS found Tutor LMS courses on this site."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:869
+msgid "Review the migration tool"
+msgstr ""
+
+#: includes/admin/views/announcements.php:23
+msgid "Post updates to everyone enrolled in a course."
+msgstr ""
+
+#: includes/admin/views/announcements.php:28
+msgid "New announcement"
+msgstr ""
+
+#: includes/admin/views/announcements.php:31
+#: includes/admin/views/certificates.php:50
+#: includes/admin/views/enrollments.php:42
+#: includes/admin/views/enrollments.php:80
+#: includes/admin/views/reviews.php:63
+#: includes/admin/views/student.php:83
+#: includes/class-cvlms-account.php:605
+#: includes/class-cvlms-post-types.php:45
+#: includes/class-cvlms-privacy.php:89
+#: includes/class-cvlms-privacy.php:139
+msgid "Course"
+msgstr ""
+
+#: includes/admin/views/announcements.php:35
+#: includes/admin/views/settings.php:229
+msgid "Title"
+msgstr ""
+
+#: includes/admin/views/announcements.php:39
+msgid "Message"
+msgstr ""
+
+#: includes/admin/views/announcements.php:41
+msgid "Basic HTML such as links and bold text is allowed."
+msgstr ""
+
+#: includes/admin/views/announcements.php:45
+msgid "Also email enrolled students"
+msgstr ""
+
+#: includes/admin/views/announcements.php:47
+msgid "Publish announcement"
+msgstr ""
+
+#: includes/admin/views/announcements.php:53
+msgid "Published"
+msgstr ""
+
+#: includes/admin/views/announcements.php:57
+#: includes/admin/views/attempts.php:149
+#: includes/admin/views/certificates.php:46
+#: includes/admin/views/enrollments.php:68
+#: includes/admin/views/qa.php:49
+#: includes/admin/views/reviews.php:58
+#: includes/admin/views/students.php:39
+#: templates/archive-courses.php:47
+msgid "Filter"
+msgstr ""
+
+#: includes/admin/views/announcements.php:62
+msgid "No announcements yet."
+msgstr ""
+
+#. translators: %s: number of emails
+#: includes/admin/views/announcements.php:75
+#, php-format
+msgid "%s emailed"
+msgstr ""
+
+#: includes/admin/views/announcements.php:77
+msgid "Delete this announcement?"
+msgstr ""
+
+#: includes/admin/views/attempts.php:19
+msgid "Quiz attempt"
+msgstr ""
+
+#. translators: 1: student, 2: course
+#: includes/admin/views/attempts.php:27
+#, php-format
+msgid "Attempt by %1$s · %2$s"
+msgstr ""
+
+#: includes/admin/views/attempts.php:31
+msgid "All attempts"
+msgstr ""
+
+#: includes/admin/views/attempts.php:38
+#: includes/admin/views/attempts.php:154
+#: includes/admin/views/student.php:137
+#: includes/class-cvlms-account.php:328
+msgid "Result"
+msgstr ""
+
+#: includes/admin/views/attempts.php:38
+#: includes/admin/views/attempts.php:133
+#: includes/admin/views/attempts.php:169
+#: includes/admin/views/student.php:147
+#: includes/class-cvlms-account.php:343
+#: templates/single-quiz.php:116
+msgid "Passed"
+msgstr ""
+
+#: includes/admin/views/attempts.php:38
+#: includes/admin/views/attempts.php:134
+#: includes/admin/views/attempts.php:169
+#: includes/admin/views/student.php:147
+#: includes/class-cvlms-account.php:343
+#: templates/single-quiz.php:116
+msgid "Failed"
+msgstr ""
+
+#: includes/admin/views/attempts.php:39
+#: includes/admin/views/attempts.php:154
+#: includes/admin/views/student.php:137
+#: includes/class-cvlms-account.php:327
+#: includes/class-cvlms-frontend.php:180
+#: includes/class-cvlms-privacy.php:117
+msgid "Score"
+msgstr ""
+
+#. translators: %d: number of minutes.
+#: includes/admin/views/attempts.php:41
+#: includes/class-cvlms-frontend.php:181
+#: templates/single-quiz.php:80
+msgid "Passing grade"
+msgstr ""
+
+#: includes/admin/views/attempts.php:43
+msgid "Time taken"
+msgstr ""
+
+#: includes/admin/views/attempts.php:59
+msgid "Override a grade if an answer was marked incorrectly."
+msgstr ""
+
+#: includes/admin/views/attempts.php:67
+msgid "Answer:"
+msgstr ""
+
+#: includes/admin/views/attempts.php:68
+msgid "Correct:"
+msgstr ""
+
+#: includes/admin/views/attempts.php:71
+#: includes/class-cvlms-frontend.php:185
+msgid "Incorrect"
+msgstr ""
+
+#: includes/admin/views/attempts.php:74
+msgid "Mark incorrect"
+msgstr ""
+
+#: includes/admin/views/attempts.php:74
+msgid "Mark correct"
+msgstr ""
+
+#: includes/admin/views/attempts.php:86
+msgid "Submitted"
+msgstr ""
+
+#: includes/admin/views/attempts.php:87
+#: templates/single-quiz.php:79
+msgid "Time limit"
+msgstr ""
+
+#: includes/admin/views/attempts.php:88
+msgid "Attempts by student"
+msgstr ""
+
+#: includes/admin/views/attempts.php:94
+msgid "Feedback for the student"
+msgstr ""
+
+#: includes/admin/views/attempts.php:97
+msgid "Delete this attempt permanently?"
+msgstr ""
+
+#: includes/admin/views/attempts.php:97
+msgid "Delete attempt"
+msgstr ""
+
+#: includes/admin/views/attempts.php:98
+msgid "Save feedback"
+msgstr ""
+
+#: includes/admin/views/attempts.php:125
+msgid "Review submissions, adjust grades and leave feedback."
+msgstr ""
+
+#: includes/admin/views/attempts.php:132
+#: includes/admin/views/enrollments.php:53
+#: includes/admin/views/qa.php:35
+#: includes/admin/views/reviews.php:36
+#: includes/class-cvlms-account.php:201
+#: templates/archive-courses.php:52
+msgid "All"
+msgstr ""
+
+#: includes/admin/views/attempts.php:147
+#: includes/admin/views/certificates.php:44
+#: includes/admin/views/enrollments.php:66
+#: includes/admin/views/reviews.php:56
+msgid "Search"
+msgstr ""
+
+#: includes/admin/views/attempts.php:148
+msgid "Student or quiz…"
+msgstr ""
+
+#: includes/admin/views/attempts.php:154
+#: includes/admin/views/certificates.php:50
+#: includes/admin/views/enrollments.php:38
+#: includes/admin/views/enrollments.php:79
+#: includes/admin/views/reviews.php:63
+#: includes/admin/views/student.php:25
+#: includes/admin/views/students.php:56
+#: includes/admin/views/students.php:89
+#: includes/class-cvlms-account.php:415
+#: includes/class-cvlms-certificates.php:350
+msgid "Student"
+msgstr ""
+
+#: includes/admin/views/attempts.php:154
+#: includes/admin/views/enrollments.php:83
+#: includes/admin/views/student.php:137
+#: includes/class-cvlms-account.php:326
+#: includes/class-cvlms-privacy.php:121
+msgid "Date"
+msgstr ""
+
+#: includes/admin/views/attempts.php:157
+msgid "No quiz attempts found."
+msgstr ""
+
+#: includes/admin/views/attempts.php:171
+msgid "Reviewed"
+msgstr ""
+
+#: includes/admin/views/attempts.php:175
+#: includes/admin/views/reviews.php:63
+#: includes/admin/views/student.php:149
+msgid "Review"
+msgstr ""
+
+#: includes/admin/views/certificates.php:25
+msgid "Certificates earned by students. Each one has a public verification ID."
+msgstr ""
+
+#: includes/admin/views/certificates.php:29
+msgid "Design settings"
+msgstr ""
+
+#: includes/admin/views/certificates.php:37
+msgid "Certificates are disabled in Settings. Existing certificates stay valid."
+msgstr ""
+
+#: includes/admin/views/certificates.php:45
+msgid "ID, student or course…"
+msgstr ""
+
+#: includes/admin/views/certificates.php:50
+#: includes/class-cvlms-certificates.php:376
+#: includes/class-cvlms-privacy.php:143
+msgid "Verification ID"
+msgstr ""
+
+#: includes/admin/views/certificates.php:50
+msgid "Issued"
+msgstr ""
+
+#: includes/admin/views/certificates.php:53
+msgid "No certificates issued yet."
+msgstr ""
+
+#: includes/admin/views/certificates.php:62
+#: includes/admin/views/students.php:74
+#: includes/admin/views/students.php:101
+msgid "View"
+msgstr ""
+
+#: includes/admin/views/certificates.php:63
+msgid "Revoke this certificate? The verification ID will stop working."
+msgstr ""
+
+#: includes/admin/views/certificates.php:63
+msgid "Revoke"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:28
+msgid "View catalog"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:36
+msgid "New course"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:45
+msgid "An overview of your courses, students and learning activity."
+msgstr ""
+
+#: includes/admin/views/dashboard.php:45
+msgid "An overview of your own courses and students."
+msgstr ""
+
+#: includes/admin/views/dashboard.php:51
+msgid "Active students"
+msgstr ""
+
+#. translators: %s: number of learners
+#: includes/admin/views/dashboard.php:51
+#, php-format
+msgid "%s active in last 7 days"
+msgstr ""
+
+#. translators: %s: number of learners
+#: includes/admin/views/dashboard.php:52
+msgid "New enrollments"
+msgstr ""
+
+#. translators: %s: percent change
+#: includes/admin/views/dashboard.php:52
+#, php-format
+msgid "%s vs previous 30 days"
+msgstr ""
+
+#. translators: %s: percent change
+#: includes/admin/views/dashboard.php:53
+msgid "Published courses"
+msgstr ""
+
+#. translators: %s: percent change
+#: includes/admin/views/dashboard.php:53
+msgid "Live in your catalog"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:54
+msgid "Certificates issued"
+msgstr ""
+
+#. translators: %s: pass rate
+#: includes/admin/views/dashboard.php:54
+#, php-format
+msgid "%s quiz pass rate"
+msgstr ""
+
+#. translators: %s: number of questions.
+#: includes/admin/views/dashboard.php:79
+#, php-format
+msgid "%s question waiting for an answer"
+msgid_plural "%s questions waiting for an answer"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of reviews.
+#: includes/admin/views/dashboard.php:88
+#, php-format
+msgid "%s review pending approval"
+msgid_plural "%s reviews pending approval"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/views/dashboard.php:99
+msgid "New enrollments per day, last 30 days"
+msgstr ""
+
+#. translators: %s: total
+#: includes/admin/views/dashboard.php:101
+#, php-format
+msgid "Total: %s"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:119
+msgid "Enrollments per day"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:147
+msgid "Top courses"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:152
+msgid "No published courses yet."
+msgstr ""
+
+#. translators: %s: number of students.
+#: includes/admin/views/dashboard.php:168
+#: templates/single-course.php:77
+#, php-format
+msgid "%s student"
+msgid_plural "%s students"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/views/dashboard.php:180
+msgid "Recent activity"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:184
+msgid "No activity yet."
+msgstr ""
+
+#: includes/admin/views/dashboard.php:188
+msgid "enrolled in"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:189
+msgid "passed"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:190
+msgid "failed"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:191
+msgid "earned a certificate for"
+msgstr ""
+
+#. translators: %s: human time difference.
+#: includes/admin/views/dashboard.php:206
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/admin/views/enrollments.php:26
+msgid "Manage who has access to which course."
+msgstr ""
+
+#: includes/admin/views/enrollments.php:31
+msgid "Enroll a student manually"
+msgstr ""
+
+#: includes/admin/views/enrollments.php:32
+msgid "Use a user ID, username or email address of an existing account."
+msgstr ""
+
+#: includes/admin/views/enrollments.php:45
+#: includes/admin/views/student.php:73
+msgid "Enroll"
+msgstr ""
+
+#: includes/admin/views/enrollments.php:67
+msgid "Search student or course…"
+msgstr ""
+
+#: includes/admin/views/enrollments.php:78
+msgid "Select all"
+msgstr ""
+
+#: includes/admin/views/enrollments.php:81
+#: includes/admin/views/reviews.php:63
+#: includes/admin/views/student.php:83
+#: includes/admin/views/students.php:56
+#: includes/class-cvlms-account.php:605
+msgid "Status"
+msgstr ""
+
+#: includes/admin/views/enrollments.php:82
+msgid "Order"
+msgstr ""
+
+#: includes/admin/views/enrollments.php:89
+msgid "No enrollments found."
+msgstr ""
+
+#: includes/admin/views/enrollments.php:98
+msgid "Manual"
+msgstr ""
+
+#: includes/admin/views/enrollments.php:101
+msgid "Delete this enrollment permanently?"
+msgstr ""
+
+#: includes/admin/views/enrollments.php:109
+msgid "Change status to"
+msgstr ""
+
+#. translators: %s: status
+#: includes/admin/views/enrollments.php:112
+#, php-format
+msgid "Set to: %s"
+msgstr ""
+
+#: includes/admin/views/enrollments.php:115
+msgid "Apply to selected"
+msgstr ""
+
+#: includes/admin/views/qa.php:25
+msgid "Answer questions students ask inside lessons."
+msgstr ""
+
+#: includes/admin/views/qa.php:28
+msgid "Q&A is turned off in Settings, so students cannot ask new questions."
+msgstr ""
+
+#: includes/admin/views/qa.php:36
+#: includes/admin/views/qa.php:77
+msgid "Unanswered"
+msgstr ""
+
+#: includes/admin/views/qa.php:37
+#: includes/admin/views/qa.php:77
+#: includes/class-cvlms-account.php:424
+msgid "Open"
+msgstr ""
+
+#: includes/admin/views/qa.php:38
+#: includes/admin/views/qa.php:77
+#: includes/class-cvlms-account.php:424
+msgid "Resolved"
+msgstr ""
+
+#: includes/admin/views/qa.php:56
+msgid "No questions here. Nice work!"
+msgstr ""
+
+#: includes/admin/views/qa.php:87
+msgid "Delete this reply?"
+msgstr ""
+
+#: includes/admin/views/qa.php:98
+#: includes/admin/views/qa.php:107
+#: includes/class-cvlms-account.php:450
+msgid "Reply"
+msgstr ""
+
+#: includes/admin/views/qa.php:99
+msgid "Write your answer…"
+msgstr ""
+
+#: includes/admin/views/qa.php:102
+msgid "Mark as resolved"
+msgstr ""
+
+#: includes/admin/views/qa.php:105
+#: includes/class-cvlms-account.php:452
+msgid "Reopen"
+msgstr ""
+
+#: includes/admin/views/qa.php:105
+msgid "Resolve"
+msgstr ""
+
+#: includes/admin/views/qa.php:106
+msgid "Delete this question and all replies?"
+msgstr ""
+
+#: includes/admin/views/reviews.php:29
+msgid "Approve, hide or remove course reviews."
+msgstr ""
+
+#: includes/admin/views/reviews.php:37
+#: includes/admin/views/reviews.php:78
+msgid "Approved"
+msgstr ""
+
+#: includes/admin/views/reviews.php:38
+#: includes/admin/views/reviews.php:78
+#: includes/class-cvlms-post-types.php:238
+msgid "Pending"
+msgstr ""
+
+#: includes/admin/views/reviews.php:49
+#: includes/class-cvlms-account.php:605
+msgid "Rating"
+msgstr ""
+
+#: includes/admin/views/reviews.php:51
+msgid "Any rating"
+msgstr ""
+
+#: includes/admin/views/reviews.php:57
+msgid "Search…"
+msgstr ""
+
+#: includes/admin/views/reviews.php:66
+msgid "No reviews found."
+msgstr ""
+
+#: includes/admin/views/reviews.php:80
+msgid "Unapprove"
+msgstr ""
+
+#: includes/admin/views/reviews.php:80
+msgid "Approve"
+msgstr ""
+
+#: includes/admin/views/reviews.php:81
+msgid "Delete this review permanently?"
+msgstr ""
+
+#: includes/admin/views/settings.php:15
+msgid "Learning"
+msgstr ""
+
+#: includes/admin/views/settings.php:16
+msgid "Video player"
+msgstr ""
+
+#: includes/admin/views/settings.php:18
+msgid "Emails"
+msgstr ""
+
+#: includes/admin/views/settings.php:19
+msgid "Tools"
+msgstr ""
+
+#: includes/admin/views/settings.php:72
+msgid "LMS Settings"
+msgstr ""
+
+#: includes/admin/views/settings.php:72
+msgid "Configure enrollment, learning rules, the player, certificates and emails."
+msgstr ""
+
+#: includes/admin/views/settings.php:75
+msgid "Settings sections"
+msgstr ""
+
+#: includes/admin/views/settings.php:92
+msgid "Import from Tutor LMS"
+msgstr ""
+
+#: includes/admin/views/settings.php:93
+msgid "Moves courses, topics, lessons, quizzes, enrollments, attempts, ratings, Q&A and lesson progress into CartVai LMS. Post IDs and URLs are kept."
+msgstr ""
+
+#. translators: %s: date
+#: includes/admin/views/settings.php:100
+#, php-format
+msgid "Last migration ran on %s."
+msgstr ""
+
+#: includes/admin/views/settings.php:115
+msgid "The migration changes post types and meta keys in place. Tutor LMS will no longer see these courses afterwards. Make a full database backup first."
+msgstr ""
+
+#: includes/admin/views/settings.php:117
+msgid "I have a recent backup of this site."
+msgstr ""
+
+#: includes/admin/views/settings.php:118
+msgid "Run migration"
+msgstr ""
+
+#: includes/admin/views/settings.php:121
+msgid "No Tutor LMS data was found on this site."
+msgstr ""
+
+#: includes/admin/views/settings.php:127
+msgid "Shortcodes"
+msgstr ""
+
+#: includes/admin/views/settings.php:133
+msgid "Course grid. Optional: category=\"slug\", orderby=\"title\"."
+msgstr ""
+
+#: includes/admin/views/settings.php:134
+msgid "The logged-in student's courses with progress."
+msgstr ""
+
+#: includes/admin/views/settings.php:135
+msgid "Login / register form."
+msgstr ""
+
+#: includes/admin/views/settings.php:136
+msgid "Public instructor profile with their courses."
+msgstr ""
+
+#: includes/admin/views/settings.php:137
+msgid "Certificate verification form."
+msgstr ""
+
+#: includes/admin/views/settings.php:138
+msgid "Stand-alone video player."
+msgstr ""
+
+#: includes/admin/views/settings.php:158
+msgid "Confirmed"
+msgstr ""
+
+#: includes/admin/views/settings.php:159
+msgid "Processing"
+msgstr ""
+
+#: includes/admin/views/settings.php:160
+msgid "Delivered"
+msgstr ""
+
+#: includes/admin/views/settings.php:163
+msgid "Grant access when an order is"
+msgstr ""
+
+#: includes/admin/views/settings.php:165
+msgid "Students get course access as soon as their CartVai order reaches one of these statuses. Cancelled, returned and refunded orders remove access."
+msgstr ""
+
+#: includes/admin/views/settings.php:176
+#: includes/class-cvlms-account.php:77
+#: includes/class-cvlms-account.php:481
+msgid "Course Q&A"
+msgstr ""
+
+#: includes/admin/views/settings.php:176
+msgid "Let enrolled students ask questions inside lessons."
+msgstr ""
+
+#: includes/admin/views/settings.php:177
+msgid "Course reviews"
+msgstr ""
+
+#: includes/admin/views/settings.php:177
+msgid "Let enrolled students rate and review courses."
+msgstr ""
+
+#: includes/admin/views/settings.php:178
+msgid "Hold reviews for approval"
+msgstr ""
+
+#: includes/admin/views/settings.php:178
+msgid "New and edited reviews stay hidden until approved."
+msgstr ""
+
+#: includes/admin/views/settings.php:179
+msgid "Delete all data on uninstall"
+msgstr ""
+
+#: includes/admin/views/settings.php:179
+msgid "Removes courses, enrollments, progress, quizzes and settings when the plugin is deleted. This cannot be undone."
+msgstr ""
+
+#: includes/admin/views/settings.php:184
+msgid "Auto-complete lessons at"
+msgstr ""
+
+#: includes/admin/views/settings.php:186
+msgid "Mark a video lesson complete after the student has watched this share of it. Set 0 to require the \"Mark as complete\" button."
+msgstr ""
+
+#: includes/admin/views/settings.php:191
+msgid "Quizzes must be passed"
+msgstr ""
+
+#: includes/admin/views/settings.php:191
+msgid "A quiz only counts as completed once the student reaches the passing grade."
+msgstr ""
+
+#: includes/admin/views/settings.php:193
+msgid "Sequential learning and drip schedules are set per course and per lesson in the course editor."
+msgstr ""
+
+#: includes/admin/views/settings.php:196
+msgid "Custom YouTube controls"
+msgstr ""
+
+#: includes/admin/views/settings.php:196
+msgid "Use the CartVai control bar and hide YouTube's title bar, share buttons and end-screen suggestions as far as YouTube allows."
+msgstr ""
+
+#: includes/admin/views/settings.php:197
+msgid "Playback speed menu"
+msgstr ""
+
+#: includes/admin/views/settings.php:197
+msgid "Show 0.5×–2× speed options."
+msgstr ""
+
+#: includes/admin/views/settings.php:198
+msgid "Discourage downloads"
+msgstr ""
+
+#: includes/admin/views/settings.php:198
+msgid "Hide the download button and right-click menu on self-hosted videos."
+msgstr ""
+
+#: includes/admin/views/settings.php:202
+msgid "YouTube videos are embedded from youtube-nocookie.com. YouTube's terms do not allow removing its branding entirely, so a small YouTube watermark can still appear briefly when a video starts. For full control, upload videos to your media library or use a private video host."
+msgstr ""
+
+#: includes/admin/views/settings.php:206
+msgid "Enable certificates"
+msgstr ""
+
+#: includes/admin/views/settings.php:206
+msgid "Students who complete 100% of a course can get a certificate."
+msgstr ""
+
+#: includes/admin/views/settings.php:207
+msgid "Issue automatically"
+msgstr ""
+
+#: includes/admin/views/settings.php:207
+msgid "Create the certificate the moment a student finishes the course."
+msgstr ""
+
+#: includes/admin/views/settings.php:209
+msgid "Template"
+msgstr ""
+
+#: includes/admin/views/settings.php:214
+msgid "Classic"
+msgstr ""
+
+#: includes/admin/views/settings.php:215
+msgid "Modern"
+msgstr ""
+
+#: includes/admin/views/settings.php:216
+msgid "Minimal"
+msgstr ""
+
+#: includes/admin/views/settings.php:233
+#: includes/class-cvlms-settings.php:122
+msgid "Certificate of Completion"
+msgstr ""
+
+#: includes/admin/views/settings.php:237
+msgid "Body text"
+msgstr ""
+
+#: includes/admin/views/settings.php:239
+msgid "Shown between the student name and the course title. Placeholders: {student}, {course}, {date}, {site}."
+msgstr ""
+
+#: includes/admin/views/settings.php:241
+#: includes/class-cvlms-settings.php:130
+msgid "has successfully completed the course"
+msgstr ""
+
+#: includes/admin/views/settings.php:245
+msgid "Accent colour"
+msgstr ""
+
+#: includes/admin/views/settings.php:253
+msgid "Logo"
+msgstr ""
+
+#: includes/admin/views/settings.php:254
+msgid "Signature image"
+msgstr ""
+
+#: includes/admin/views/settings.php:273
+msgid "Signer"
+msgstr ""
+
+#: includes/admin/views/settings.php:275
+msgid "Leave empty to use the course instructor's name."
+msgstr ""
+
+#: includes/admin/views/settings.php:277
+msgid "Name"
+msgstr ""
+
+#: includes/admin/views/settings.php:277
+msgid "Signer title"
+msgstr ""
+
+#: includes/admin/views/settings.php:277
+#: includes/class-cvlms-account.php:437
+#: includes/class-cvlms-certificates.php:346
+msgid "Instructor"
+msgstr ""
+
+#: includes/admin/views/settings.php:283
+msgid "Enrollment confirmation"
+msgstr ""
+
+#: includes/admin/views/settings.php:283
+msgid "Email students when they get access to a course."
+msgstr ""
+
+#: includes/admin/views/settings.php:284
+msgid "Certificate earned"
+msgstr ""
+
+#: includes/admin/views/settings.php:284
+msgid "Email students a link to their new certificate."
+msgstr ""
+
+#: includes/admin/views/settings.php:285
+msgid "Allow announcements to be emailed to enrolled students (sent in small batches)."
+msgstr ""
+
+#: includes/admin/views/settings.php:287
+msgid "Emails are sent with wp_mail() using your site name and the certificate accent colour. Use an SMTP plugin for reliable delivery."
+msgstr ""
+
+#: includes/admin/views/settings.php:291
+msgid "Save changes"
+msgstr ""
+
+#: includes/admin/views/student.php:26
+msgid "Student not found."
+msgstr ""
+
+#: includes/admin/views/student.php:41
+msgid "All students"
+msgstr ""
+
+#: includes/admin/views/student.php:48
+msgid "Edit user"
+msgstr ""
+
+#: includes/admin/views/student.php:54
+msgid "Student profile and learning progress"
+msgstr ""
+
+#. translators: %s: date
+#: includes/admin/views/student.php:61
+#, php-format
+msgid "Member since %s"
+msgstr ""
+
+#: includes/admin/views/student.php:63
+#: includes/admin/views/student.php:80
+#: includes/class-cvlms-account.php:587
+#: includes/class-cvlms-post-types.php:44
+#: includes/class-cvlms-post-types.php:54
+#: includes/class-cvlms-post-types.php:55
+#: templates/archive-courses.php:30
+msgid "Courses"
+msgstr ""
+
+#: includes/admin/views/student.php:64
+#: includes/class-cvlms-privacy.php:109
+msgid "Quiz attempts"
+msgstr ""
+
+#: includes/admin/views/student.php:70
+msgid "Enroll in another course"
+msgstr ""
+
+#: includes/admin/views/student.php:83
+#: includes/admin/views/students.php:56
+#: includes/class-cvlms-privacy.php:93
+msgid "Progress"
+msgstr ""
+
+#: includes/admin/views/student.php:83
+msgid "Certificate"
+msgstr ""
+
+#. translators: %s: date
+#: includes/admin/views/student.php:94
+#, php-format
+msgid "Enrolled %s"
+msgstr ""
+
+#: includes/admin/views/student.php:107
+msgid "Issue"
+msgstr ""
+
+#: includes/admin/views/student.php:117
+msgid "Activate"
+msgstr ""
+
+#: includes/admin/views/student.php:119
+msgid "Reset all progress for this course?"
+msgstr ""
+
+#: includes/admin/views/student.php:119
+msgid "Reset progress"
+msgstr ""
+
+#: includes/admin/views/student.php:132
+msgid "Recent quiz attempts"
+msgstr ""
+
+#: includes/admin/views/student.php:133
+msgid "View all"
+msgstr ""
+
+#: includes/admin/views/student.php:140
+msgid "No quiz attempts yet."
+msgstr ""
+
+#. translators: %s: course title
+#: includes/admin/views/students.php:29
+#, php-format
+msgid "Students enrolled in %s"
+msgstr ""
+
+#. translators: %s: course title
+#: includes/admin/views/students.php:29
+msgid "Everyone enrolled in your courses."
+msgstr ""
+
+#: includes/admin/views/students.php:37
+msgid "Search students"
+msgstr ""
+
+#: includes/admin/views/students.php:38
+msgid "Search name or email…"
+msgstr ""
+
+#: includes/admin/views/students.php:56
+#: templates/partials/course-card.php:32
+msgid "Enrolled"
+msgstr ""
+
+#: includes/admin/views/students.php:59
+msgid "No students found."
+msgstr ""
+
+#. translators: 1: completed items, 2: total items.
+#: includes/admin/views/students.php:70
+#: includes/class-cvlms-account.php:247
+#, php-format
+msgid "%1$d of %2$d items"
+msgstr ""
+
+#: includes/admin/views/students.php:89
+msgid "Active courses"
+msgstr ""
+
+#: includes/admin/views/students.php:89
+msgid "Last enrolled"
+msgstr ""
+
+#: includes/admin/views/students.php:89
+msgid "Registered"
+msgstr ""
+
+#: includes/admin/views/students.php:92
+msgid "No students yet."
+msgstr ""
+
+#: includes/class-cvlms-account.php:74
+#: includes/class-cvlms-account.php:169
+msgid "My Courses"
+msgstr ""
+
+#: includes/class-cvlms-account.php:75
+#: includes/class-cvlms-account.php:314
+msgid "Quiz Results"
+msgstr ""
+
+#: includes/class-cvlms-account.php:78
+#: includes/class-cvlms-account.php:505
+msgid "Course Reviews"
+msgstr ""
+
+#: includes/class-cvlms-account.php:108
+#: includes/class-cvlms-account.php:584
+msgid "LMS Management"
+msgstr ""
+
+#: includes/class-cvlms-account.php:108
+#: includes/class-cvlms-account.php:584
+msgid "Instructor Hub"
+msgstr ""
+
+#: includes/class-cvlms-account.php:169
+msgid "Pick up where you left off."
+msgstr ""
+
+#: includes/class-cvlms-account.php:173
+msgid "You have not enrolled in any course yet."
+msgstr ""
+
+#: includes/class-cvlms-account.php:176
+msgid "Browse courses"
+msgstr ""
+
+#: includes/class-cvlms-account.php:202
+msgid "In progress"
+msgstr ""
+
+#: includes/class-cvlms-account.php:203
+#: includes/class-cvlms-account.php:238
+#: includes/class-cvlms-frontend.php:170
+#: templates/single-lesson.php:56
+msgid "Completed"
+msgstr ""
+
+#: includes/class-cvlms-account.php:220
+msgid "Nothing here yet."
+msgstr ""
+
+#: includes/class-cvlms-account.php:254
+#: includes/class-cvlms-emails.php:88
+#: includes/class-cvlms-frontend.php:315
+msgid "Start learning"
+msgstr ""
+
+#: includes/class-cvlms-account.php:254
+msgid "Review course"
+msgstr ""
+
+#: includes/class-cvlms-account.php:254
+#: includes/class-cvlms-frontend.php:315
+msgid "Continue learning"
+msgstr ""
+
+#: includes/class-cvlms-account.php:257
+#: includes/class-cvlms-certificates.php:280
+#: includes/class-cvlms-certificates.php:395
+#: includes/class-cvlms-frontend.php:192
+#: templates/single-course.php:285
+msgid "View certificate"
+msgstr ""
+
+#: includes/class-cvlms-account.php:259
+msgid "Get certificate"
+msgstr ""
+
+#: includes/class-cvlms-account.php:314
+msgid "Your quiz attempts and scores."
+msgstr ""
+
+#: includes/class-cvlms-account.php:316
+msgid "You have not taken any quiz yet."
+msgstr ""
+
+#: includes/class-cvlms-account.php:329
+msgid "Actions"
+msgstr ""
+
+#: includes/class-cvlms-account.php:345
+msgid "Feedback"
+msgstr ""
+
+#: includes/class-cvlms-account.php:348
+#: templates/partials/course-card.php:59
+#: templates/single-quiz.php:117
+msgid "Details"
+msgstr ""
+
+#: includes/class-cvlms-account.php:372
+msgid "Certificates you have earned by completing courses."
+msgstr ""
+
+#: includes/class-cvlms-account.php:374
+msgid "Complete a course to earn your first certificate."
+msgstr ""
+
+#. translators: 1: issue date, 2: verification ID.
+#: includes/class-cvlms-account.php:388
+#, php-format
+msgid "Issued %1$s · ID %2$s"
+msgstr ""
+
+#: includes/class-cvlms-account.php:391
+msgid "View & print"
+msgstr ""
+
+#: includes/class-cvlms-account.php:435
+msgid "User"
+msgstr ""
+
+#: includes/class-cvlms-account.php:447
+msgid "Write a reply"
+msgstr ""
+
+#: includes/class-cvlms-account.php:448
+msgid "Write a reply…"
+msgstr ""
+
+#: includes/class-cvlms-account.php:452
+msgid "Mark resolved"
+msgstr ""
+
+#: includes/class-cvlms-account.php:481
+msgid "Questions you asked and the answers you received."
+msgstr ""
+
+#: includes/class-cvlms-account.php:483
+msgid "You have not asked any question yet. Use the Q&A section inside a lesson to ask one."
+msgstr ""
+
+#: includes/class-cvlms-account.php:505
+msgid "Share your experience to help other students."
+msgstr ""
+
+#: includes/class-cvlms-account.php:507
+msgid "Enroll in a course to leave a review."
+msgstr ""
+
+#. translators: %d: rating
+#: includes/class-cvlms-account.php:519
+#, php-format
+msgid "Rated %d out of 5"
+msgstr ""
+
+#: includes/class-cvlms-account.php:521
+msgid "Pending approval"
+msgstr ""
+
+#: includes/class-cvlms-account.php:524
+msgid "Not reviewed"
+msgstr ""
+
+#: includes/class-cvlms-account.php:530
+msgid "Your rating"
+msgstr ""
+
+#: includes/class-cvlms-account.php:536
+msgid "Your review"
+msgstr ""
+
+#: includes/class-cvlms-account.php:537
+msgid "What did you like about this course?"
+msgstr ""
+
+#: includes/class-cvlms-account.php:538
+msgid "Update review"
+msgstr ""
+
+#: includes/class-cvlms-account.php:538
+msgid "Submit review"
+msgstr ""
+
+#: includes/class-cvlms-account.php:584
+msgid "A quick overview of your teaching."
+msgstr ""
+
+#: includes/class-cvlms-account.php:589
+msgid "Unanswered questions"
+msgstr ""
+
+#: includes/class-cvlms-account.php:593
+msgid "Open LMS dashboard"
+msgstr ""
+
+#: includes/class-cvlms-account.php:595
+msgid "Create a course"
+msgstr ""
+
+#: includes/class-cvlms-account.php:599
+msgid "Your courses"
+msgstr ""
+
+#: includes/class-cvlms-account.php:601
+msgid "You have not created any course yet."
+msgstr ""
+
+#: includes/class-cvlms-account.php:627
+msgid "Questions waiting for an answer"
+msgstr ""
+
+#: includes/class-cvlms-account.php:631
+msgid "Public instructor profile"
+msgstr ""
+
+#: includes/class-cvlms-account.php:635
+msgid "e.g. Senior Web Developer"
+msgstr ""
+
+#: includes/class-cvlms-account.php:641
+msgid "Save profile"
+msgstr ""
+
+#: includes/class-cvlms-account.php:658
+msgid "Profile saved."
+msgstr ""
+
+#: includes/class-cvlms-account.php:724
+msgid "Courses by this instructor"
+msgstr ""
+
+#. translators: 1: course title, 2: announcement title.
+#: includes/class-cvlms-announcements.php:156
+#, php-format
+msgid "[%1$s] %2$s"
+msgstr ""
+
+#: includes/class-cvlms-announcements.php:160
+msgid "Open course"
+msgstr ""
+
+#. translators: %s: course title.
+#: includes/class-cvlms-certificates.php:271
+#, php-format
+msgid "Your certificate for %s"
+msgstr ""
+
+#: includes/class-cvlms-certificates.php:272
+msgid "Congratulations on completing your course!"
+msgstr ""
+
+#. translators: 1: course title, 2: certificate code.
+#: includes/class-cvlms-certificates.php:275
+#, php-format
+msgid "You have earned a certificate for %1$s. Verification ID: %2$s"
+msgstr ""
+
+#: includes/class-cvlms-certificates.php:294
+msgid "Please log in."
+msgstr ""
+
+#. translators: %d: progress percentage.
+#: includes/class-cvlms-certificates.php:303
+#, php-format
+msgid "Complete the whole course to get your certificate. Your progress: %d%%."
+msgstr ""
+
+#: includes/class-cvlms-certificates.php:327
+msgid "This certificate could not be found. Please check the verification ID."
+msgstr ""
+
+#: includes/class-cvlms-certificates.php:327
+msgid "Certificate not found"
+msgstr ""
+
+#: includes/class-cvlms-certificates.php:374
+msgid "Verify a certificate"
+msgstr ""
+
+#: includes/class-cvlms-certificates.php:378
+msgid "Verify"
+msgstr ""
+
+#: includes/class-cvlms-certificates.php:383
+msgid "Valid certificate"
+msgstr ""
+
+#. translators: 1: student name, 2: course title, 3: issue date.
+#: includes/class-cvlms-certificates.php:388
+#, php-format
+msgid "Student: %1$s · Course: %2$s · Issued: %3$s"
+msgstr ""
+
+#: includes/class-cvlms-certificates.php:398
+msgid "No certificate matches this verification ID."
+msgstr ""
+
+#. translators: %s: course title.
+#: includes/class-cvlms-emails.php:79
+#, php-format
+msgid "You are enrolled in %s"
+msgstr ""
+
+#: includes/class-cvlms-emails.php:80
+msgid "Welcome to your new course!"
+msgstr ""
+
+#. translators: 1: student name, 2: course title.
+#: includes/class-cvlms-emails.php:83
+#, php-format
+msgid "Hi %1$s, you now have access to %2$s. Start learning whenever you are ready."
+msgstr ""
+
+#: includes/class-cvlms-engagement.php:136
+msgid "Please log in to ask a question."
+msgstr ""
+
+#: includes/class-cvlms-engagement.php:146
+msgid "Please write your message."
+msgstr ""
+
+#: includes/class-cvlms-engagement.php:165
+msgid "You must be enrolled in this course."
+msgstr ""
+
+#: includes/class-cvlms-engagement.php:185
+msgid "Your message has been posted."
+msgstr ""
+
+#: includes/class-cvlms-engagement.php:434
+msgid "Your review could not be saved. You must be enrolled in the course."
+msgstr ""
+
+#: includes/class-cvlms-engagement.php:439
+msgid "Thanks! Your review will appear after approval."
+msgstr ""
+
+#: includes/class-cvlms-engagement.php:439
+msgid "Thanks! Your review has been saved."
+msgstr ""
+
+#: includes/class-cvlms-engagement.php:453
+msgid "You are not allowed to edit this review."
+msgstr ""
+
+#: includes/class-cvlms-engagement.php:462
+msgid "Review updated."
+msgstr ""
+
+#: includes/class-cvlms-engagement.php:474
+msgid "Updated."
+msgstr ""
+
+#. translators: 1: user ID, 2: course ID.
+#: includes/class-cvlms-enrollment.php:199
+#, php-format
+msgid "Enrollment – User #%1$d – Course #%2$d"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:171
+#: templates/single-lesson.php:56
+msgid "Mark as complete"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:172
+msgid "Mark as incomplete"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:173
+msgid "Submit your answers now?"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:174
+msgid "Some questions are unanswered. Submit anyway?"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:176
+msgid "Time is up! Submitting your answers…"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:177
+msgid "Congratulations, you passed!"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:178
+msgid "You did not reach the passing grade."
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:179
+msgid "Time limit exceeded. This attempt was marked as failed."
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:182
+msgid "Attempts left"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:183
+msgid "Unlimited"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:186
+msgid "Your answer"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:187
+msgid "Correct answer"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:188
+msgid "Explanation"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:190
+msgid "Try again"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:191
+msgid "Next lesson"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:193
+#: templates/single-quiz.php:129
+msgid "Submit quiz"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:194
+msgid "Select all that apply"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:196
+msgid "Close"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:197
+msgid "Instructor feedback"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:198
+msgid "Correct answers will be shown after you pass or use all attempts."
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:201
+msgid "Play"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:202
+msgid "Pause"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:203
+msgid "Mute"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:204
+msgid "Unmute"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:205
+msgid "Fullscreen"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:206
+msgid "Playback speed"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:207
+msgid "Seek"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:208
+msgid "Volume"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:209
+msgid "Replay"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:210
+msgid "Back 10 seconds"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:211
+msgid "Forward 10 seconds"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:247
+msgid "This content is available to enrolled students."
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:287
+msgid "All levels"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:288
+msgid "Beginner"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:289
+msgid "Intermediate"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:290
+msgid "Expert"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:323
+msgid "Log in to enroll"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:329
+msgid "Buy now"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:329
+msgid "Enroll for free"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:368
+msgid "Pagination"
+msgstr ""
+
+#. translators: %d: percentage complete.
+#: includes/class-cvlms-frontend.php:383
+#, php-format
+msgid "%d%% complete"
+msgstr ""
+
+#: includes/class-cvlms-frontend.php:501
+#: includes/class-cvlms-post-types.php:52
+msgid "No courses found."
+msgstr ""
+
+#. translators: %d: number of hours.
+#: includes/class-cvlms-helpers.php:265
+#, php-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of minutes.
+#: includes/class-cvlms-helpers.php:269
+#: templates/single-quiz.php:79
+#, php-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: minutes, 2: seconds.
+#: includes/class-cvlms-helpers.php:384
+#, php-format
+msgid "%1$dm %2$ds"
+msgstr ""
+
+#. translators: %d: user ID.
+#: includes/class-cvlms-helpers.php:410
+#, php-format
+msgid "User #%d"
+msgstr ""
+
+#: includes/class-cvlms-install.php:282
+msgid "LMS Instructor"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:46
+#: includes/class-cvlms-post-types.php:47
+msgid "Add New Course"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:48
+msgid "Edit Course"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:49
+msgid "New Course"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:50
+msgid "View Course"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:51
+msgid "Search Courses"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:53
+msgid "No courses found in Trash."
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:77
+msgid "Topics"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:94
+#: includes/class-cvlms-post-types.php:101
+msgid "Lessons"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:96
+#: includes/class-cvlms-post-types.php:97
+msgid "Add New Lesson"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:98
+msgid "Edit Lesson"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:99
+msgid "Search Lessons"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:100
+msgid "No lessons found."
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:124
+#: includes/class-cvlms-post-types.php:131
+msgid "Quizzes"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:126
+#: includes/class-cvlms-post-types.php:127
+msgid "Add New Quiz"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:128
+msgid "Edit Quiz"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:129
+msgid "Search Quizzes"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:130
+msgid "No quizzes found."
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:153
+msgid "Enrollment"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:171
+msgid "Course Category"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:196
+msgid "Course Tags"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:197
+msgid "Course Tag"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:237
+msgid "Active"
+msgstr ""
+
+#: includes/class-cvlms-post-types.php:239
+msgid "Cancelled"
+msgstr ""
+
+#: includes/class-cvlms-privacy.php:35
+msgid "When you enroll in a course we store your enrollments, lesson progress, quiz attempts (including the IP address used), course questions, reviews and certificates. Certificate verification pages show your display name and course title to anyone with the verification ID."
+msgstr ""
+
+#: includes/class-cvlms-privacy.php:85
+msgid "Course enrollments"
+msgstr ""
+
+#: includes/class-cvlms-privacy.php:125
+msgid "IP address"
+msgstr ""
+
+#: includes/class-cvlms-privacy.php:159
+msgid "Course questions"
+msgstr ""
+
+#: includes/class-cvlms-privacy.php:209
+msgid "Course enrollments were kept because they are linked to orders."
+msgstr ""
+
+#. translators: %s: date the content unlocks.
+#: includes/class-cvlms-progress.php:98
+#, php-format
+msgid "This content unlocks on %s."
+msgstr ""
+
+#. translators: %s: previous lesson title.
+#: includes/class-cvlms-progress.php:104
+#, php-format
+msgid "Complete \"%s\" first to unlock this content."
+msgstr ""
+
+#: includes/class-cvlms-progress.php:316
+msgid "You cannot complete this lesson."
+msgstr ""
+
+#: includes/class-cvlms-progress.php:320
+msgid "Enroll in this course to track your progress."
+msgstr ""
+
+#: includes/class-cvlms-quizzes.php:37
+msgid "Single choice"
+msgstr ""
+
+#: includes/class-cvlms-quizzes.php:38
+msgid "Multiple choice"
+msgstr ""
+
+#: includes/class-cvlms-quizzes.php:39
+msgid "True / False"
+msgstr ""
+
+#: includes/class-cvlms-quizzes.php:263
+#: includes/class-cvlms-quizzes.php:647
+msgid "You are not allowed to take this quiz."
+msgstr ""
+
+#: includes/class-cvlms-quizzes.php:267
+#: includes/class-cvlms-quizzes.php:653
+#: templates/single-quiz.php:97
+msgid "You have used all attempts for this quiz."
+msgstr ""
+
+#: includes/class-cvlms-quizzes.php:465
+msgid "No limit"
+msgstr ""
+
+#: includes/class-cvlms-quizzes.php:626
+msgid "You are not allowed to view this attempt."
+msgstr ""
+
+#: includes/class-cvlms-quizzes.php:641
+msgid "Please log in to take this quiz."
+msgstr ""
+
+#: includes/class-cvlms-quizzes.php:881
+msgid "Question text is required."
+msgstr ""
+
+#: includes/class-cvlms-quizzes.php:884
+msgid "Add at least two answers."
+msgstr ""
+
+#: includes/class-cvlms-quizzes.php:888
+msgid "Mark at least one answer as correct."
+msgstr ""
+
+#: includes/class-cvlms-quizzes.php:891
+msgid "Single choice questions can only have one correct answer."
+msgstr ""
+
+#: includes/class-cvlms-quizzes.php:907
+msgid "Question not found in this quiz."
+msgstr ""
+
+#: includes/class-cvlms-video-player.php:225
+msgid "Play video"
+msgstr ""
+
+#: includes/class-cvlms-video-player.php:246
+msgid "Lesson video"
+msgstr ""
+
+#: templates/archive-courses.php:34
+msgid "Learn new skills at your own pace."
+msgstr ""
+
+#: templates/archive-courses.php:38
+msgid "Search courses"
+msgstr ""
+
+#: templates/archive-courses.php:39
+msgid "Search courses…"
+msgstr ""
+
+#: templates/archive-courses.php:42
+msgid "Any level"
+msgstr ""
+
+#: templates/archive-courses.php:82
+msgid "No courses match your filters."
+msgstr ""
+
+#. translators: 1: student name, 2: course title.
+#: templates/certificate.php:34
+#, php-format
+msgid "Certificate – %1$s – %2$s"
+msgstr ""
+
+#. translators: %s: verification ID
+#: templates/certificate.php:42
+#, php-format
+msgid "Verification ID: %s"
+msgstr ""
+
+#. translators: %s: verification ID
+#: templates/certificate.php:43
+msgid "Print / Save as PDF"
+msgstr ""
+
+#: templates/certificate.php:57
+msgid "This is proudly presented to"
+msgstr ""
+
+#: templates/certificate.php:65
+msgid "Date of issue"
+msgstr ""
+
+#. translators: %s: verification ID
+#: templates/certificate.php:79
+#, php-format
+msgid "Verify this certificate with ID %s"
+msgstr ""
+
+#. translators: %d: number of lessons.
+#: templates/partials/course-card.php:46
+#: templates/single-course.php:292
+#, php-format
+msgid "%d lesson"
+msgid_plural "%d lessons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/partials/course-card.php:57
+msgid "Continue"
+msgstr ""
+
+#: templates/partials/curriculum-sidebar.php:21
+#: templates/single-course.php:154
+#: templates/single-lesson.php:43
+#: templates/single-quiz.php:55
+msgid "Course content"
+msgstr ""
+
+#: templates/partials/curriculum-sidebar.php:27
+msgid "Close course content"
+msgstr ""
+
+#: templates/partials/locked.php:21
+msgid "This content is not available yet"
+msgstr ""
+
+#: templates/partials/locked.php:25
+msgid "Go to previous lesson"
+msgstr ""
+
+#: templates/partials/locked.php:29
+msgid "Enroll to unlock this lesson"
+msgstr ""
+
+#: templates/partials/locked.php:33
+msgid "Join the course to get full access to every lesson and quiz."
+msgstr ""
+
+#: templates/partials/locked.php:34
+msgid "Already enrolled? Log in to continue learning."
+msgstr ""
+
+#: templates/partials/locked.php:39
+msgid "Log in"
+msgstr ""
+
+#: templates/partials/locked.php:41
+msgid "View course"
+msgstr ""
+
+#. translators: %s: number of reviews.
+#: templates/single-course.php:69
+#, php-format
+msgid "(%s review)"
+msgid_plural "(%s reviews)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: date
+#: templates/single-course.php:84
+#, php-format
+msgid "Updated %s"
+msgstr ""
+
+#. translators: %s: instructor name
+#: templates/single-course.php:88
+#, php-format
+msgid "Created by %s"
+msgstr ""
+
+#: templates/single-course.php:96
+msgid "Course sections"
+msgstr ""
+
+#: templates/single-course.php:97
+msgid "Overview"
+msgstr ""
+
+#: templates/single-course.php:110
+msgid "What you will learn"
+msgstr ""
+
+#: templates/single-course.php:120
+msgid "About this course"
+msgstr ""
+
+#: templates/single-course.php:136
+msgid "Your instructor"
+msgstr ""
+
+#. translators: 1: sections, 2: lessons, 3: quizzes.
+#: templates/single-course.php:158
+#, php-format
+msgid "%1$d sections · %2$d lessons · %3$d quizzes"
+msgstr ""
+
+#: templates/single-course.php:163
+msgid "The curriculum is being prepared."
+msgstr ""
+
+#. translators: %d: number of items.
+#: templates/single-course.php:173
+#, php-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of reviews.
+#: templates/single-course.php:237
+#, php-format
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/single-course.php:242
+msgid "Write a review"
+msgstr ""
+
+#: templates/single-course.php:246
+msgid "No reviews yet."
+msgstr ""
+
+#: templates/single-course.php:275
+msgid "Your progress"
+msgstr ""
+
+#. translators: %d: number of quizzes.
+#: templates/single-course.php:299
+#, php-format
+msgid "%d quiz"
+msgid_plural "%d quizzes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: current item number, 2: total items.
+#: templates/single-lesson.php:49
+#, php-format
+msgid "Item %1$d of %2$d"
+msgstr ""
+
+#: templates/single-lesson.php:106
+msgid "Questions about this lesson"
+msgstr ""
+
+#: templates/single-lesson.php:110
+msgid "Question title"
+msgstr ""
+
+#: templates/single-lesson.php:111
+msgid "Question title (optional)"
+msgstr ""
+
+#: templates/single-lesson.php:112
+msgid "Your question"
+msgstr ""
+
+#: templates/single-lesson.php:113
+msgid "Ask the instructor about this lesson…"
+msgstr ""
+
+#: templates/single-lesson.php:114
+msgid "Ask question"
+msgstr ""
+
+#: templates/single-lesson.php:121
+#: templates/single-quiz.php:137
+msgid "Lesson navigation"
+msgstr ""
+
+#: templates/single-lesson.php:124
+#: templates/single-quiz.php:140
+msgid "Previous"
+msgstr ""
+
+#: templates/single-lesson.php:129
+#: templates/single-quiz.php:145
+msgid "Next"
+msgstr ""
+
+#. translators: %d: number of minutes.
+#: templates/single-quiz.php:79
+msgid "None"
+msgstr ""
+
+#: templates/single-quiz.php:81
+msgid "Attempts"
+msgstr ""
+
+#. translators: %d: attempts used
+#: templates/single-quiz.php:84
+#, php-format
+msgid "%d used · unlimited"
+msgstr ""
+
+#. translators: 1: used, 2: allowed
+#: templates/single-quiz.php:85
+#, php-format
+msgid "%1$d of %2$d used"
+msgstr ""
+
+#: templates/single-quiz.php:91
+msgid "You have already passed this quiz."
+msgstr ""
+
+#: templates/single-quiz.php:95
+msgid "This quiz has no questions yet."
+msgstr ""
+
+#: templates/single-quiz.php:100
+msgid "Retake quiz"
+msgstr ""
+
+#: templates/single-quiz.php:100
+msgid "Start quiz"
+msgstr ""
+
+#: templates/single-quiz.php:103
+msgid "The timer starts when you press Start and keeps running if you leave the page."
+msgstr ""
+
+#: templates/single-quiz.php:109
+msgid "Previous attempts"
+msgstr ""
+
+#: templates/single-quiz.php:126
+msgid "answered"
+msgstr ""

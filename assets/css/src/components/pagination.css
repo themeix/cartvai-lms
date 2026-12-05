@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Component: Pagination (Cartvai SaaS Recipe)
+   ========================================================================== */
+@layer components {
+  .cartvai-pagination,
+  .cartvai-pagination-links,
+  .cartvai-recovery-pagination {
+    @apply cv:flex cv:items-center cv:gap-1.5 cv:flex-wrap cv:text-xs;
+  }
+
+  .cartvai-pagination .page-numbers,
+  .cartvai-pagination-links .page-numbers,
+  .cartvai-recovery-pagination .page-numbers {
+    @apply cv:inline-flex cv:items-center cv:justify-center cv:h-8 cv:min-w-8 cv:px-3
+           cv:text-xs cv:font-medium cv:text-slate-600! cv:bg-white
+           cv:border cv:border-slate-200 cv:rounded-md cv:shadow-2xs
+           cv:transition-all cv:duration-150 cv:select-none cv:no-underline;
+  }
+
+  .cartvai-pagination a.page-numbers:hover,
+  .cartvai-pagination-links a.page-numbers:hover,
+  .cartvai-recovery-pagination a.page-numbers:hover {
+    @apply cv:bg-slate-50 cv:border-slate-300 cv:text-slate-900! cv:shadow-xs;
+  }
+
+  .cartvai-pagination a.page-numbers:focus-visible,
+  .cartvai-pagination-links a.page-numbers:focus-visible,
+  .cartvai-recovery-pagination a.page-numbers:focus-visible {
+    @apply cv:outline-none cv:ring-2 cv:ring-cartvai-primary/25 cv:border-cartvai-primary;
+  }
+
+  .cartvai-pagination .page-numbers.current,
+  .cartvai-pagination-links .page-numbers.current,
+  .cartvai-recovery-pagination .page-numbers.current {
+    @apply cv:bg-cartvai-primary cv:text-white! cv:border-transparent cv:font-semibold cv:shadow-2xs cv:cursor-default;
+  }
+
+  .cartvai-pagination .page-numbers.dots,
+  .cartvai-pagination-links .page-numbers.dots,
+  .cartvai-recovery-pagination .page-numbers.dots {
+    @apply cv:bg-transparent cv:border-transparent cv:text-slate-400 cv:shadow-none cv:cursor-default;
+  }
+
+  .cartvai-pagination .page-numbers.prev,
+  .cartvai-pagination .page-numbers.next,
+  .cartvai-pagination-links .page-numbers.prev,
+  .cartvai-pagination-links .page-numbers.next,
+  .cartvai-recovery-pagination .page-numbers.prev,
+  .cartvai-recovery-pagination .page-numbers.next {
+    @apply cv:px-3;
+  }
+ 
+}

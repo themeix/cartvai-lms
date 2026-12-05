@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Component: Cards (Precision Commerce Recipe)
+   ========================================================================== */
+@layer components {
+  .cv-card,
+  .cartvai-card {
+    @apply cv:bg-white cv:border cv:border-slate-200 cv:rounded-lg cv:shadow-xs cv:overflow-hidden;
+  }
+
+  /* Temporary Migration Bridge: Scheduled for removal after template/JS refactor */
+  .cartvai-card--simple { @apply cv:p-5; }
+  .cartvai-card__header { @apply cv:px-5 cv:py-4 cv:border-b cv:border-slate-200/80 cv:bg-white cv:flex cv:items-center cv:justify-between cv:gap-3; }
+  .cartvai-card__body { @apply cv:p-5; }
+
+
+
+  /* Template Card Selection Component */
+  .cartvai-template-card {
+    @apply cv:relative cv:flex cv:flex-col cv:p-3.5 cv:bg-white cv:border cv:border-slate-200 cv:rounded-xl cv:shadow-xs cv:cursor-pointer cv:transition-all cv:duration-200 cv:hover:border-cartvai-primary/50 cv:hover:shadow-sm;
+  }
+  .cartvai-template-card.selected {
+    @apply cv:border-cartvai-primary! cv:ring-2! cv:ring-cartvai-primary/20! cv:bg-blue-50/20!;
+  }
+  .cartvai-template-card.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--cartvai-primary, #2563eb);
+    color: #ffffff;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  }
+}
