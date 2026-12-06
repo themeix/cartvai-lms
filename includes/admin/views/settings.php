@@ -177,6 +177,7 @@ CVLMS_Admin::header( __( 'LMS Settings', 'cartvai-lms' ), __( 'Configure enrollm
 			);
 			$cvlms_toggle( 'qa_enabled', __( 'Course Q&A', 'cartvai-lms' ), __( 'Let enrolled students ask questions inside lessons.', 'cartvai-lms' ), $cvlms_s );
 			$cvlms_toggle( 'reviews_enabled', __( 'Course reviews', 'cartvai-lms' ), __( 'Let enrolled students rate and review courses.', 'cartvai-lms' ), $cvlms_s );
+			$cvlms_toggle( 'reviews_show_date', __( 'Show review dates', 'cartvai-lms' ), __( 'Show when each review was posted on the course page.', 'cartvai-lms' ), $cvlms_s );
 			$cvlms_toggle( 'reviews_moderation', __( 'Hold reviews for approval', 'cartvai-lms' ), __( 'New and edited reviews stay hidden until approved.', 'cartvai-lms' ), $cvlms_s );
 			$cvlms_toggle( 'delete_data_on_uninstall', __( 'Delete all data on uninstall', 'cartvai-lms' ), __( 'Removes courses, enrollments, progress, quizzes and settings when the plugin is deleted. This cannot be undone.', 'cartvai-lms' ), $cvlms_s );
 			?>

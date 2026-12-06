@@ -43,6 +43,7 @@ while ( have_posts() ) :
 		)
 	)['rows'] : array();
 	$cvlms_reviews_on = (bool) CVLMS_Settings::get( 'reviews_enabled' );
+	$cvlms_rev_dates  = (bool) CVLMS_Settings::get( 'reviews_show_date' );
 	$cvlms_reviews    = $cvlms_reviews_on ? CVLMS_Helpers::get_course_reviews( $cvlms_course_id, 20 ) : array();
 	$cvlms_cats       = get_the_terms( $cvlms_course_id, 'cvlms_course_cat' );
 	?>
@@ -250,9 +251,11 @@ while ( have_posts() ) :
 								<?php echo get_avatar( (int) $cvlms_rev->user_id, 40 ); ?>
 								<div>
 									<div class="cvlms-review-head">
-										<strong><?php echo esc_html( (string) $cvlms_rev->comment_author ); ?></strong>
+										<strong><?php echo esc_html( CVLMS_Helpers::public_name( (int) $cvlms_rev->user_id, (string) $cvlms_rev->comment_author ) ); ?></strong>
 										<span class="cvlms-stars"><?php echo esc_html( CVLMS_Helpers::stars( (int) ( $cvlms_rev->rating ?: 5 ) ) ); ?></span>
-										<span class="cvlms-muted"><?php echo esc_html( CVLMS_Helpers::date( (string) $cvlms_rev->comment_date ) ); ?></span>
+										<?php if ( $cvlms_rev_dates ) : ?>
+											<span class="cvlms-muted"><?php echo esc_html( CVLMS_Helpers::date( (string) $cvlms_rev->comment_date ) ); ?></span>
+										<?php endif; ?>
 									</div>
 									<p class="cvlms-review-text"><?php echo esc_html( (string) $cvlms_rev->comment_content ); ?></p>
 								</div>

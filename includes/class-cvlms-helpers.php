@@ -426,6 +426,39 @@ class CVLMS_Helpers {
 	}
 
 	/**
+	 * Name safe to show publicly (reviews, Q&A): never an email address.
+	 *
+	 * Imported accounts often have the email as display name or login, so fall back
+	 * to first/last name and finally to a masked email ("aziz***").
+	 *
+	 * @param int    $user_id  User ID (0 for guests).
+	 * @param string $fallback Stored author name, e.g. comment_author.
+	 */
+	public static function public_name( int $user_id, string $fallback = '' ): string {
+		$user       = $user_id ? get_userdata( $user_id ) : false;
+		$candidates = array();
+		if ( $user ) {
+			$candidates[] = trim( $user->first_name . ' ' . $user->last_name );
+			$candidates[] = (string) $user->display_name;
+			$candidates[] = (string) $user->nickname;
+			$candidates[] = (string) $user->user_login;
+		}
+		$candidates[] = $fallback;
+
+		foreach ( $candidates as $name ) {
+			$name = trim( $name );
+			if ( '' !== $name && ! is_email( $name ) ) {
+				return $name;
+			}
+		}
+
+		$email = $user ? (string) $user->user_email : $fallback;
+		$local = (string) strstr( $email, '@', true );
+		$local = '' !== $local ? $local : $email;
+		return '' !== $local ? mb_substr( $local, 0, 4 ) . '***' : __( 'Student', 'cartvai-lms' );
+	}
+
+	/**
 	 * Build an SQL "IN (...)" fragment of integers, or null when unrestricted.
 	 *
 	 * @param int[]|null $ids IDs.

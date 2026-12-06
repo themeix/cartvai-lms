@@ -4,7 +4,7 @@ Tags: lms, courses, e-learning, quiz, certificates
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,6 +112,13 @@ On the local site go to **LMS → Settings → Tools → Export LMS data**, choo
 Only if **Delete all data on uninstall** is enabled in LMS → Settings → General.
 
 == Changelog ==
+
+= 2.0.1 =
+* Fix: header/footer block styles load in <head> on course, lesson and quiz pages (no flash of unstyled layout with block themes).
+* Fix: course tabs no longer show a scrollbar; tabs scroll smoothly on small screens.
+* Fix: reviews are responsive on mobile; long names wrap and avatars keep their size.
+* Privacy: reviews never show an email address as the reviewer name.
+* New: "Show review dates" setting (LMS → Settings → General) to hide review dates on course pages.
 
 = 2.0.0 =
 * Complete rewrite following WordPress.org coding and security guidelines.

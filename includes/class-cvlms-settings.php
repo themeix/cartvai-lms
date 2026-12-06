@@ -29,6 +29,7 @@ class CVLMS_Settings {
 			'qa_enabled'                => 1,
 			'reviews_enabled'           => 1,
 			'reviews_moderation'        => 0,
+			'reviews_show_date'         => 1,
 			// Learning.
 			'auto_complete_video'       => 90,
 			'require_quizzes_pass'      => 1,

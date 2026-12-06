@@ -22,6 +22,13 @@ class CVLMS_Frontend {
 	private static bool $enqueued = false;
 
 	/**
+	 * Footer part pre-rendered in get_header() (block themes only).
+	 *
+	 * @var string|null
+	 */
+	private static ?string $footer_html = null;
+
+	/**
 	 * Hooks.
 	 */
 	public static function init(): void {
@@ -108,6 +115,20 @@ class CVLMS_Frontend {
 			get_header();
 			return;
 		}
+
+		/*
+		 * Render the header and footer parts before wp_head(), like core's
+		 * template canvas does, so the block styles they enqueue print in
+		 * <head>. Rendering them later leaves the header unstyled until the
+		 * footer styles load (a flash of broken layout).
+		 */
+		ob_start();
+		block_template_part( 'header' );
+		$header_html = (string) ob_get_clean();
+
+		ob_start();
+		block_template_part( 'footer' );
+		self::$footer_html = (string) ob_get_clean();
 		?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -120,7 +141,7 @@ class CVLMS_Frontend {
 		<?php wp_body_open(); ?>
 <div class="wp-site-blocks">
 		<?php
-		block_template_part( 'header' );
+		echo $header_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup.
 	}
 
 	/**
@@ -131,7 +152,12 @@ class CVLMS_Frontend {
 			get_footer();
 			return;
 		}
-		block_template_part( 'footer' );
+		if ( null !== self::$footer_html ) {
+			echo self::$footer_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup.
+			self::$footer_html = null;
+		} else {
+			block_template_part( 'footer' );
+		}
 		echo '</div>';
 		wp_footer();
 		echo '</body></html>';
