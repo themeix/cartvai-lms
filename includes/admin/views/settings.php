@@ -82,6 +82,7 @@ CVLMS_Admin::header( __( 'LMS Settings', 'cartvai-lms' ), __( 'Configure enrollm
 
 	<div class="cv:min-w-0">
 	<?php if ( 'tools' === $cvlms_tab ) : ?>
+		<?php require __DIR__ . '/partials/lms-transfer.php'; ?>
 		<?php require __DIR__ . '/partials/tutor-import.php'; ?>
 		<?php
 		$cvlms_has_legacy = CVLMS_Migrator::has_legacy_data();

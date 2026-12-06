@@ -110,24 +110,30 @@ class CVLMS_Admin_Metaboxes {
 	 * @param int $post_id Post ID.
 	 */
 	private static function video_fields( int $post_id ): void {
-		$video  = get_post_meta( $post_id, '_cvlms_video', true );
-		$video  = is_array( $video ) ? $video : array();
-		$src    = CVLMS_Video_Player::get_post_video( $post_id );
-		$att_id = absint( $video['attachment_id'] ?? 0 );
-		$url    = $att_id ? '' : $src['url'];
+		$video     = get_post_meta( $post_id, '_cvlms_video', true );
+		$video     = is_array( $video ) ? $video : array();
+		$src       = CVLMS_Video_Player::get_post_video( $post_id );
+		$att_id    = absint( $video['attachment_id'] ?? 0 );
+		$url       = $att_id ? '' : $src['url'];
+		$shortcode = (string) ( $video['source_shortcode'] ?? '' );
 		?>
 		<div class="cv:grid cv:grid-cols-1 cv:md:grid-cols-2 cv:gap-4" data-cvlms-video>
 			<?php
 			self::field(
 				__( 'Video URL', 'cartvai-lms' ),
 				'cvlms-video-url',
-				static function () use ( $url, $att_id ) {
+				static function () use ( $url, $att_id, $shortcode ) {
 					echo '<div class="cv:flex cv:gap-2">';
 					echo '<input type="url" id="cvlms-video-url" name="cvlms_video[url]" class="cv-input" value="' . esc_attr( $url ) . '" placeholder="https://www.youtube.com/watch?v=…" />';
 					echo '<input type="hidden" name="cvlms_video[attachment_id]" value="' . esc_attr( (string) $att_id ) . '" data-cvlms-video-att />';
 					echo '<button type="button" class="cv-btn cv-btn-secondary cv-btn-sm" data-cvlms-video-pick>' . esc_html__( 'Upload', 'cartvai-lms' ) . '</button>';
 					echo '</div>';
 					echo '<p class="cv-form-help" data-cvlms-video-file>' . ( $att_id ? esc_html( sprintf( /* translators: %s: file name */ __( 'Media file: %s', 'cartvai-lms' ), wp_basename( (string) get_attached_file( $att_id ) ) ) ) : esc_html__( 'YouTube, Vimeo or a direct .mp4 link.', 'cartvai-lms' ) ) . '</p>';
+					if ( $shortcode && '' === $url && ! $att_id ) {
+						echo '<p class="cv-form-help cv:text-amber-700">' . esc_html( sprintf( /* translators: %s: shortcode, e.g. [fvplayer id="4"] */ __( 'Imported video %s was not found on this site. Paste the video URL here, or import FV Player\'s data, to show it.', 'cartvai-lms' ), $shortcode ) ) . '</p>';
+					} elseif ( $shortcode ) {
+						echo '<p class="cv-form-help">' . esc_html( sprintf( /* translators: %s: shortcode, e.g. [fvplayer id="4"] */ __( 'Imported from %s.', 'cartvai-lms' ), $shortcode ) ) . '</p>';
+					}
 				}
 			);
 			self::field(
@@ -166,7 +172,13 @@ class CVLMS_Admin_Metaboxes {
 			'poster_url'    => esc_url_raw( trim( (string) ( $in['poster_url'] ?? '' ) ) ),
 			'playtime'      => preg_replace( '/[^0-9:]/', '', (string) ( $in['playtime'] ?? ( $existing['playtime'] ?? '' ) ) ),
 		);
-		if ( '' === $video['source'] && '' === $video['playtime'] ) {
+		// Keep sources from an import (FV Player shortcode, Tutor LMS fields) so an empty URL field never erases them.
+		foreach ( array( 'source_shortcode', 'source_youtube', 'source_vimeo', 'source_external_url', 'source_video_id', 'source_embedded', 'runtime' ) as $key ) {
+			if ( isset( $existing[ $key ] ) && '' !== $existing[ $key ] && array() !== $existing[ $key ] ) {
+				$video[ $key ] = $existing[ $key ];
+			}
+		}
+		if ( '' === $video['source'] && '' === $video['playtime'] && empty( $video['source_shortcode'] ) && empty( $video['source_youtube'] ) && empty( $video['source_vimeo'] ) && empty( $video['source_external_url'] ) && empty( $video['source_video_id'] ) && empty( $video['source_embedded'] ) ) {
 			delete_post_meta( $post_id, '_cvlms_video' );
 			return;
 		}

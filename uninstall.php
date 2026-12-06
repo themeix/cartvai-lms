@@ -18,8 +18,9 @@ $cvlms_settings = get_option( 'cvlms_settings', array() );
 // Scheduled events are always cleared.
 wp_clear_scheduled_hook( 'cvlms_send_announcement_batch' );
 wp_clear_scheduled_hook( 'cvlms_tutor_import_cleanup' );
+wp_clear_scheduled_hook( 'cvlms_transfer_cleanup' );
 
-// Uploaded Tutor LMS export files (personal data) are always removed.
+// Uploaded export files (personal data) are always removed.
 $cvlms_upload = wp_upload_dir( null, false );
 $cvlms_import = trailingslashit( $cvlms_upload['basedir'] ) . 'cvlms-import';
 if ( is_dir( $cvlms_import ) ) {
@@ -30,6 +31,7 @@ if ( is_dir( $cvlms_import ) ) {
 	rmdir( $cvlms_import ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
 }
 delete_option( 'cvlms_tutor_import' );
+delete_option( 'cvlms_transfer_job' );
 
 if ( empty( $cvlms_settings['delete_data_on_uninstall'] ) ) {
 	return;

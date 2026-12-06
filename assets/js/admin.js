@@ -881,10 +881,11 @@
 	/* ------------------------------------------------------ Tutor importer */
 
 	function initImporter() {
-		var root = document.querySelector( '[data-cvlms-import]' );
-		if ( ! root ) {
-			return;
-		}
+		document.querySelectorAll( '[data-cvlms-import]' ).forEach( initImportBox );
+	}
+
+	function initImportBox( root ) {
+		var action = root.getAttribute( 'data-cvlms-import' ) || 'tutor_import_step';
 		var start = root.querySelector( '[data-cvlms-import-start]' );
 		var backup = root.querySelector( '[data-cvlms-import-backup]' );
 		var resume = root.querySelector( '[data-cvlms-import-resume]' );
@@ -929,7 +930,7 @@
 			window.onbeforeunload = function () {
 				return true;
 			};
-			post( 'tutor_import_step', payload || {} )
+			post( action, payload || {} )
 				.then( function ( d ) {
 					render( d );
 					if ( d.status === 'running' ) {
@@ -963,14 +964,17 @@
 
 		if ( start ) {
 			start.addEventListener( 'click', function () {
-				var courses = Array.prototype.map.call( root.querySelectorAll( '[data-cvlms-import-course]:checked' ), function ( c ) {
-					return c.value;
-				} );
-				if ( ! courses.length ) {
-					fail( new Error( t.select ) );
-					return;
+				var payload = {};
+				if ( root.querySelector( '[data-cvlms-import-course]' ) ) {
+					var courses = Array.prototype.map.call( root.querySelectorAll( '[data-cvlms-import-course]:checked' ), function ( c ) {
+						return c.value;
+					} );
+					if ( ! courses.length ) {
+						fail( new Error( t.select ) );
+						return;
+					}
+					payload.courses = courses.join( ',' );
 				}
-				var payload = { courses: courses.join( ',' ) };
 				root.querySelectorAll( '[data-cvlms-import-opt]' ).forEach( function ( o ) {
 					payload[ o.getAttribute( 'data-cvlms-import-opt' ) ] = o.checked ? '1' : '';
 				} );

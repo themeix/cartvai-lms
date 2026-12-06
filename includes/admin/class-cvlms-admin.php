@@ -467,6 +467,8 @@ class CVLMS_Admin {
 			'import_ready'   => array( 'success', __( 'Export file checked. Review what will be imported below.', 'cartvai-lms' ) ),
 			'import_failed'  => array( 'error', __( 'The export file could not be used.', 'cartvai-lms' ) ),
 			'import_discarded' => array( 'success', __( 'Uploaded file removed.', 'cartvai-lms' ) ),
+			'transfer_ready'   => array( 'success', __( 'File checked. Review what will be imported below.', 'cartvai-lms' ) ),
+			'transfer_failed'  => array( 'error', __( 'The file could not be used.', 'cartvai-lms' ) ),
 			'denied'         => array( 'error', __( 'You are not allowed to do that.', 'cartvai-lms' ) ),
 		);
 		if ( ! isset( $messages[ $key ] ) ) {

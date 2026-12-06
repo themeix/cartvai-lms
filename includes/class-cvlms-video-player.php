@@ -128,12 +128,19 @@ class CVLMS_Video_Player {
 			$row        = self::get_video_by_id( (int) $meta['video_id'] );
 			$out['url'] = $row ? (string) $row->video_url : '';
 		} elseif ( ! empty( $meta['source_shortcode'] ) && preg_match( '/\[(cartvai_video|fvplayer)[^\]]*\bid=["\']?(\d+)/i', (string) $meta['source_shortcode'], $m ) ) {
-			$row        = self::get_video_by_id( (int) $m[2], 'fvplayer' === strtolower( $m[1] ) );
+			$is_fv = 'fvplayer' === strtolower( $m[1] );
+			$row   = self::get_video_by_id( (int) $m[2], $is_fv );
+			if ( ! $row && $is_fv ) {
+				$row = self::import_fv_player( (int) $m[2] );
+			}
 			$out['url'] = $row ? (string) $row->video_url : '';
 			if ( $row && '' === $out['poster'] ) {
 				$out['poster'] = (string) $row->poster_url;
 			}
-		} else {
+		}
+
+		// Imported (Tutor LMS) sources; also the fallback when a shortcode cannot be resolved.
+		if ( '' === $out['url'] ) {
 			foreach ( array( 'source_youtube', 'source_vimeo', 'source_external_url' ) as $key ) {
 				if ( ! empty( $meta[ $key ] ) ) {
 					$out['url'] = (string) $meta[ $key ];
@@ -174,6 +181,44 @@ class CVLMS_Video_Player {
 			? "SELECT * FROM {$tbl} WHERE legacy_player_id = %d LIMIT 1"
 			: "SELECT * FROM {$tbl} WHERE id = %d LIMIT 1";
 		return $wpdb->get_row( $wpdb->prepare( $sql, $id ) ) ?: null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+	}
+
+	/**
+	 * Copy one FV Player player into the videos table, if FV Player's tables exist on this site.
+	 *
+	 * @param int $player_id FV Player player ID (the id in [fvplayer id="…"]).
+	 */
+	public static function import_fv_player( int $player_id ): ?object {
+		global $wpdb;
+		$players = $wpdb->prefix . 'fv_player_players';
+		$videos  = $wpdb->prefix . 'fv_player_videos';
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- read-only lookup in FV Player's own tables ($wpdb->prefix names).
+		if ( $players !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $players ) ) || $videos !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $videos ) ) ) {
+			return null;
+		}
+		$pl = $wpdb->get_row( $wpdb->prepare( "SELECT id, videos, player_name FROM {$players} WHERE id = %d", $player_id ) );
+		if ( ! $pl ) {
+			return null;
+		}
+		$ids  = array_values( array_filter( array_map( 'absint', explode( ',', (string) $pl->videos ) ) ) );
+		$vrow = $ids ? $wpdb->get_row( $wpdb->prepare( "SELECT src, src1, src2, splash, title FROM {$videos} WHERE id = %d", $ids[0] ) ) : null;
+		// phpcs:enable
+		$url = $vrow ? (string) ( $vrow->src ?: ( $vrow->src1 ?: $vrow->src2 ) ) : '';
+		if ( '' === $url ) {
+			return null;
+		}
+		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+			CVLMS_Install::table( 'videos' ),
+			array(
+				'legacy_player_id' => $player_id,
+				'title'            => (string) ( $vrow->title ?: $pl->player_name ),
+				'video_url'        => esc_url_raw( $url ),
+				'poster_url'       => esc_url_raw( (string) $vrow->splash ),
+				'source_type'      => self::detect_source_type( $url ),
+			),
+			array( '%d', '%s', '%s', '%s', '%s' )
+		);
+		return self::get_video_by_id( $player_id, true );
 	}
 
 	/**

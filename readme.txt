@@ -47,6 +47,7 @@ CartVai LMS turns a CartVai Ecommerce store into a learning platform. Link a cou
 * LMS dashboard with KPIs, an enrollment chart, top courses and recent activity.
 * Students, Enrollments, Quiz Attempts, Q&A, Reviews, Announcements and Certificates screens in the CartVai admin design.
 * "LMS Instructor" role: instructors only see and manage their own courses.
+* Export / import of all LMS data between sites (for example local → live), with every link between courses, lessons, quizzes and students kept.
 * Importer for Tutor LMS data (courses, quizzes, attempts, enrollments, ratings, Q&A, progress).
 * Personal data exporter and eraser for GDPR requests.
 
@@ -96,6 +97,10 @@ Yes. Version 2 renames the internal post types and meta keys to the `cvlms_` pre
 
 Go to **LMS → Settings → Tools** and run the Tutor LMS import after making a backup.
 
+= How do I move my courses from a local site to the live site? =
+
+On the local site go to **LMS → Settings → Tools → Export LMS data**, choose the courses and download the .zip file. On the live site, with CartVai Ecommerce and CartVai LMS active, use **Import LMS data** on the same screen. Students are matched by email address. If the file is larger than the live server's upload limit, copy it into `wp-content/uploads/cvlms-import/` by FTP and pick it from the list. Importing a newer export from the same local site later updates the courses instead of duplicating them.
+
 = Is data deleted when I delete the plugin? =
 
 Only if **Delete all data on uninstall** is enabled in LMS → Settings → General.
@@ -111,6 +116,7 @@ Only if **Delete all data on uninstall** is enabled in LMS → Settings → Gene
 * New: custom video player with privacy-enhanced YouTube embeds.
 * New: server-side quiz timer, attempt limits and answer-reveal rules.
 * New: personal data exporter and eraser.
+* New: export and import LMS data between sites.
 * Changed: English source strings with a Bengali (bn_BD) translation included.
 * Changed: post types, meta keys and templates renamed to `cvlms_*`; existing data is migrated automatically.
 

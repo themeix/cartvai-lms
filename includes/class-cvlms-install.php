@@ -41,6 +41,7 @@ class CVLMS_Install {
 	public static function deactivate(): void {
 		wp_clear_scheduled_hook( 'cvlms_send_announcement_batch' );
 		wp_clear_scheduled_hook( 'cvlms_tutor_import_cleanup' );
+		wp_clear_scheduled_hook( 'cvlms_transfer_cleanup' );
 		flush_rewrite_rules();
 	}
 

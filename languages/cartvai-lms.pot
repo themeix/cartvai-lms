@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T17:05:57+00:00\n"
+"POT-Creation-Date: 2026-12-05T20:35:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cartvai-lms\n"
@@ -45,6 +45,7 @@ msgstr ""
 #: includes/admin/class-cvlms-admin-ajax.php:243
 #: includes/admin/class-cvlms-admin-ajax.php:403
 #: includes/admin/class-cvlms-admin-ajax.php:444
+#: includes/admin/class-cvlms-transfer.php:868
 #: includes/admin/class-cvlms-tutor-import.php:403
 #: includes/class-cvlms-account.php:654
 #: includes/class-cvlms-engagement.php:217
@@ -127,6 +128,8 @@ msgid "Lesson settings"
 msgstr ""
 
 #: includes/admin/class-cvlms-admin-metaboxes.php:50
+#: includes/admin/views/partials/lms-transfer.php:22
+#: includes/admin/views/partials/lms-transfer.php:38
 #: includes/admin/views/partials/tutor-import.php:20
 #: templates/single-quiz.php:78
 msgid "Questions"
@@ -136,264 +139,276 @@ msgstr ""
 msgid "Quiz settings"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:122
+#: includes/admin/class-cvlms-admin-metaboxes.php:123
 msgid "Video URL"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:128
+#: includes/admin/class-cvlms-admin-metaboxes.php:129
 msgid "Upload"
 msgstr ""
 
 #. translators: %s: file name
-#: includes/admin/class-cvlms-admin-metaboxes.php:130
+#: includes/admin/class-cvlms-admin-metaboxes.php:131
 #, php-format
 msgid "Media file: %s"
 msgstr ""
 
 #. translators: %s: file name
-#: includes/admin/class-cvlms-admin-metaboxes.php:130
+#: includes/admin/class-cvlms-admin-metaboxes.php:131
 msgid "YouTube, Vimeo or a direct .mp4 link."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:134
+#. translators: %s: shortcode, e.g. [fvplayer id="4"]
+#: includes/admin/class-cvlms-admin-metaboxes.php:133
+#, php-format
+msgid "Imported video %s was not found on this site. Paste the video URL here, or import FV Player's data, to show it."
+msgstr ""
+
+#. translators: %s: shortcode, e.g. [fvplayer id="4"]
+#: includes/admin/class-cvlms-admin-metaboxes.php:135
+#, php-format
+msgid "Imported from %s."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin-metaboxes.php:140
 msgid "Poster image URL"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:137
+#: includes/admin/class-cvlms-admin-metaboxes.php:143
 msgid "Optional — YouTube thumbnail is used by default"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:202
+#: includes/admin/class-cvlms-admin-metaboxes.php:214
 msgid "Save the course as a draft to start building the curriculum."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:205
-#: includes/admin/class-cvlms-admin-metaboxes.php:591
+#: includes/admin/class-cvlms-admin-metaboxes.php:217
+#: includes/admin/class-cvlms-admin-metaboxes.php:603
 #: includes/class-cvlms-frontend.php:195
 msgid "Loading…"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:224
+#: includes/admin/class-cvlms-admin-metaboxes.php:236
 #: includes/admin/views/settings.php:14
 msgid "General"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:225
+#: includes/admin/class-cvlms-admin-metaboxes.php:237
 msgid "Pricing"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:226
+#: includes/admin/class-cvlms-admin-metaboxes.php:238
 msgid "Intro video"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:227
+#: includes/admin/class-cvlms-admin-metaboxes.php:239
 msgid "Access & completion"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:235
+#: includes/admin/class-cvlms-admin-metaboxes.php:247
 #: templates/archive-courses.php:40
 msgid "Level"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:247
+#: includes/admin/class-cvlms-admin-metaboxes.php:259
 msgid "Duration — hours"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:254
+#: includes/admin/class-cvlms-admin-metaboxes.php:266
 msgid "Duration — minutes"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:264
+#: includes/admin/class-cvlms-admin-metaboxes.php:276
 msgid "What students will learn"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:264
+#: includes/admin/class-cvlms-admin-metaboxes.php:276
 msgid "One point per line."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:265
+#: includes/admin/class-cvlms-admin-metaboxes.php:277
 #: templates/single-course.php:126
 msgid "Requirements"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:265
+#: includes/admin/class-cvlms-admin-metaboxes.php:277
 msgid "One requirement per line."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:266
+#: includes/admin/class-cvlms-admin-metaboxes.php:278
 msgid "This course includes"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:266
+#: includes/admin/class-cvlms-admin-metaboxes.php:278
 msgid "e.g. \"Downloadable resources\" — one per line."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:287
+#: includes/admin/class-cvlms-admin-metaboxes.php:299
 #: includes/class-cvlms-helpers.php:197
 msgid "Free"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:287
+#: includes/admin/class-cvlms-admin-metaboxes.php:299
 msgid "Anyone logged in can enroll."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:288
+#: includes/admin/class-cvlms-admin-metaboxes.php:300
 msgid "Paid"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:288
+#: includes/admin/class-cvlms-admin-metaboxes.php:300
 msgid "Sold through a CartVai product."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:300
+#: includes/admin/class-cvlms-admin-metaboxes.php:312
 msgid "CartVai product"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:314
+#: includes/admin/class-cvlms-admin-metaboxes.php:326
 msgid "— Select a product —"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:321
+#: includes/admin/class-cvlms-admin-metaboxes.php:333
 msgid "Students who buy this product are enrolled automatically when the order reaches an access status."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:324
+#: includes/admin/class-cvlms-admin-metaboxes.php:336
 msgid "Create a new product"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:332
+#: includes/admin/class-cvlms-admin-metaboxes.php:344
 msgid "Shown on the course page above the enroll button. Falls back to the featured image."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:337
+#: includes/admin/class-cvlms-admin-metaboxes.php:349
 msgid "Sequential learning"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:337
+#: includes/admin/class-cvlms-admin-metaboxes.php:349
 msgid "Students must complete each lesson before the next one unlocks."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:338
+#: includes/admin/class-cvlms-admin-metaboxes.php:350
 #: templates/single-course.php:307
 msgid "Certificate of completion"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:338
+#: includes/admin/class-cvlms-admin-metaboxes.php:350
 msgid "Award a certificate when the course is 100% complete."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:340
+#: includes/admin/class-cvlms-admin-metaboxes.php:352
 msgid "Drip schedules are set on each lesson (\"Unlock after N days\")."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:422
+#: includes/admin/class-cvlms-admin-metaboxes.php:434
 msgid "Course & topic"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:425
+#: includes/admin/class-cvlms-admin-metaboxes.php:437
 msgid "— Not assigned —"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:448
+#: includes/admin/class-cvlms-admin-metaboxes.php:460
 msgid "Tip: you can also add and arrange lessons from the course's curriculum builder."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:506
+#: includes/admin/class-cvlms-admin-metaboxes.php:518
 msgid "Unlock after (days)"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:511
+#: includes/admin/class-cvlms-admin-metaboxes.php:523
 msgid "Drip content: days after enrollment before this lesson opens. 0 = immediately."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:515
+#: includes/admin/class-cvlms-admin-metaboxes.php:527
 msgid "Video"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:519
+#: includes/admin/class-cvlms-admin-metaboxes.php:531
 msgid "Video length"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:524
+#: includes/admin/class-cvlms-admin-metaboxes.php:536
 msgid "Shown in the curriculum, e.g. 12:30."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:529
+#: includes/admin/class-cvlms-admin-metaboxes.php:541
 msgid "Free preview"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:529
+#: includes/admin/class-cvlms-admin-metaboxes.php:541
 msgid "Anyone can watch this lesson without enrolling."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:533
+#: includes/admin/class-cvlms-admin-metaboxes.php:545
 #: templates/single-lesson.php:82
 msgid "Resources"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:534
+#: includes/admin/class-cvlms-admin-metaboxes.php:546
 msgid "Downloadable files shown below the lesson for enrolled students."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:537
+#: includes/admin/class-cvlms-admin-metaboxes.php:549
 #: includes/admin/class-cvlms-admin.php:235
-#: includes/admin/views/settings.php:268
+#: includes/admin/views/settings.php:269
 msgid "Remove"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:539
+#: includes/admin/class-cvlms-admin-metaboxes.php:551
 msgid "Add files"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:588
+#: includes/admin/class-cvlms-admin-metaboxes.php:600
 msgid "Save the quiz as a draft to start adding questions."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:607
+#: includes/admin/class-cvlms-admin-metaboxes.php:619
 msgid "Show correct answers"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:611
+#: includes/admin/class-cvlms-admin-metaboxes.php:623
 msgid "After passing or using all attempts (recommended)"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:612
+#: includes/admin/class-cvlms-admin-metaboxes.php:624
 msgid "Always, right after each attempt"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:613
+#: includes/admin/class-cvlms-admin-metaboxes.php:625
 msgid "Never"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:621
+#: includes/admin/class-cvlms-admin-metaboxes.php:633
 msgid "Hiding answers until the last attempt prevents students from simply retrying with the right answers."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:625
+#: includes/admin/class-cvlms-admin-metaboxes.php:637
 msgid "Passing grade (%)"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:632
+#: includes/admin/class-cvlms-admin-metaboxes.php:644
 msgid "Attempts allowed"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:637
+#: includes/admin/class-cvlms-admin-metaboxes.php:649
 msgid "0 = unlimited"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:640
+#: includes/admin/class-cvlms-admin-metaboxes.php:652
 msgid "Time limit (minutes)"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:645
+#: includes/admin/class-cvlms-admin-metaboxes.php:657
 msgid "0 = no limit. Enforced on the server."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:648
+#: includes/admin/class-cvlms-admin-metaboxes.php:660
 msgid "Shuffle questions"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin-metaboxes.php:649
+#: includes/admin/class-cvlms-admin-metaboxes.php:661
 msgid "Shuffle answers"
 msgstr ""
 
@@ -412,22 +427,26 @@ msgid "Course Categories"
 msgstr ""
 
 #: includes/admin/class-cvlms-admin.php:110
+#: includes/admin/class-cvlms-transfer.php:948
 #: includes/class-cvlms-post-types.php:174
 #: templates/archive-courses.php:51
 msgid "Categories"
 msgstr ""
 
 #: includes/admin/class-cvlms-admin.php:113
-#: includes/admin/class-cvlms-admin.php:757
-#: includes/admin/class-cvlms-admin.php:790
+#: includes/admin/class-cvlms-admin.php:759
+#: includes/admin/class-cvlms-admin.php:792
 #: includes/admin/views/students.php:28
 #: includes/class-cvlms-account.php:605
 msgid "Students"
 msgstr ""
 
 #: includes/admin/class-cvlms-admin.php:114
+#: includes/admin/class-cvlms-transfer.php:954
 #: includes/admin/views/dashboard.php:98
 #: includes/admin/views/enrollments.php:26
+#: includes/admin/views/partials/lms-transfer.php:27
+#: includes/admin/views/partials/lms-transfer.php:42
 #: includes/admin/views/partials/tutor-import.php:23
 #: includes/admin/views/partials/tutor-import.php:94
 #: includes/admin/views/students.php:89
@@ -442,12 +461,18 @@ msgid "Quiz Attempts"
 msgstr ""
 
 #: includes/admin/class-cvlms-admin.php:116
+#: includes/admin/class-cvlms-transfer.php:960
+#: includes/admin/views/partials/lms-transfer.php:32
+#: includes/admin/views/partials/lms-transfer.php:47
 #: includes/admin/views/qa.php:25
 msgid "Q&A"
 msgstr ""
 
 #: includes/admin/class-cvlms-admin.php:117
+#: includes/admin/class-cvlms-transfer.php:959
 #: includes/admin/class-cvlms-tutor-import.php:489
+#: includes/admin/views/partials/lms-transfer.php:31
+#: includes/admin/views/partials/lms-transfer.php:46
 #: includes/admin/views/partials/tutor-import.php:26
 #: includes/admin/views/partials/tutor-import.php:96
 #: includes/admin/views/partials/tutor-import.php:138
@@ -457,15 +482,21 @@ msgid "Reviews"
 msgstr ""
 
 #: includes/admin/class-cvlms-admin.php:118
+#: includes/admin/class-cvlms-transfer.php:961
 #: includes/admin/views/announcements.php:23
-#: includes/admin/views/settings.php:286
+#: includes/admin/views/partials/lms-transfer.php:33
+#: includes/admin/views/partials/lms-transfer.php:48
+#: includes/admin/views/settings.php:287
 #: templates/single-course.php:100
 msgid "Announcements"
 msgstr ""
 
 #: includes/admin/class-cvlms-admin.php:119
+#: includes/admin/class-cvlms-transfer.php:958
 #: includes/admin/class-cvlms-tutor-import.php:490
 #: includes/admin/views/certificates.php:24
+#: includes/admin/views/partials/lms-transfer.php:30
+#: includes/admin/views/partials/lms-transfer.php:45
 #: includes/admin/views/partials/tutor-import.php:27
 #: includes/admin/views/partials/tutor-import.php:139
 #: includes/admin/views/settings.php:17
@@ -476,7 +507,8 @@ msgid "Certificates"
 msgstr ""
 
 #: includes/admin/class-cvlms-admin.php:120
-#: includes/admin/class-cvlms-admin.php:868
+#: includes/admin/class-cvlms-admin.php:870
+#: includes/admin/class-cvlms-transfer.php:962
 msgid "Settings"
 msgstr ""
 
@@ -660,7 +692,7 @@ msgid "No results"
 msgstr ""
 
 #: includes/admin/class-cvlms-admin.php:238
-#: includes/admin/views/settings.php:267
+#: includes/admin/views/settings.php:268
 msgid "Choose image"
 msgstr ""
 
@@ -704,6 +736,7 @@ msgid "False"
 msgstr ""
 
 #: includes/admin/class-cvlms-admin.php:248
+#: includes/admin/views/partials/lms-transfer.php:233
 #: includes/admin/views/partials/tutor-import.php:161
 msgid "Import finished."
 msgstr ""
@@ -798,60 +831,186 @@ msgid "Uploaded file removed."
 msgstr ""
 
 #: includes/admin/class-cvlms-admin.php:470
+msgid "File checked. Review what will be imported below."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:471
+msgid "The file could not be used."
+msgstr ""
+
+#: includes/admin/class-cvlms-admin.php:472
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin.php:494
+#: includes/admin/class-cvlms-admin.php:496
+#: includes/admin/class-cvlms-transfer.php:176
+#: includes/admin/class-cvlms-transfer.php:648
+#: includes/admin/class-cvlms-transfer.php:768
 #: includes/admin/class-cvlms-tutor-import.php:172
 #: includes/admin/class-cvlms-tutor-import.php:245
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin.php:756
+#: includes/admin/class-cvlms-admin.php:758
 #: includes/admin/views/partials/tutor-import.php:93
 msgid "Content"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin.php:758
+#: includes/admin/class-cvlms-admin.php:760
 msgid "Price"
 msgstr ""
 
 #. translators: 1: lessons, 2: quizzes.
-#: includes/admin/class-cvlms-admin.php:776
+#: includes/admin/class-cvlms-admin.php:778
 #, php-format
 msgid "%1$d lessons · %2$d quizzes"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin.php:834
+#: includes/admin/class-cvlms-admin.php:836
 msgid "Instructor profile"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin.php:837
+#: includes/admin/class-cvlms-admin.php:839
 #: includes/class-cvlms-account.php:634
 msgid "Headline"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin.php:841
+#: includes/admin/class-cvlms-admin.php:843
 #: includes/class-cvlms-account.php:638
 msgid "Short bio"
 msgstr ""
 
-#: includes/admin/class-cvlms-admin.php:879
+#: includes/admin/class-cvlms-admin.php:881
 msgid "CartVai LMS found Tutor LMS courses on this site."
 msgstr ""
 
-#: includes/admin/class-cvlms-admin.php:879
+#: includes/admin/class-cvlms-admin.php:881
 msgid "Review the migration tool"
 msgstr ""
 
 #. translators: 1: URL slug, 2: post type label
-#: includes/admin/class-cvlms-admin.php:901
+#: includes/admin/class-cvlms-admin.php:903
 #, php-format
 msgid "CartVai LMS: another plugin uses the same \"/%1$s/\" URL for \"%2$s\", so course pages show \"Page not found\". Deactivate that plugin (for example Tutor LMS after migrating), then re-save Settings → Permalinks."
 msgstr ""
 
+#: includes/admin/class-cvlms-transfer.php:179
+msgid "The PHP Zip extension is missing on this server, so the export file cannot be created."
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:198
+msgid "Select at least one course to export."
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:216
+#: includes/admin/class-cvlms-transfer.php:595
+msgid "The export file could not be created."
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:652
 #: includes/admin/class-cvlms-tutor-import.php:176
 msgid "An import is already in progress. Finish or discard it first."
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:663
+msgid "That file was not found on the server."
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:669
+msgid "The file could not be read."
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:674
+msgid "The file could not be uploaded. It may be larger than the server upload limit: upload it by FTP instead (see below)."
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:678
+msgid "Please upload the .zip file created by CartVai LMS → Tools → Export."
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:683
+#: includes/admin/class-cvlms-tutor-import.php:199
+msgid "The uploaded file could not be saved."
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:720
+msgid "This is not a CartVai LMS export file."
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:724
+msgid "This file was made by a newer version of CartVai LMS. Update the plugin on this site first."
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:728
+msgid "This file was exported from this same site. Import it on the other site."
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:872
+#: includes/admin/class-cvlms-tutor-import.php:407
+msgid "No import is waiting. Upload the export file again."
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:949
+#: includes/admin/views/partials/lms-transfer.php:41
+msgid "Users"
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:950
+#: includes/admin/views/partials/lms-transfer.php:24
+#: includes/admin/views/partials/lms-transfer.php:40
+#: includes/admin/views/partials/lms-transfer.php:80
+msgid "Media files"
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:951
+#: includes/admin/views/partials/lms-transfer.php:39
+msgid "Videos"
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:952
+msgid "Courses, topics, lessons and quizzes"
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:953
+msgid "Quiz questions"
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:955
+msgid "Course completions"
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:956
+msgid "Lesson progress"
+msgstr ""
+
+#: includes/admin/class-cvlms-transfer.php:957
+#: includes/admin/class-cvlms-tutor-import.php:488
+#: includes/admin/views/partials/lms-transfer.php:29
+#: includes/admin/views/partials/lms-transfer.php:44
+#: includes/admin/views/partials/tutor-import.php:25
+#: includes/admin/views/student.php:64
+#: includes/class-cvlms-privacy.php:109
+msgid "Quiz attempts"
+msgstr ""
+
+#. translators: %s: title
+#: includes/admin/class-cvlms-transfer.php:1455
+#, php-format
+msgid "Could not save \"%s\"."
+msgstr ""
+
+#. translators: 1: course, 2: product
+#: includes/admin/class-cvlms-transfer.php:1498
+#, php-format
+msgid "\"%1$s\": product \"%2$s\" does not exist on this site. Link a product in the course."
+msgstr ""
+
+#. translators: 1: user ID, 2: course ID.
+#: includes/admin/class-cvlms-transfer.php:1593
+#: includes/admin/class-cvlms-tutor-import.php:1023
+#: includes/class-cvlms-enrollment.php:199
+#, php-format
+msgid "Enrollment – User #%1$d – Course #%2$d"
 msgstr ""
 
 #: includes/admin/class-cvlms-tutor-import.php:181
@@ -862,16 +1021,8 @@ msgstr ""
 msgid "Please upload the .zip file created by Tutor LMS → Tools → Export."
 msgstr ""
 
-#: includes/admin/class-cvlms-tutor-import.php:199
-msgid "The uploaded file could not be saved."
-msgstr ""
-
 #: includes/admin/class-cvlms-tutor-import.php:231
 msgid "No Tutor LMS courses were found in this file. Make sure it is a Tutor LMS export (.zip)."
-msgstr ""
-
-#: includes/admin/class-cvlms-tutor-import.php:407
-msgid "No import is waiting. Upload the export file again."
 msgstr ""
 
 #: includes/admin/class-cvlms-tutor-import.php:424
@@ -887,15 +1038,9 @@ msgid "Course content"
 msgstr ""
 
 #: includes/admin/class-cvlms-tutor-import.php:487
+#: includes/admin/views/partials/lms-transfer.php:206
 #: includes/admin/views/partials/tutor-import.php:135
 msgid "Students & enrollments"
-msgstr ""
-
-#: includes/admin/class-cvlms-tutor-import.php:488
-#: includes/admin/views/partials/tutor-import.php:25
-#: includes/admin/views/student.php:64
-#: includes/class-cvlms-privacy.php:109
-msgid "Quiz attempts"
 msgstr ""
 
 #. translators: %d: course ID
@@ -922,13 +1067,6 @@ msgstr ""
 msgid "Imported course \"%s\"."
 msgstr ""
 
-#. translators: 1: user ID, 2: course ID.
-#: includes/admin/class-cvlms-tutor-import.php:1023
-#: includes/class-cvlms-enrollment.php:199
-#, php-format
-msgid "Enrollment – User #%1$d – Course #%2$d"
-msgstr ""
-
 #: includes/admin/views/announcements.php:23
 msgid "Post updates to everyone enrolled in a course."
 msgstr ""
@@ -952,7 +1090,7 @@ msgid "Course"
 msgstr ""
 
 #: includes/admin/views/announcements.php:35
-#: includes/admin/views/settings.php:230
+#: includes/admin/views/settings.php:231
 msgid "Title"
 msgstr ""
 
@@ -1415,6 +1553,8 @@ msgstr ""
 msgid "Apply to selected"
 msgstr ""
 
+#: includes/admin/views/partials/lms-transfer.php:18
+#: includes/admin/views/partials/lms-transfer.php:65
 #: includes/admin/views/partials/tutor-import.php:16
 #: includes/admin/views/student.php:63
 #: includes/admin/views/student.php:80
@@ -1426,33 +1566,231 @@ msgstr ""
 msgid "Courses"
 msgstr ""
 
+#: includes/admin/views/partials/lms-transfer.php:19
 #: includes/admin/views/partials/tutor-import.php:17
 #: includes/class-cvlms-post-types.php:77
 msgid "Topics"
 msgstr ""
 
+#: includes/admin/views/partials/lms-transfer.php:20
 #: includes/admin/views/partials/tutor-import.php:18
 #: includes/class-cvlms-post-types.php:94
 #: includes/class-cvlms-post-types.php:102
 msgid "Lessons"
 msgstr ""
 
+#: includes/admin/views/partials/lms-transfer.php:21
 #: includes/admin/views/partials/tutor-import.php:19
 #: includes/class-cvlms-post-types.php:125
 #: includes/class-cvlms-post-types.php:133
 msgid "Quizzes"
 msgstr ""
 
-#: includes/admin/views/partials/tutor-import.php:21
-msgid "New student accounts"
+#: includes/admin/views/partials/lms-transfer.php:23
+msgid "Updated items"
 msgstr ""
 
+#: includes/admin/views/partials/lms-transfer.php:25
+msgid "New accounts"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:26
 #: includes/admin/views/partials/tutor-import.php:22
 msgid "Existing accounts matched"
 msgstr ""
 
+#: includes/admin/views/partials/lms-transfer.php:28
+#: includes/admin/views/partials/lms-transfer.php:43
 #: includes/admin/views/partials/tutor-import.php:24
 msgid "Completed lessons"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:34
+msgid "Already enrolled / skipped"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:37
+msgid "Courses, topics, lessons & quizzes"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:54
+msgid "Export LMS data"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:55
+msgid "Download courses and everything that belongs to them as one .zip file, then import it on another site with CartVai LMS (for example from your local site to the live site)."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:60
+msgid "There are no courses to export yet."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:79
+msgid "Students & their data"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:79
+msgid "Accounts, enrollments, progress, quiz attempts, certificates, reviews, Q&A and announcements."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:80
+msgid "Course images, lesson downloads and uploaded videos. Makes the file bigger."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:81
+#: includes/admin/views/partials/lms-transfer.php:212
+msgid "LMS settings"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:81
+msgid "Settings from LMS → Settings, including the certificate design."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:93
+msgid "With students included, the file contains personal data: names, email addresses, phone numbers and password hashes. Keep it private and delete it after the import."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:95
+msgid "Download export file"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:104
+msgid "Import LMS data"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:105
+msgid "Import a file made with \"Export LMS data\" on another site. Links between courses, lessons, quizzes, questions and students are rebuilt. Importing a newer file from the same site updates what was imported before instead of making copies."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:117
+#: includes/admin/views/partials/tutor-import.php:50
+msgid "Export file (.zip)"
+msgstr ""
+
+#. translators: %s: max upload size
+#: includes/admin/views/partials/lms-transfer.php:122
+#: includes/admin/views/partials/tutor-import.php:55
+#, php-format
+msgid "Maximum upload size: %s."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:126
+#: includes/admin/views/partials/tutor-import.php:59
+msgid "Upload & check"
+msgstr ""
+
+#. translators: %s: folder path
+#: includes/admin/views/partials/lms-transfer.php:135
+#, php-format
+msgid "File too big to upload? Copy it by FTP or your hosting file manager into %s and reload this page."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:144
+msgid "File on the server"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:150
+msgid "Use this file"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:165
+#: includes/admin/views/partials/tutor-import.php:83
+msgid "Remove this uploaded file?"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:165
+#: includes/admin/views/partials/tutor-import.php:83
+msgid "Clear & import another file"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:165
+#: includes/admin/views/partials/tutor-import.php:83
+msgid "Discard file"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:171
+msgid "Courses in this file"
+msgstr ""
+
+#. translators: %s: course titles
+#: includes/admin/views/partials/lms-transfer.php:190
+#, php-format
+msgid "This site already has courses with the same address: %s. They were not imported from this file before, so the import will add second copies. Delete or rename the existing courses first if you do not want that."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:203
+msgid "Update content imported before"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:203
+msgid "Courses, lessons, quizzes and questions already imported from this site are overwritten with the versions in this file."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:206
+msgid "Matches existing accounts by email; creates the rest as customers (instructors keep the instructor role). No emails are sent."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:207
+#: includes/admin/views/partials/tutor-import.php:136
+msgid "Keep students' passwords"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:207
+msgid "New accounts log in with the same password as on the old site."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:208
+msgid "Progress, quiz attempts & certificates"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:208
+msgid "Completed lessons, quiz scores and answers, and certificates with their original codes."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:209
+msgid "Reviews, Q&A & announcements"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:209
+msgid "Announcements are not emailed again."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:212
+msgid "Overwrites this site's LMS settings with the ones in the file."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:225
+msgid "Paid courses are linked to the CartVai product with the same URL slug on this site. Orders are not moved: imported students keep their access, and the old order number is kept on the enrollment for reference."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:227
+#: includes/admin/views/partials/tutor-import.php:155
+#: includes/admin/views/settings.php:119
+msgid "I have a recent backup of this site."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:228
+#: includes/admin/views/partials/tutor-import.php:156
+msgid "Start import"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:233
+#: includes/admin/views/partials/tutor-import.php:161
+msgid "Importing…"
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:237
+#: includes/admin/views/partials/tutor-import.php:165
+msgid "Keep this page open until the import finishes. If it stops, reload the page and press Resume."
+msgstr ""
+
+#: includes/admin/views/partials/lms-transfer.php:239
+#: includes/admin/views/partials/tutor-import.php:167
+msgid "Resume"
+msgstr ""
+
+#: includes/admin/views/partials/tutor-import.php:21
+msgid "New student accounts"
 msgstr ""
 
 #: includes/admin/views/partials/tutor-import.php:28
@@ -1473,32 +1811,6 @@ msgstr ""
 
 #: includes/admin/views/partials/tutor-import.php:37
 msgid "Move courses, students, enrollments, progress, quiz attempts, reviews and certificates from another site. On the old site use Tutor LMS → Tools → Export with \"Keep user data\" enabled."
-msgstr ""
-
-#: includes/admin/views/partials/tutor-import.php:50
-msgid "Export file (.zip)"
-msgstr ""
-
-#. translators: %s: max upload size
-#: includes/admin/views/partials/tutor-import.php:55
-#, php-format
-msgid "Maximum upload size: %s."
-msgstr ""
-
-#: includes/admin/views/partials/tutor-import.php:59
-msgid "Upload & check"
-msgstr ""
-
-#: includes/admin/views/partials/tutor-import.php:83
-msgid "Remove this uploaded file?"
-msgstr ""
-
-#: includes/admin/views/partials/tutor-import.php:83
-msgid "Clear & import another file"
-msgstr ""
-
-#: includes/admin/views/partials/tutor-import.php:83
-msgid "Discard file"
 msgstr ""
 
 #: includes/admin/views/partials/tutor-import.php:95
@@ -1524,10 +1836,6 @@ msgstr ""
 
 #: includes/admin/views/partials/tutor-import.php:135
 msgid "Matches existing accounts by email; creates the rest with the \"customer\" role. No emails are sent."
-msgstr ""
-
-#: includes/admin/views/partials/tutor-import.php:136
-msgid "Keep students' passwords"
 msgstr ""
 
 #: includes/admin/views/partials/tutor-import.php:136
@@ -1560,27 +1868,6 @@ msgstr ""
 
 #: includes/admin/views/partials/tutor-import.php:153
 msgid "Paid courses are imported without a product, so they show \"Enrollment is not open yet\" until you link a CartVai product in each course. Imported students keep their access. Running the import again skips anything already imported."
-msgstr ""
-
-#: includes/admin/views/partials/tutor-import.php:155
-#: includes/admin/views/settings.php:118
-msgid "I have a recent backup of this site."
-msgstr ""
-
-#: includes/admin/views/partials/tutor-import.php:156
-msgid "Start import"
-msgstr ""
-
-#: includes/admin/views/partials/tutor-import.php:161
-msgid "Importing…"
-msgstr ""
-
-#: includes/admin/views/partials/tutor-import.php:165
-msgid "Keep this page open until the import finishes. If it stops, reload the page and press Resume."
-msgstr ""
-
-#: includes/admin/views/partials/tutor-import.php:167
-msgid "Resume"
 msgstr ""
 
 #: includes/admin/views/qa.php:25
@@ -1715,271 +2002,271 @@ msgstr ""
 msgid "Settings sections"
 msgstr ""
 
-#: includes/admin/views/settings.php:93
+#: includes/admin/views/settings.php:94
 msgid "Convert Tutor LMS data on this site"
 msgstr ""
 
-#: includes/admin/views/settings.php:94
+#: includes/admin/views/settings.php:95
 msgid "Moves courses, topics, lessons, quizzes, enrollments, attempts, ratings, Q&A and lesson progress into CartVai LMS. Post IDs and URLs are kept."
 msgstr ""
 
 #. translators: %s: date
-#: includes/admin/views/settings.php:101
+#: includes/admin/views/settings.php:102
 #, php-format
 msgid "Last migration ran on %s."
 msgstr ""
 
-#: includes/admin/views/settings.php:116
+#: includes/admin/views/settings.php:117
 msgid "The migration changes post types and meta keys in place. Tutor LMS will no longer see these courses afterwards. Make a full database backup first."
 msgstr ""
 
-#: includes/admin/views/settings.php:119
+#: includes/admin/views/settings.php:120
 msgid "Run migration"
 msgstr ""
 
-#: includes/admin/views/settings.php:122
+#: includes/admin/views/settings.php:123
 msgid "No Tutor LMS data was found on this site."
 msgstr ""
 
-#: includes/admin/views/settings.php:128
+#: includes/admin/views/settings.php:129
 msgid "Shortcodes"
 msgstr ""
 
-#: includes/admin/views/settings.php:134
+#: includes/admin/views/settings.php:135
 msgid "Course grid. Optional: category=\"slug\", orderby=\"title\"."
 msgstr ""
 
-#: includes/admin/views/settings.php:135
+#: includes/admin/views/settings.php:136
 msgid "The logged-in student's courses with progress."
 msgstr ""
 
-#: includes/admin/views/settings.php:136
+#: includes/admin/views/settings.php:137
 msgid "Login / register form."
 msgstr ""
 
-#: includes/admin/views/settings.php:137
+#: includes/admin/views/settings.php:138
 msgid "Public instructor profile with their courses."
 msgstr ""
 
-#: includes/admin/views/settings.php:138
+#: includes/admin/views/settings.php:139
 msgid "Certificate verification form."
 msgstr ""
 
-#: includes/admin/views/settings.php:139
+#: includes/admin/views/settings.php:140
 msgid "Stand-alone video player."
 msgstr ""
 
-#: includes/admin/views/settings.php:159
+#: includes/admin/views/settings.php:160
 msgid "Confirmed"
 msgstr ""
 
-#: includes/admin/views/settings.php:160
+#: includes/admin/views/settings.php:161
 msgid "Processing"
 msgstr ""
 
-#: includes/admin/views/settings.php:161
+#: includes/admin/views/settings.php:162
 msgid "Delivered"
 msgstr ""
 
-#: includes/admin/views/settings.php:164
+#: includes/admin/views/settings.php:165
 msgid "Grant access when an order is"
 msgstr ""
 
-#: includes/admin/views/settings.php:166
+#: includes/admin/views/settings.php:167
 msgid "Students get course access as soon as their CartVai order reaches one of these statuses. Cancelled, returned and refunded orders remove access."
 msgstr ""
 
-#: includes/admin/views/settings.php:177
+#: includes/admin/views/settings.php:178
 #: includes/class-cvlms-account.php:77
 #: includes/class-cvlms-account.php:481
 msgid "Course Q&A"
 msgstr ""
 
-#: includes/admin/views/settings.php:177
+#: includes/admin/views/settings.php:178
 msgid "Let enrolled students ask questions inside lessons."
 msgstr ""
 
-#: includes/admin/views/settings.php:178
+#: includes/admin/views/settings.php:179
 msgid "Course reviews"
 msgstr ""
 
-#: includes/admin/views/settings.php:178
+#: includes/admin/views/settings.php:179
 msgid "Let enrolled students rate and review courses."
 msgstr ""
 
-#: includes/admin/views/settings.php:179
+#: includes/admin/views/settings.php:180
 msgid "Hold reviews for approval"
 msgstr ""
 
-#: includes/admin/views/settings.php:179
+#: includes/admin/views/settings.php:180
 msgid "New and edited reviews stay hidden until approved."
 msgstr ""
 
-#: includes/admin/views/settings.php:180
+#: includes/admin/views/settings.php:181
 msgid "Delete all data on uninstall"
 msgstr ""
 
-#: includes/admin/views/settings.php:180
+#: includes/admin/views/settings.php:181
 msgid "Removes courses, enrollments, progress, quizzes and settings when the plugin is deleted. This cannot be undone."
 msgstr ""
 
-#: includes/admin/views/settings.php:185
+#: includes/admin/views/settings.php:186
 msgid "Auto-complete lessons at"
 msgstr ""
 
-#: includes/admin/views/settings.php:187
+#: includes/admin/views/settings.php:188
 msgid "Mark a video lesson complete after the student has watched this share of it. Set 0 to require the \"Mark as complete\" button."
 msgstr ""
 
-#: includes/admin/views/settings.php:192
+#: includes/admin/views/settings.php:193
 msgid "Quizzes must be passed"
 msgstr ""
 
-#: includes/admin/views/settings.php:192
+#: includes/admin/views/settings.php:193
 msgid "A quiz only counts as completed once the student reaches the passing grade."
 msgstr ""
 
-#: includes/admin/views/settings.php:194
+#: includes/admin/views/settings.php:195
 msgid "Sequential learning and drip schedules are set per course and per lesson in the course editor."
 msgstr ""
 
-#: includes/admin/views/settings.php:197
+#: includes/admin/views/settings.php:198
 msgid "Custom YouTube controls"
 msgstr ""
 
-#: includes/admin/views/settings.php:197
+#: includes/admin/views/settings.php:198
 msgid "Use the CartVai control bar and hide YouTube's title bar, share buttons and end-screen suggestions as far as YouTube allows."
 msgstr ""
 
-#: includes/admin/views/settings.php:198
+#: includes/admin/views/settings.php:199
 msgid "Playback speed menu"
 msgstr ""
 
-#: includes/admin/views/settings.php:198
+#: includes/admin/views/settings.php:199
 msgid "Show 0.5×–2× speed options."
 msgstr ""
 
-#: includes/admin/views/settings.php:199
+#: includes/admin/views/settings.php:200
 msgid "Discourage downloads"
 msgstr ""
 
-#: includes/admin/views/settings.php:199
+#: includes/admin/views/settings.php:200
 msgid "Hide the download button and right-click menu on self-hosted videos."
 msgstr ""
 
-#: includes/admin/views/settings.php:203
+#: includes/admin/views/settings.php:204
 msgid "YouTube videos are embedded from youtube-nocookie.com. YouTube's terms do not allow removing its branding entirely, so a small YouTube watermark can still appear briefly when a video starts. For full control, upload videos to your media library or use a private video host."
 msgstr ""
 
-#: includes/admin/views/settings.php:207
+#: includes/admin/views/settings.php:208
 msgid "Enable certificates"
 msgstr ""
 
-#: includes/admin/views/settings.php:207
+#: includes/admin/views/settings.php:208
 msgid "Students who complete 100% of a course can get a certificate."
 msgstr ""
 
-#: includes/admin/views/settings.php:208
+#: includes/admin/views/settings.php:209
 msgid "Issue automatically"
 msgstr ""
 
-#: includes/admin/views/settings.php:208
+#: includes/admin/views/settings.php:209
 msgid "Create the certificate the moment a student finishes the course."
 msgstr ""
 
-#: includes/admin/views/settings.php:210
+#: includes/admin/views/settings.php:211
 msgid "Template"
 msgstr ""
 
-#: includes/admin/views/settings.php:215
+#: includes/admin/views/settings.php:216
 msgid "Classic"
 msgstr ""
 
-#: includes/admin/views/settings.php:216
+#: includes/admin/views/settings.php:217
 msgid "Modern"
 msgstr ""
 
-#: includes/admin/views/settings.php:217
+#: includes/admin/views/settings.php:218
 msgid "Minimal"
 msgstr ""
 
-#: includes/admin/views/settings.php:234
+#: includes/admin/views/settings.php:235
 #: includes/class-cvlms-settings.php:122
 msgid "Certificate of Completion"
 msgstr ""
 
-#: includes/admin/views/settings.php:238
+#: includes/admin/views/settings.php:239
 msgid "Body text"
 msgstr ""
 
-#: includes/admin/views/settings.php:240
+#: includes/admin/views/settings.php:241
 msgid "Shown between the student name and the course title. Placeholders: {student}, {course}, {date}, {site}."
 msgstr ""
 
-#: includes/admin/views/settings.php:242
+#: includes/admin/views/settings.php:243
 #: includes/class-cvlms-settings.php:130
 msgid "has successfully completed the course"
 msgstr ""
 
-#: includes/admin/views/settings.php:246
+#: includes/admin/views/settings.php:247
 msgid "Accent colour"
 msgstr ""
 
-#: includes/admin/views/settings.php:254
+#: includes/admin/views/settings.php:255
 msgid "Logo"
 msgstr ""
 
-#: includes/admin/views/settings.php:255
+#: includes/admin/views/settings.php:256
 msgid "Signature image"
 msgstr ""
 
-#: includes/admin/views/settings.php:274
+#: includes/admin/views/settings.php:275
 msgid "Signer"
 msgstr ""
 
-#: includes/admin/views/settings.php:276
+#: includes/admin/views/settings.php:277
 msgid "Leave empty to use the course instructor's name."
 msgstr ""
 
-#: includes/admin/views/settings.php:278
+#: includes/admin/views/settings.php:279
 msgid "Name"
 msgstr ""
 
-#: includes/admin/views/settings.php:278
+#: includes/admin/views/settings.php:279
 msgid "Signer title"
 msgstr ""
 
-#: includes/admin/views/settings.php:278
+#: includes/admin/views/settings.php:279
 #: includes/class-cvlms-account.php:437
 #: includes/class-cvlms-certificates.php:346
 msgid "Instructor"
 msgstr ""
 
-#: includes/admin/views/settings.php:284
+#: includes/admin/views/settings.php:285
 msgid "Enrollment confirmation"
 msgstr ""
 
-#: includes/admin/views/settings.php:284
+#: includes/admin/views/settings.php:285
 msgid "Email students when they get access to a course."
 msgstr ""
 
-#: includes/admin/views/settings.php:285
+#: includes/admin/views/settings.php:286
 msgid "Certificate earned"
 msgstr ""
 
-#: includes/admin/views/settings.php:285
+#: includes/admin/views/settings.php:286
 msgid "Email students a link to their new certificate."
 msgstr ""
 
-#: includes/admin/views/settings.php:286
+#: includes/admin/views/settings.php:287
 msgid "Allow announcements to be emailed to enrolled students (sent in small batches)."
 msgstr ""
 
-#: includes/admin/views/settings.php:288
+#: includes/admin/views/settings.php:289
 msgid "Emails are sent with wp_mail() using your site name and the certificate accent colour. Use an SMTP plugin for reliable delivery."
 msgstr ""
 
-#: includes/admin/views/settings.php:292
+#: includes/admin/views/settings.php:293
 msgid "Save changes"
 msgstr ""
 
@@ -2669,7 +2956,7 @@ msgstr ""
 msgid "User #%d"
 msgstr ""
 
-#: includes/class-cvlms-install.php:283
+#: includes/class-cvlms-install.php:284
 msgid "LMS Instructor"
 msgstr ""
 
@@ -2859,11 +3146,11 @@ msgstr ""
 msgid "Question not found in this quiz."
 msgstr ""
 
-#: includes/class-cvlms-video-player.php:225
+#: includes/class-cvlms-video-player.php:270
 msgid "Play video"
 msgstr ""
 
-#: includes/class-cvlms-video-player.php:246
+#: includes/class-cvlms-video-player.php:291
 msgid "Lesson video"
 msgstr ""
 

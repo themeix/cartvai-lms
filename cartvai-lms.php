@@ -51,6 +51,7 @@ if ( is_admin() ) {
 }
 require_once CARTVAI_LMS_DIR . 'includes/admin/class-cvlms-admin-ajax.php';
 require_once CARTVAI_LMS_DIR . 'includes/admin/class-cvlms-tutor-import.php';
+require_once CARTVAI_LMS_DIR . 'includes/admin/class-cvlms-transfer.php';
 
 /**
  * Boot all CartVai LMS modules.
@@ -70,6 +71,7 @@ function cvlms_boot(): void {
 	CVLMS_Account::init();
 	CVLMS_Admin_Ajax::init();
 	CVLMS_Tutor_Import::init();
+	CVLMS_Transfer::init();
 
 	if ( is_admin() ) {
 		CVLMS_Admin::init();
