@@ -38,11 +38,11 @@ class CVLMS_Admin_Reports {
 		$cs3 = self::scope_sql( $scope, 'ID' );
 		$since_30 = gmdate( 'Y-m-d H:i:s', time() - 30 * DAY_IN_SECONDS );
 		$since_60 = gmdate( 'Y-m-d H:i:s', time() - 60 * DAY_IN_SECONDS );
-		$prog_tbl = CVLMS_Install::table( 'progress' );
-		$cert_tbl = CVLMS_Install::table( 'certificates' );
-		$att_tbl  = CVLMS_Install::table( 'quiz_attempts' );
+		$prog_tbl = CVLMS_Install::table_name( 'progress' );
+		$cert_tbl = CVLMS_Install::table_name( 'certificates' );
+		$att_tbl  = CVLMS_Install::table_name( 'quiz_attempts' );
 
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names come from CVLMS_Install::table_name(); WHERE fragments are fixed strings, placeholders or absint() ID lists.
 		$courses  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'cvlms_course' AND post_status = 'publish'{$cs3}" );
 		$students = (int) $wpdb->get_var( "SELECT COUNT(DISTINCT p.post_author) FROM {$wpdb->posts} p WHERE p.post_type = 'cvlms_enrollment' AND p.post_status = 'cvlms-active'{$cs}" );
 		$new_30   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->posts} p WHERE p.post_type = 'cvlms_enrollment' AND p.post_status = 'cvlms-active' AND p.post_date_gmt >= %s{$cs}", $since_30 ) );
@@ -76,7 +76,7 @@ class CVLMS_Admin_Reports {
 		global $wpdb;
 		$cs    = self::scope_sql( $scope, 'p.post_parent' );
 		$since = gmdate( 'Y-m-d 00:00:00', time() - ( $days - 1 ) * DAY_IN_SECONDS );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $cs is an absint() ID list from scope_sql().
 		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT SUBSTR(p.post_date_gmt, 1, 10) AS d, COUNT(*) AS c FROM {$wpdb->posts} p WHERE p.post_type = 'cvlms_enrollment' AND p.post_date_gmt >= %s{$cs} GROUP BY SUBSTR(p.post_date_gmt, 1, 10)", $since ) );
 		$map  = array();
 		foreach ( $rows ?: array() as $r ) {
@@ -99,7 +99,7 @@ class CVLMS_Admin_Reports {
 	public static function top_courses( ?array $scope, int $limit = 5 ): array {
 		global $wpdb;
 		$cs = self::scope_sql( $scope, 'c.ID' );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $cs is an absint() ID list from scope_sql().
 		return $wpdb->get_results( $wpdb->prepare( "SELECT c.ID, c.post_title, COUNT(DISTINCT e.post_author) AS students FROM {$wpdb->posts} c LEFT JOIN {$wpdb->posts} e ON e.post_parent = c.ID AND e.post_type = 'cvlms_enrollment' AND e.post_status = 'cvlms-active' WHERE c.post_type = 'cvlms_course' AND c.post_status = 'publish'{$cs} GROUP BY c.ID, c.post_title ORDER BY students DESC, c.ID DESC LIMIT %d", $limit ) ) ?: array();
 	}
 
@@ -151,7 +151,7 @@ class CVLMS_Admin_Reports {
 		$per_page = max( 1, absint( $args['per_page'] ) );
 		$offset   = ( max( 1, absint( $args['paged'] ) ) - 1 ) * $per_page;
 
-		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
+		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names come from CVLMS_Install::table_name(); WHERE fragments are fixed strings, placeholders or absint() ID lists.
 		$count_sql = "SELECT COUNT(*) FROM {$wpdb->posts} e {$join} WHERE {$w}";
 		$total     = (int) ( $params ? $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) ) : $wpdb->get_var( $count_sql ) );
 		$rows      = $wpdb->get_results( $wpdb->prepare( "SELECT e.ID, e.post_status, e.post_date, e.post_author AS user_id, e.post_parent AS course_id, u.display_name, u.user_email, c.post_title AS course_title FROM {$wpdb->posts} e {$join} WHERE {$w} ORDER BY e.ID DESC LIMIT %d OFFSET %d", array_merge( $params, array( $per_page, $offset ) ) ) );
@@ -194,7 +194,7 @@ class CVLMS_Admin_Reports {
 		$per_page = max( 1, absint( $args['per_page'] ) );
 		$offset   = ( max( 1, absint( $args['paged'] ) ) - 1 ) * $per_page;
 
-		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
+		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names come from CVLMS_Install::table_name(); WHERE fragments are fixed strings, placeholders or absint() ID lists.
 		$base      = "FROM {$wpdb->posts} e JOIN {$wpdb->users} u ON u.ID = e.post_author WHERE {$w}";
 		$count_sql = "SELECT COUNT(DISTINCT e.post_author) {$base}";
 		$total     = (int) ( $params ? $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) ) : $wpdb->get_var( $count_sql ) );

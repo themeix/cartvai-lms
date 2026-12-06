@@ -19,17 +19,115 @@ class CVLMS_Video_Player {
 	 */
 	public static function init(): void {
 		add_action( 'init', array( __CLASS__, 'register_shortcodes' ), 20 );
+		// Before do_shortcode() (priority 11) so old shortcode tags still render.
+		add_filter( 'the_content', array( __CLASS__, 'map_legacy_shortcodes' ), 9 );
 	}
 
 	/**
 	 * Shortcodes.
 	 */
 	public static function register_shortcodes(): void {
-		add_shortcode( 'cartvai_video', array( __CLASS__, 'shortcode_video' ) );
-		// Legacy FV Player shortcodes from migrated sites only.
-		if ( get_option( 'cvlms_has_legacy_videos' ) && ! shortcode_exists( 'fvplayer' ) ) {
-			add_shortcode( 'fvplayer', array( __CLASS__, 'shortcode_legacy_player' ) );
+		add_shortcode( 'cartvai_lms_video', array( __CLASS__, 'shortcode_video' ) );
+		add_shortcode( 'cartvai_lms_fvplayer', array( __CLASS__, 'shortcode_legacy_player' ) );
+	}
+
+	/**
+	 * Old shortcode tags => current tags. [fvplayer] comes from sites migrated
+	 * from FV Player; the others are names used before version 2.0.
+	 *
+	 * @return array<string, string>
+	 */
+	private static function legacy_shortcodes(): array {
+		return array(
+			'fvplayer'           => 'cartvai_lms_fvplayer',
+			'cartvai_courses'    => 'cartvai_lms_courses',
+			'cartvai_my_courses' => 'cartvai_lms_my_courses',
+			'cartvai_video'      => 'cartvai_lms_video',
+		);
+	}
+
+	/**
+	 * Point old shortcode tags in post content at the current ones, unless
+	 * another plugin (e.g. FV Player) has registered the old tag itself.
+	 *
+	 * @param string $content Post content.
+	 */
+	public static function map_legacy_shortcodes( $content ) {
+		if ( ! is_string( $content ) || false === strpos( $content, '[' ) ) {
+			return $content;
 		}
+		foreach ( self::legacy_shortcodes() as $old => $new ) {
+			if ( false !== stripos( $content, '[' . $old ) && ! shortcode_exists( $old ) ) {
+				$content = (string) preg_replace( '/\[(\/?)' . preg_quote( $old, '/' ) . '(?=[\s\]\/])/i', '[$1' . $new, $content );
+			}
+		}
+		return $content;
+	}
+
+	/**
+	 * Tags and attributes the player markup uses, for wp_kses() at output.
+	 *
+	 * @return array<string, array<string, bool>>
+	 */
+	public static function allowed_html(): array {
+		return array(
+			'div'    => array(
+				'class'          => true,
+				'data-provider'  => true,
+				'data-video-id'  => true,
+				'data-item-id'   => true,
+				'data-custom'    => true,
+				'data-speed'     => true,
+				'data-poster'    => true,
+			),
+			'button' => array(
+				'type'       => true,
+				'class'      => true,
+				'aria-label' => true,
+			),
+			'img'    => array(
+				'src'      => true,
+				'alt'      => true,
+				'loading'  => true,
+				'decoding' => true,
+			),
+			'span'   => array(
+				'class'       => true,
+				'aria-hidden' => true,
+			),
+			'svg'    => array(
+				'viewbox' => true,
+				'width'   => true,
+				'height'  => true,
+				'fill'    => true,
+			),
+			'path'   => array( 'd' => true ),
+			'iframe' => array(
+				'src'             => true,
+				'title'           => true,
+				'allow'           => true,
+				'allowfullscreen' => true,
+				'loading'         => true,
+			),
+			'video'  => array(
+				'controls'                => true,
+				'playsinline'             => true,
+				'preload'                 => true,
+				'poster'                  => true,
+				'controlslist'            => true,
+				'disablepictureinpicture' => true,
+			),
+			'source' => array( 'src' => true ),
+		);
+	}
+
+	/**
+	 * Echo player HTML, escaped.
+	 *
+	 * @param string $html Output of render_player().
+	 */
+	public static function output( string $html ): void {
+		echo wp_kses( $html, self::allowed_html() );
 	}
 
 	/**
@@ -48,7 +146,7 @@ class CVLMS_Video_Player {
 	}
 
 	/**
-	 * [cartvai_video id="" url="" poster=""].
+	 * [cartvai_lms_video id="" url="" poster=""].
 	 *
 	 * @param array|string $atts Attributes.
 	 */
@@ -60,7 +158,7 @@ class CVLMS_Video_Player {
 				'poster' => '',
 			),
 			$atts,
-			'cartvai_video'
+			'cartvai_lms_video'
 		);
 		$url    = trim( (string) $atts['url'] );
 		$poster = trim( (string) $atts['poster'] );
@@ -72,7 +170,7 @@ class CVLMS_Video_Player {
 			}
 		}
 		CVLMS_Frontend::enqueue_assets();
-		return self::render_player( $url, $poster );
+		return wp_kses( self::render_player( $url, $poster ), self::allowed_html() );
 	}
 
 	/**
@@ -88,7 +186,7 @@ class CVLMS_Video_Player {
 				'splash' => '',
 			),
 			$atts,
-			'fvplayer'
+			'cartvai_lms_fvplayer'
 		);
 		$url    = trim( (string) $atts['src'] );
 		$poster = trim( (string) $atts['splash'] );
@@ -100,7 +198,7 @@ class CVLMS_Video_Player {
 			}
 		}
 		CVLMS_Frontend::enqueue_assets();
-		return self::render_player( $url, $poster );
+		return wp_kses( self::render_player( $url, $poster ), self::allowed_html() );
 	}
 
 	/**
@@ -127,7 +225,7 @@ class CVLMS_Video_Player {
 		} elseif ( ! empty( $meta['video_id'] ) ) {
 			$row        = self::get_video_by_id( (int) $meta['video_id'] );
 			$out['url'] = $row ? (string) $row->video_url : '';
-		} elseif ( ! empty( $meta['source_shortcode'] ) && preg_match( '/\[(cartvai_video|fvplayer)[^\]]*\bid=["\']?(\d+)/i', (string) $meta['source_shortcode'], $m ) ) {
+		} elseif ( ! empty( $meta['source_shortcode'] ) && preg_match( '/\[(cartvai_lms_video|cartvai_video|fvplayer)[^\]]*\bid=["\']?(\d+)/i', (string) $meta['source_shortcode'], $m ) ) {
 			$is_fv = 'fvplayer' === strtolower( $m[1] );
 			$row   = self::get_video_by_id( (int) $m[2], $is_fv );
 			if ( ! $row && $is_fv ) {
@@ -176,7 +274,7 @@ class CVLMS_Video_Player {
 	 */
 	public static function get_video_by_id( int $id, bool $by_legacy_id = false ): ?object {
 		global $wpdb;
-		$tbl = CVLMS_Install::table( 'videos' );
+		$tbl = CVLMS_Install::table_name( 'videos' );
 		$sql = $by_legacy_id
 			? "SELECT * FROM {$tbl} WHERE legacy_player_id = %d LIMIT 1"
 			: "SELECT * FROM {$tbl} WHERE id = %d LIMIT 1";
@@ -208,7 +306,7 @@ class CVLMS_Video_Player {
 			return null;
 		}
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-			CVLMS_Install::table( 'videos' ),
+			CVLMS_Install::table_name( 'videos' ),
 			array(
 				'legacy_player_id' => $player_id,
 				'title'            => (string) ( $vrow->title ?: $pl->player_name ),

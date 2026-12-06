@@ -132,12 +132,12 @@ CVLMS_Admin::header( __( 'LMS Settings', 'cartvai-lms' ), __( 'Configure enrollm
 					<tbody>
 						<?php
 						$cvlms_codes = array(
-							'[cartvai_courses limit="12" columns="3"]' => __( 'Course grid. Optional: category="slug", orderby="title".', 'cartvai-lms' ),
-							'[cartvai_my_courses]'                     => __( 'The logged-in student\'s courses with progress.', 'cartvai-lms' ),
+							'[cartvai_lms_courses limit="12" columns="3"]' => __( 'Course grid. Optional: category="slug", orderby="title".', 'cartvai-lms' ),
+							'[cartvai_lms_my_courses]'                     => __( 'The logged-in student\'s courses with progress.', 'cartvai-lms' ),
 							'[cartvai_lms_login]'                      => __( 'Login / register form.', 'cartvai-lms' ),
 							'[cartvai_lms_instructor id="12"]'         => __( 'Public instructor profile with their courses.', 'cartvai-lms' ),
 							'[cartvai_lms_certificate_verify]'         => __( 'Certificate verification form.', 'cartvai-lms' ),
-							'[cartvai_video url="https://…"]'          => __( 'Stand-alone video player.', 'cartvai-lms' ),
+							'[cartvai_lms_video url="https://…"]'          => __( 'Stand-alone video player.', 'cartvai-lms' ),
 						);
 						foreach ( $cvlms_codes as $cvlms_code => $cvlms_desc ) :
 							?>

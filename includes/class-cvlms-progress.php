@@ -124,7 +124,7 @@ class CVLMS_Progress {
 		$key = $course_id . ':' . $user_id;
 		if ( ! isset( self::$completed_cache[ $key ] ) ) {
 			global $wpdb;
-			$tbl                            = CVLMS_Install::table( 'progress' );
+			$tbl                            = CVLMS_Install::table_name( 'progress' );
 			self::$completed_cache[ $key ] = array_map(
 				'absint',
 				$wpdb->get_col( $wpdb->prepare( "SELECT item_id FROM {$tbl} WHERE user_id = %d AND course_id = %d", $user_id, $course_id ) ) // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -199,7 +199,7 @@ class CVLMS_Progress {
 
 		global $wpdb;
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			CVLMS_Install::table( 'progress' ),
+			CVLMS_Install::table_name( 'progress' ),
 			array(
 				'user_id'      => $user_id,
 				'course_id'    => $course_id,
@@ -235,7 +235,7 @@ class CVLMS_Progress {
 	public static function mark_incomplete( int $item_id, int $user_id ): void {
 		global $wpdb;
 		$course_id = CVLMS_Helpers::get_course_id_for_content( $item_id );
-		$wpdb->delete( CVLMS_Install::table( 'progress' ), array( 'user_id' => $user_id, 'item_id' => $item_id ), array( '%d', '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->delete( CVLMS_Install::table_name( 'progress' ), array( 'user_id' => $user_id, 'item_id' => $item_id ), array( '%d', '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		delete_user_meta( $user_id, '_cvlms_course_completed_' . $course_id );
 		unset( self::$completed_cache[ $course_id . ':' . $user_id ] );
 	}
@@ -248,7 +248,7 @@ class CVLMS_Progress {
 	 */
 	public static function reset( int $course_id, int $user_id ): void {
 		global $wpdb;
-		$wpdb->delete( CVLMS_Install::table( 'progress' ), array( 'user_id' => $user_id, 'course_id' => $course_id ), array( '%d', '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->delete( CVLMS_Install::table_name( 'progress' ), array( 'user_id' => $user_id, 'course_id' => $course_id ), array( '%d', '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		delete_user_meta( $user_id, '_cvlms_course_completed_' . $course_id );
 		unset( self::$completed_cache[ $course_id . ':' . $user_id ] );
 		do_action( 'cvlms_progress_reset', $user_id, $course_id );

@@ -674,7 +674,7 @@ class CVLMS_Admin {
 		}
 		global $wpdb;
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			CVLMS_Install::table( 'qa' ),
+			CVLMS_Install::table_name( 'qa' ),
 			array(
 				'course_id'  => (int) $q->course_id,
 				'lesson_id'  => (int) $q->lesson_id,
@@ -687,7 +687,7 @@ class CVLMS_Admin {
 			array( '%d', '%d', '%d', '%d', '%s', '%s', '%s' )
 		);
 		if ( ! empty( $_POST['resolve'] ) ) {
-			$wpdb->update( CVLMS_Install::table( 'qa' ), array( 'status' => 'resolved' ), array( 'id' => (int) $q->id ), array( '%s' ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->update( CVLMS_Install::table_name( 'qa' ), array( 'status' => 'resolved' ), array( 'id' => (int) $q->id ), array( '%s' ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		}
 		do_action( 'cvlms_qa_posted', (int) $wpdb->insert_id, (int) $q->course_id, (int) $q->id );
 		self::back( 'replied' );
@@ -716,7 +716,7 @@ class CVLMS_Admin {
 			self::back( 'denied' );
 		}
 		global $wpdb;
-		$wpdb->update( CVLMS_Install::table( 'qa' ), array( 'status' => 'resolved' === $q->status ? 'open' : 'resolved' ), array( 'id' => (int) $q->id ), array( '%s' ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->update( CVLMS_Install::table_name( 'qa' ), array( 'status' => 'resolved' === $q->status ? 'open' : 'resolved' ), array( 'id' => (int) $q->id ), array( '%s' ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		self::back( 'saved' );
 	}
 

@@ -39,7 +39,7 @@ class CVLMS_Announcements {
 			return 0;
 		}
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			CVLMS_Install::table( 'announcements' ),
+			CVLMS_Install::table_name( 'announcements' ),
 			array(
 				'course_id'  => $course_id,
 				'author_id'  => get_current_user_id(),
@@ -65,7 +65,7 @@ class CVLMS_Announcements {
 	 */
 	public static function get( int $id ): ?object {
 		global $wpdb;
-		$tbl = CVLMS_Install::table( 'announcements' );
+		$tbl = CVLMS_Install::table_name( 'announcements' );
 		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$tbl} WHERE id = %d", $id ) ) ?: null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
 
@@ -76,7 +76,7 @@ class CVLMS_Announcements {
 	 */
 	public static function delete( int $id ): void {
 		global $wpdb;
-		$wpdb->delete( CVLMS_Install::table( 'announcements' ), array( 'id' => $id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->delete( CVLMS_Install::table_name( 'announcements' ), array( 'id' => $id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**
@@ -87,7 +87,7 @@ class CVLMS_Announcements {
 	 */
 	public static function query( array $args = array() ): array {
 		global $wpdb;
-		$tbl  = CVLMS_Install::table( 'announcements' );
+		$tbl  = CVLMS_Install::table_name( 'announcements' );
 		$args = wp_parse_args(
 			$args,
 			array(
@@ -111,7 +111,7 @@ class CVLMS_Announcements {
 		$per_page  = max( 1, absint( $args['per_page'] ) );
 		$offset    = ( max( 1, absint( $args['paged'] ) ) - 1 ) * $per_page;
 
-		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names come from CVLMS_Install::table_name(); WHERE fragments are fixed strings, placeholders or absint() ID lists.
 		$count_sql = "SELECT COUNT(*) FROM {$tbl} a WHERE {$where_sql}";
 		$total     = (int) ( $params ? $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) ) : $wpdb->get_var( $count_sql ) );
 		$rows      = $wpdb->get_results(
@@ -165,7 +165,7 @@ class CVLMS_Announcements {
 		}
 
 		global $wpdb;
-		$tbl = CVLMS_Install::table( 'announcements' );
+		$tbl = CVLMS_Install::table_name( 'announcements' );
 		$wpdb->query( $wpdb->prepare( "UPDATE {$tbl} SET emailed = emailed + %d WHERE id = %d", $sent, (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
 		if ( count( $students ) === self::BATCH ) {

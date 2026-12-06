@@ -194,12 +194,12 @@ class CVLMS_Privacy {
 		$removed = 0;
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery
-		$removed += (int) $wpdb->delete( CVLMS_Install::table( 'progress' ), array( 'user_id' => $uid ), array( '%d' ) );
+		$removed += (int) $wpdb->delete( CVLMS_Install::table_name( 'progress' ), array( 'user_id' => $uid ), array( '%d' ) );
 		CVLMS_Progress::flush_cache();
-		$removed += (int) $wpdb->delete( CVLMS_Install::table( 'quiz_attempt_answers' ), array( 'user_id' => $uid ), array( '%d' ) );
-		$removed += (int) $wpdb->delete( CVLMS_Install::table( 'quiz_attempts' ), array( 'user_id' => $uid ), array( '%d' ) );
-		$removed += (int) $wpdb->delete( CVLMS_Install::table( 'qa' ), array( 'user_id' => $uid ), array( '%d' ) );
-		$removed += (int) $wpdb->delete( CVLMS_Install::table( 'certificates' ), array( 'user_id' => $uid ), array( '%d' ) );
+		$removed += (int) $wpdb->delete( CVLMS_Install::table_name( 'quiz_attempt_answers' ), array( 'user_id' => $uid ), array( '%d' ) );
+		$removed += (int) $wpdb->delete( CVLMS_Install::table_name( 'quiz_attempts' ), array( 'user_id' => $uid ), array( '%d' ) );
+		$removed += (int) $wpdb->delete( CVLMS_Install::table_name( 'qa' ), array( 'user_id' => $uid ), array( '%d' ) );
+		$removed += (int) $wpdb->delete( CVLMS_Install::table_name( 'certificates' ), array( 'user_id' => $uid ), array( '%d' ) );
 		// phpcs:enable
 		delete_user_meta( $uid, '_cvlms_last_item' );
 

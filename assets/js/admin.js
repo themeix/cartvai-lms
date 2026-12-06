@@ -897,7 +897,7 @@
 		var statsBox = root.querySelector( '[data-cvlms-import-stats]' );
 		var logBox = root.querySelector( '[data-cvlms-import-log]' );
 		var labelsEl = root.querySelector( '[data-cvlms-import-labels]' );
-		var labels = labelsEl ? JSON.parse( labelsEl.textContent || '{}' ) : {};
+		var labels = labelsEl ? JSON.parse( labelsEl.getAttribute( 'data-cvlms-import-labels' ) || '{}' ) : {};
 		var running = false;
 
 		if ( backup && start ) {

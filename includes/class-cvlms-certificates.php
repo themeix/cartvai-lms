@@ -60,7 +60,7 @@ class CVLMS_Certificates {
 	 */
 	public static function get( int $user_id, int $course_id ): ?object {
 		global $wpdb;
-		$tbl = CVLMS_Install::table( 'certificates' );
+		$tbl = CVLMS_Install::table_name( 'certificates' );
 		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$tbl} WHERE user_id = %d AND course_id = %d LIMIT 1", $user_id, $course_id ) ) ?: null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
 
@@ -84,7 +84,7 @@ class CVLMS_Certificates {
 		}
 
 		global $wpdb;
-		$tbl = CVLMS_Install::table( 'certificates' );
+		$tbl = CVLMS_Install::table_name( 'certificates' );
 		for ( $i = 0; $i < 5; $i++ ) {
 			$code = 'CV-' . strtoupper( wp_generate_password( 10, false ) );
 			$ok   = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
@@ -117,7 +117,7 @@ class CVLMS_Certificates {
 	 */
 	public static function revoke( int $cert_id ): bool {
 		global $wpdb;
-		return (bool) $wpdb->delete( CVLMS_Install::table( 'certificates' ), array( 'id' => $cert_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		return (bool) $wpdb->delete( CVLMS_Install::table_name( 'certificates' ), array( 'id' => $cert_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**
@@ -127,7 +127,7 @@ class CVLMS_Certificates {
 	 */
 	public static function get_by_code( string $code ): ?object {
 		global $wpdb;
-		$tbl  = CVLMS_Install::table( 'certificates' );
+		$tbl  = CVLMS_Install::table_name( 'certificates' );
 		$code = strtoupper( preg_replace( '/[^A-Za-z0-9\-]/', '', $code ) );
 		if ( '' === $code ) {
 			return null;
@@ -153,7 +153,7 @@ class CVLMS_Certificates {
 	 */
 	public static function get_user_certificates( int $user_id ): array {
 		global $wpdb;
-		$tbl = CVLMS_Install::table( 'certificates' );
+		$tbl = CVLMS_Install::table_name( 'certificates' );
 		return $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
 				"SELECT c.*, p.post_title AS course_title FROM {$tbl} c LEFT JOIN {$wpdb->posts} p ON p.ID = c.course_id WHERE c.user_id = %d ORDER BY c.id DESC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -170,7 +170,7 @@ class CVLMS_Certificates {
 	 */
 	public static function query( array $args = array() ): array {
 		global $wpdb;
-		$tbl  = CVLMS_Install::table( 'certificates' );
+		$tbl  = CVLMS_Install::table_name( 'certificates' );
 		$args = wp_parse_args(
 			$args,
 			array(
@@ -202,7 +202,7 @@ class CVLMS_Certificates {
 		$per_page  = max( 1, absint( $args['per_page'] ) );
 		$offset    = ( max( 1, absint( $args['paged'] ) ) - 1 ) * $per_page;
 
-		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names come from CVLMS_Install::table_name(); WHERE fragments are fixed strings, placeholders or absint() ID lists.
 		$count_sql = "SELECT COUNT(*) FROM {$tbl} c {$join} WHERE {$where_sql}";
 		$total     = (int) ( $params ? $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) ) : $wpdb->get_var( $count_sql ) );
 		$rows      = $wpdb->get_results(
@@ -352,6 +352,7 @@ class CVLMS_Certificates {
 		);
 
 		wp_enqueue_style( 'cvlms-certificate', CARTVAI_LMS_URL . 'assets/css/certificate.css', array(), CARTVAI_LMS_VERSION );
+		wp_add_inline_style( 'cvlms-certificate', ':root{--cvlms-cert-accent:' . ( sanitize_hex_color( $data['accent'] ) ?: '#2563eb' ) . ';}' );
 		wp_enqueue_script( 'cvlms-certificate', CARTVAI_LMS_URL . 'assets/js/certificate.js', array(), CARTVAI_LMS_VERSION, true );
 
 		$file = CVLMS_Frontend::locate_template( 'certificate.php' );

@@ -249,7 +249,7 @@ $cvlms_count_lbl = array(
 					<?php endforeach; ?>
 				</ul>
 			</div>
-			<script type="application/json" data-cvlms-import-labels><?php echo wp_json_encode( $cvlms_tlbl ); ?></script>
+			<div hidden data-cvlms-import-labels="<?php echo esc_attr( wp_json_encode( $cvlms_tlbl ) ); ?>"></div>
 		<?php endif; ?>
 	</div>
 </div>

@@ -53,16 +53,22 @@ CartVai LMS turns a CartVai Ecommerce store into a learning platform. Link a cou
 
 = Shortcodes =
 
-* `[cartvai_courses limit="12" columns="3" category="slug"]` — course grid.
-* `[cartvai_my_courses]` — the logged-in student's courses.
+* `[cartvai_lms_courses limit="12" columns="3" category="slug"]` — course grid.
+* `[cartvai_lms_my_courses]` — the logged-in student's courses.
 * `[cartvai_lms_login]` — login / register form.
 * `[cartvai_lms_instructor id="12"]` — instructor profile.
 * `[cartvai_lms_certificate_verify]` — certificate verification form.
-* `[cartvai_video url="…"]` — stand-alone video player.
+* `[cartvai_lms_video url="…"]` — stand-alone video player.
+
+The old tags `[cartvai_courses]`, `[cartvai_my_courses]` and `[cartvai_video]` still work in post content.
 
 = Template overrides =
 
 Copy any file from `wp-content/plugins/cartvai-lms/templates/` to `wp-content/themes/your-theme/cartvai-lms/` and edit it there. Available templates: `archive-courses.php`, `single-course.php`, `single-lesson.php`, `single-quiz.php`, `certificate.php` and the files in `partials/`.
+
+= Source code =
+
+`assets/css/admin.css` is built with Tailwind CSS from the files in `assets/css/src/`. To rebuild it, run `npm install` and then `npm run build:css` in the plugin folder. All other CSS and JavaScript files are shipped unminified.
 
 == External services ==
 
@@ -119,6 +125,7 @@ Only if **Delete all data on uninstall** is enabled in LMS → Settings → Gene
 * New: export and import LMS data between sites.
 * Changed: English source strings with a Bengali (bn_BD) translation included.
 * Changed: post types, meta keys and templates renamed to `cvlms_*`; existing data is migrated automatically.
+* Changed: shortcodes renamed to `cartvai_lms_*`; the old tags keep working.
 
 = 1.0.0 =
 * Initial release.

@@ -37,7 +37,7 @@ class CVLMS_Frontend {
 	 * Shortcodes.
 	 */
 	public static function register_shortcodes(): void {
-		add_shortcode( 'cartvai_courses', array( __CLASS__, 'shortcode_courses' ) );
+		add_shortcode( 'cartvai_lms_courses', array( __CLASS__, 'shortcode_courses' ) );
 	}
 
 	/**
@@ -470,7 +470,7 @@ class CVLMS_Frontend {
 	}
 
 	/**
-	 * [cartvai_courses limit="12" columns="3" category="slug" orderby="date|title|popular"].
+	 * [cartvai_lms_courses limit="12" columns="3" category="slug" orderby="date|title|popular"].
 	 *
 	 * @param array|string $atts Attributes.
 	 */
@@ -483,7 +483,7 @@ class CVLMS_Frontend {
 				'orderby'  => 'date',
 			),
 			$atts,
-			'cartvai_courses'
+			'cartvai_lms_courses'
 		);
 		self::enqueue_assets();
 

@@ -1,13 +1,12 @@
 <?php
 /**
  * Plugin Name:       CartVai LMS
- * Plugin URI:        https://cartvai.com/
  * Description:       Learning Management System extension for CartVai Ecommerce: courses, lessons, quizzes, progress tracking, drip content, certificates, announcements, Q&A and reviews.
  * Version:           2.0.0
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  cartvai-ecommerce
- * Author:            CartVai
+ * Author:            cartvai
  * Author URI:        https://cartvai.com/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -81,10 +80,22 @@ function cvlms_boot(): void {
 add_action( 'plugins_loaded', 'cvlms_boot', 20 );
 
 /**
- * Load bundled translations (e.g. bn_BD) shipped in /languages.
+ * Load the bundled translation (e.g. bn_BD) from /languages.
+ *
+ * WordPress loads language packs from translate.wordpress.org on its own, so
+ * this only runs when the site has no language pack for the current locale.
  */
 function cvlms_load_textdomain(): void {
-	load_plugin_textdomain( 'cartvai-lms', false, dirname( plugin_basename( CARTVAI_LMS_FILE ) ) . '/languages' );
+	$locale = determine_locale();
+	foreach ( array( '.l10n.php', '.mo' ) as $ext ) {
+		if ( is_readable( WP_LANG_DIR . '/plugins/cartvai-lms-' . $locale . $ext ) ) {
+			return;
+		}
+	}
+	$mofile = CARTVAI_LMS_DIR . 'languages/cartvai-lms-' . $locale . '.mo';
+	if ( is_readable( $mofile ) ) {
+		load_textdomain( 'cartvai-lms', $mofile, $locale );
+	}
 }
 add_action( 'init', 'cvlms_load_textdomain', 1 );
 

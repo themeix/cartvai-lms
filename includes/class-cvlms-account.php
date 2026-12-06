@@ -29,7 +29,7 @@ class CVLMS_Account {
 	 * Shortcodes.
 	 */
 	public static function register_shortcodes(): void {
-		add_shortcode( 'cartvai_my_courses', array( __CLASS__, 'shortcode_my_courses' ) );
+		add_shortcode( 'cartvai_lms_my_courses', array( __CLASS__, 'shortcode_my_courses' ) );
 		add_shortcode( 'cartvai_lms_login', array( __CLASS__, 'shortcode_login' ) );
 		add_shortcode( 'cartvai_lms_instructor', array( __CLASS__, 'shortcode_instructor' ) );
 	}
@@ -661,7 +661,7 @@ class CVLMS_Account {
 	/* ----------------------------------------------------------- Shortcodes */
 
 	/**
-	 * [cartvai_my_courses].
+	 * [cartvai_lms_my_courses].
 	 */
 	public static function shortcode_my_courses(): string {
 		if ( ! is_user_logged_in() ) {

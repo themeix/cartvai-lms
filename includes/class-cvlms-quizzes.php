@@ -92,8 +92,8 @@ class CVLMS_Quizzes {
 	 */
 	public static function get_quiz_questions( int $quiz_id ): array {
 		global $wpdb;
-		$q_tbl = CVLMS_Install::table( 'quiz_questions' );
-		$a_tbl = CVLMS_Install::table( 'quiz_answers' );
+		$q_tbl = CVLMS_Install::table_name( 'quiz_questions' );
+		$a_tbl = CVLMS_Install::table_name( 'quiz_answers' );
 
 		$questions = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$q_tbl} WHERE quiz_id = %d ORDER BY question_order ASC, question_id ASC", $quiz_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$result    = array();
@@ -121,7 +121,7 @@ class CVLMS_Quizzes {
 	 */
 	public static function count_unsupported( int $quiz_id ): int {
 		global $wpdb;
-		$tbl   = CVLMS_Install::table( 'quiz_questions' );
+		$tbl   = CVLMS_Install::table_name( 'quiz_questions' );
 		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$tbl} WHERE quiz_id = %d", $quiz_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		return max( 0, $total - count( self::get_quiz_questions( $quiz_id ) ) );
 	}
@@ -143,7 +143,7 @@ class CVLMS_Quizzes {
 	 */
 	public static function count_user_attempts( int $quiz_id, int $user_id ): int {
 		global $wpdb;
-		$tbl = CVLMS_Install::table( 'quiz_attempts' );
+		$tbl = CVLMS_Install::table_name( 'quiz_attempts' );
 		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$tbl} WHERE quiz_id = %d AND user_id = %d", $quiz_id, $user_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
 
@@ -155,7 +155,7 @@ class CVLMS_Quizzes {
 	 */
 	public static function has_passed( int $quiz_id, int $user_id ): bool {
 		global $wpdb;
-		$tbl = CVLMS_Install::table( 'quiz_attempts' );
+		$tbl = CVLMS_Install::table_name( 'quiz_attempts' );
 		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT attempt_id FROM {$tbl} WHERE quiz_id = %d AND user_id = %d AND result = 'pass' LIMIT 1", $quiz_id, $user_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
 
@@ -285,7 +285,7 @@ class CVLMS_Quizzes {
 	 */
 	public static function query_attempts( array $args = array() ): array {
 		global $wpdb;
-		$att_tbl = CVLMS_Install::table( 'quiz_attempts' );
+		$att_tbl = CVLMS_Install::table_name( 'quiz_attempts' );
 		$args    = wp_parse_args(
 			$args,
 			array(
@@ -325,7 +325,7 @@ class CVLMS_Quizzes {
 		$where_sql = implode( ' AND ', $where );
 		$join_sql  = "LEFT JOIN {$wpdb->users} u ON u.ID = a.user_id LEFT JOIN {$wpdb->posts} q ON q.ID = a.quiz_id LEFT JOIN {$wpdb->posts} c ON c.ID = a.course_id";
 		$count_sql = "SELECT COUNT(*) FROM {$att_tbl} a {$join_sql} WHERE {$where_sql}";
-		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
+		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names come from CVLMS_Install::table_name(); WHERE fragments are fixed strings, placeholders or absint() ID lists.
 		$total = (int) ( $params ? $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) ) : $wpdb->get_var( $count_sql ) );
 
 		$per_page = max( 1, absint( $args['per_page'] ) );
@@ -349,7 +349,7 @@ class CVLMS_Quizzes {
 	 */
 	public static function get_attempt( int $attempt_id ): ?object {
 		global $wpdb;
-		$tbl = CVLMS_Install::table( 'quiz_attempts' );
+		$tbl = CVLMS_Install::table_name( 'quiz_attempts' );
 		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$tbl} WHERE attempt_id = %d", $attempt_id ) ) ?: null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
 
@@ -384,9 +384,9 @@ class CVLMS_Quizzes {
 	 */
 	public static function get_attempt_details( int $attempt_id, bool $reveal = true ): array {
 		global $wpdb;
-		$aa_tbl  = CVLMS_Install::table( 'quiz_attempt_answers' );
-		$q_tbl   = CVLMS_Install::table( 'quiz_questions' );
-		$a_tbl   = CVLMS_Install::table( 'quiz_answers' );
+		$aa_tbl  = CVLMS_Install::table_name( 'quiz_attempt_answers' );
+		$q_tbl   = CVLMS_Install::table_name( 'quiz_questions' );
+		$a_tbl   = CVLMS_Install::table_name( 'quiz_answers' );
 		$attempt = self::get_attempt( $attempt_id );
 		if ( ! $attempt ) {
 			return array();
@@ -493,7 +493,7 @@ class CVLMS_Quizzes {
 			return false;
 		}
 		$res = $wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			CVLMS_Install::table( 'quiz_attempts' ),
+			CVLMS_Install::table_name( 'quiz_attempts' ),
 			array(
 				'instructor_feedback'  => sanitize_textarea_field( $feedback ),
 				'is_manually_reviewed' => 1,
@@ -515,8 +515,8 @@ class CVLMS_Quizzes {
 	 */
 	public static function review_attempt_answer( int $attempt_id, int $answer_row_id, bool $mark_correct ): array {
 		global $wpdb;
-		$att_tbl = CVLMS_Install::table( 'quiz_attempts' );
-		$aa_tbl  = CVLMS_Install::table( 'quiz_attempt_answers' );
+		$att_tbl = CVLMS_Install::table_name( 'quiz_attempts' );
+		$aa_tbl  = CVLMS_Install::table_name( 'quiz_attempt_answers' );
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$aa_tbl} WHERE id = %d AND attempt_id = %d", $answer_row_id, $attempt_id ) );
@@ -568,8 +568,8 @@ class CVLMS_Quizzes {
 	 */
 	public static function delete_attempt( int $attempt_id ): void {
 		global $wpdb;
-		$wpdb->delete( CVLMS_Install::table( 'quiz_attempt_answers' ), array( 'attempt_id' => $attempt_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		$wpdb->delete( CVLMS_Install::table( 'quiz_attempts' ), array( 'attempt_id' => $attempt_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->delete( CVLMS_Install::table_name( 'quiz_attempt_answers' ), array( 'attempt_id' => $attempt_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->delete( CVLMS_Install::table_name( 'quiz_attempts' ), array( 'attempt_id' => $attempt_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**
@@ -715,7 +715,7 @@ class CVLMS_Quizzes {
 
 		global $wpdb;
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			CVLMS_Install::table( 'quiz_attempts' ),
+			CVLMS_Install::table_name( 'quiz_attempts' ),
 			array(
 				'course_id'         => $course_id,
 				'quiz_id'           => $quiz_id,
@@ -737,7 +737,7 @@ class CVLMS_Quizzes {
 
 		foreach ( $details as $d ) {
 			$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-				CVLMS_Install::table( 'quiz_attempt_answers' ),
+				CVLMS_Install::table_name( 'quiz_attempt_answers' ),
 				array(
 					'attempt_id'    => $attempt_id,
 					'user_id'       => $user_id,
@@ -833,7 +833,7 @@ class CVLMS_Quizzes {
 	 */
 	public static function question_belongs( int $question_id, int $quiz_id ): bool {
 		global $wpdb;
-		$tbl = CVLMS_Install::table( 'quiz_questions' );
+		$tbl = CVLMS_Install::table_name( 'quiz_questions' );
 		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT quiz_id FROM {$tbl} WHERE question_id = %d", $question_id ) ) === $quiz_id; // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
 
@@ -846,8 +846,8 @@ class CVLMS_Quizzes {
 	 */
 	public static function save_question( int $quiz_id, array $data ) {
 		global $wpdb;
-		$q_tbl = CVLMS_Install::table( 'quiz_questions' );
-		$a_tbl = CVLMS_Install::table( 'quiz_answers' );
+		$q_tbl = CVLMS_Install::table_name( 'quiz_questions' );
+		$a_tbl = CVLMS_Install::table_name( 'quiz_answers' );
 
 		$qid   = absint( $data['id'] ?? 0 );
 		$title = sanitize_text_field( (string) ( $data['title'] ?? '' ) );
@@ -942,8 +942,8 @@ class CVLMS_Quizzes {
 			return false;
 		}
 		global $wpdb;
-		$wpdb->delete( CVLMS_Install::table( 'quiz_answers' ), array( 'question_id' => $question_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		$wpdb->delete( CVLMS_Install::table( 'quiz_questions' ), array( 'question_id' => $question_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->delete( CVLMS_Install::table_name( 'quiz_answers' ), array( 'question_id' => $question_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->delete( CVLMS_Install::table_name( 'quiz_questions' ), array( 'question_id' => $question_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		return true;
 	}
 
@@ -956,7 +956,7 @@ class CVLMS_Quizzes {
 	public static function reorder_questions( int $quiz_id, array $ids ): void {
 		global $wpdb;
 		foreach ( array_values( $ids ) as $i => $qid ) {
-			$wpdb->update( CVLMS_Install::table( 'quiz_questions' ), array( 'question_order' => $i + 1 ), array( 'question_id' => absint( $qid ), 'quiz_id' => $quiz_id ), array( '%d' ), array( '%d', '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->update( CVLMS_Install::table_name( 'quiz_questions' ), array( 'question_order' => $i + 1 ), array( 'question_id' => absint( $qid ), 'quiz_id' => $quiz_id ), array( '%d' ), array( '%d', '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		}
 	}
 }

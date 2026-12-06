@@ -70,7 +70,7 @@ while ( have_posts() ) :
 				?>
 			<?php else : ?>
 				<?php if ( $cvlms_video ) : ?>
-					<div class="cvlms-stage-player"><?php echo $cvlms_video; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in CVLMS_Video_Player::render_player(). ?></div>
+					<div class="cvlms-stage-player"><?php CVLMS_Video_Player::output( $cvlms_video ); ?></div>
 				<?php endif; ?>
 
 				<article class="cvlms-stage-content">

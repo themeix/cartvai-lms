@@ -835,8 +835,8 @@ class CVLMS_Tutor_Import {
 			)
 		);
 
-		$q_tbl = CVLMS_Install::table( 'quiz_questions' );
-		$a_tbl = CVLMS_Install::table( 'quiz_answers' );
+		$q_tbl = CVLMS_Install::table_name( 'quiz_questions' );
+		$a_tbl = CVLMS_Install::table_name( 'quiz_answers' );
 		foreach ( (array) ( $item['question_answer'] ?? array() ) as $order => $qa ) {
 			$q    = (array) ( $qa['question'] ?? array() );
 			$type = sanitize_key( (string) ( $q['question_type'] ?? '' ) );
@@ -992,7 +992,7 @@ class CVLMS_Tutor_Import {
 		}
 		$rows     = (array) ( self::read( $job, "courses/{$src}/enrollments.json" )['enrollments'] ?? array() );
 		$total    = count( $rows );
-		$prog_tbl = CVLMS_Install::table( 'progress' );
+		$prog_tbl = CVLMS_Install::table_name( 'progress' );
 
 		for ( $i = (int) $job['offset']; $i < $total; $i++ ) {
 			if ( self::out_of_time( $start ) ) {
@@ -1089,9 +1089,9 @@ class CVLMS_Tutor_Import {
 		}
 		$rows     = (array) ( self::read( $job, "courses/{$src}/progress.json" )['progress']['quiz_attempts_and_answers'] ?? array() );
 		$total    = count( $rows );
-		$att_tbl  = CVLMS_Install::table( 'quiz_attempts' );
-		$aa_tbl   = CVLMS_Install::table( 'quiz_attempt_answers' );
-		$prog_tbl = CVLMS_Install::table( 'progress' );
+		$att_tbl  = CVLMS_Install::table_name( 'quiz_attempts' );
+		$aa_tbl   = CVLMS_Install::table_name( 'quiz_attempt_answers' );
+		$prog_tbl = CVLMS_Install::table_name( 'progress' );
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		for ( $i = (int) $job['offset']; $i < $total; $i++ ) {
@@ -1248,7 +1248,7 @@ class CVLMS_Tutor_Import {
 		if ( ! $cid ) {
 			return;
 		}
-		$tbl  = CVLMS_Install::table( 'certificates' );
+		$tbl  = CVLMS_Install::table_name( 'certificates' );
 		$rows = (array) ( self::read( $job, "courses/{$src}/progress.json" )['progress']['course_completion'] ?? array() );
 		foreach ( $rows as $row ) {
 			$c   = (array) ( $row['completion'] ?? array() );

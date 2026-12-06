@@ -294,11 +294,11 @@ class CVLMS_Transfer {
 		self::put( $dir . '/data/terms.json', $terms );
 
 		// Videos table.
-		$counts['videos'] = self::dump_table( $dir . '/data/videos.jsonl', 'SELECT * FROM ' . CVLMS_Install::table( 'videos' ) . ' WHERE 1=1', 'id' );
+		$counts['videos'] = self::dump_table( $dir . '/data/videos.jsonl', 'SELECT * FROM ' . CVLMS_Install::table_name( 'videos' ) . ' WHERE 1=1', 'id' );
 
 		// Questions with their answers.
-		$q_tbl = CVLMS_Install::table( 'quiz_questions' );
-		$a_tbl = CVLMS_Install::table( 'quiz_answers' );
+		$q_tbl = CVLMS_Install::table_name( 'quiz_questions' );
+		$a_tbl = CVLMS_Install::table_name( 'quiz_answers' );
 		$fh    = self::open( $dir . '/data/questions.jsonl' );
 		$n     = 0;
 		$last  = 0;
@@ -329,14 +329,14 @@ class CVLMS_Transfer {
 			$counts['enrollments'] = count( $rows );
 
 			// Plain tables.
-			$counts['progress']      = self::dump_table( $dir . '/data/progress.jsonl', 'SELECT * FROM ' . CVLMS_Install::table( 'progress' ) . " WHERE course_id IN ({$cin})", 'id', $users );
-			$counts['certificates']  = self::dump_table( $dir . '/data/certificates.jsonl', 'SELECT * FROM ' . CVLMS_Install::table( 'certificates' ) . " WHERE course_id IN ({$cin})", 'id', $users );
-			$counts['qa']            = self::dump_table( $dir . '/data/qa.jsonl', 'SELECT * FROM ' . CVLMS_Install::table( 'qa' ) . " WHERE course_id IN ({$cin})", 'id', $users );
-			$counts['announcements'] = self::dump_table( $dir . '/data/announcements.jsonl', 'SELECT * FROM ' . CVLMS_Install::table( 'announcements' ) . " WHERE course_id IN ({$cin})", 'id', $users, 'author_id' );
+			$counts['progress']      = self::dump_table( $dir . '/data/progress.jsonl', 'SELECT * FROM ' . CVLMS_Install::table_name( 'progress' ) . " WHERE course_id IN ({$cin})", 'id', $users );
+			$counts['certificates']  = self::dump_table( $dir . '/data/certificates.jsonl', 'SELECT * FROM ' . CVLMS_Install::table_name( 'certificates' ) . " WHERE course_id IN ({$cin})", 'id', $users );
+			$counts['qa']            = self::dump_table( $dir . '/data/qa.jsonl', 'SELECT * FROM ' . CVLMS_Install::table_name( 'qa' ) . " WHERE course_id IN ({$cin})", 'id', $users );
+			$counts['announcements'] = self::dump_table( $dir . '/data/announcements.jsonl', 'SELECT * FROM ' . CVLMS_Install::table_name( 'announcements' ) . " WHERE course_id IN ({$cin})", 'id', $users, 'author_id' );
 
 			// Attempts with their answers.
-			$t_att = CVLMS_Install::table( 'quiz_attempts' );
-			$t_aa  = CVLMS_Install::table( 'quiz_attempt_answers' );
+			$t_att = CVLMS_Install::table_name( 'quiz_attempts' );
+			$t_aa  = CVLMS_Install::table_name( 'quiz_attempt_answers' );
 			$fh    = self::open( $dir . '/data/attempts.jsonl' );
 			$n     = 0;
 			$last  = 0;
@@ -1322,7 +1322,7 @@ class CVLMS_Transfer {
 			return;
 		}
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
-			CVLMS_Install::table( 'videos' ),
+			CVLMS_Install::table_name( 'videos' ),
 			array(
 				'legacy_player_id' => absint( $v['legacy_player_id'] ?? 0 ),
 				'title'            => sanitize_text_field( (string) ( $v['title'] ?? '' ) ),
@@ -1514,8 +1514,8 @@ class CVLMS_Transfer {
 		if ( ! $src || ! $quiz ) {
 			return;
 		}
-		$q_tbl    = CVLMS_Install::table( 'quiz_questions' );
-		$a_tbl    = CVLMS_Install::table( 'quiz_answers' );
+		$q_tbl    = CVLMS_Install::table_name( 'quiz_questions' );
+		$a_tbl    = CVLMS_Install::table_name( 'quiz_answers' );
 		$existing = (int) ( $map['questions'][ $src ] ?? 0 );
 		if ( $existing && ! $wpdb->get_var( $wpdb->prepare( "SELECT question_id FROM {$q_tbl} WHERE question_id = %d", $existing ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
 			$existing = 0;
@@ -1631,7 +1631,7 @@ class CVLMS_Transfer {
 		if ( ! $user || ! $course || ! $item ) {
 			return;
 		}
-		$tbl = CVLMS_Install::table( 'progress' );
+		$tbl = CVLMS_Install::table_name( 'progress' );
 		if ( $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$tbl} WHERE user_id = %d AND item_id = %d", $user, $item ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
 			return;
 		}
@@ -1705,7 +1705,7 @@ class CVLMS_Transfer {
 				$row[ $c ] = 'instructor_feedback' === $c ? wp_kses_post( (string) $r[ $c ] ) : sanitize_text_field( (string) $r[ $c ] );
 			}
 		}
-		$tbl = CVLMS_Install::table( 'quiz_attempts' );
+		$tbl = CVLMS_Install::table_name( 'quiz_attempts' );
 		if ( ! $wpdb->insert( $tbl, $row ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
 			return;
 		}
@@ -1713,7 +1713,7 @@ class CVLMS_Transfer {
 		$map['attempts'][ $src ] = $aid;
 		++$job['stats']['attempts'];
 
-		$aa_tbl = CVLMS_Install::table( 'quiz_attempt_answers' );
+		$aa_tbl = CVLMS_Install::table_name( 'quiz_attempt_answers' );
 		foreach ( (array) ( $r['answers'] ?? array() ) as $a ) {
 			$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
 				$aa_tbl,
@@ -1747,7 +1747,7 @@ class CVLMS_Transfer {
 		if ( ! $user || ! $course || '' === $code ) {
 			return;
 		}
-		$tbl = CVLMS_Install::table( 'certificates' );
+		$tbl = CVLMS_Install::table_name( 'certificates' );
 		if ( $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$tbl} WHERE cert_code = %s OR ( user_id = %d AND course_id = %d )", $code, $user, $course ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
 			return;
 		}
@@ -1831,7 +1831,7 @@ class CVLMS_Transfer {
 			return;
 		}
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
-			CVLMS_Install::table( 'qa' ),
+			CVLMS_Install::table_name( 'qa' ),
 			array(
 				'course_id'  => $course,
 				'lesson_id'  => self::post_id( $map, $r['lesson_id'] ?? 0 ),
@@ -1864,7 +1864,7 @@ class CVLMS_Transfer {
 		}
 		$author = self::user_id( $map, $r['author_id'] ?? 0 );
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
-			CVLMS_Install::table( 'announcements' ),
+			CVLMS_Install::table_name( 'announcements' ),
 			array(
 				'course_id'  => $course,
 				'author_id'  => $author ? $author : get_current_user_id(),

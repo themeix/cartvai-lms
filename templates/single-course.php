@@ -265,7 +265,7 @@ while ( have_posts() ) :
 			<aside class="cvlms-course-aside">
 				<div class="cvlms-enroll-card">
 					<?php if ( $cvlms_intro ) : ?>
-						<div class="cvlms-enroll-media"><?php echo $cvlms_intro; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in CVLMS_Video_Player::render_player(). ?></div>
+						<div class="cvlms-enroll-media"><?php CVLMS_Video_Player::output( $cvlms_intro ); ?></div>
 					<?php elseif ( $cvlms_thumb ) : ?>
 						<img class="cvlms-enroll-media" src="<?php echo esc_url( $cvlms_thumb ); ?>" alt="" />
 					<?php endif; ?>

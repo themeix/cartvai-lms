@@ -74,7 +74,7 @@ class CVLMS_Install {
 	 *
 	 * @param string $slug Table slug.
 	 */
-	public static function table( string $slug ): string {
+	public static function table_name( string $slug ): string {
 		global $wpdb;
 		return $wpdb->prefix . 'cartvai_lms_' . $slug;
 	}
@@ -88,15 +88,15 @@ class CVLMS_Install {
 
 		$charset = $wpdb->get_charset_collate();
 		$t       = array(
-			'videos'        => self::table( 'videos' ),
-			'questions'     => self::table( 'quiz_questions' ),
-			'answers'       => self::table( 'quiz_answers' ),
-			'attempts'      => self::table( 'quiz_attempts' ),
-			'attempt_ans'   => self::table( 'quiz_attempt_answers' ),
-			'qa'            => self::table( 'qa' ),
-			'certificates'  => self::table( 'certificates' ),
-			'progress'      => self::table( 'progress' ),
-			'announcements' => self::table( 'announcements' ),
+			'videos'        => self::table_name( 'videos' ),
+			'questions'     => self::table_name( 'quiz_questions' ),
+			'answers'       => self::table_name( 'quiz_answers' ),
+			'attempts'      => self::table_name( 'quiz_attempts' ),
+			'attempt_ans'   => self::table_name( 'quiz_attempt_answers' ),
+			'qa'            => self::table_name( 'qa' ),
+			'certificates'  => self::table_name( 'certificates' ),
+			'progress'      => self::table_name( 'progress' ),
+			'announcements' => self::table_name( 'announcements' ),
 		);
 
 		$sql = array();
@@ -409,7 +409,8 @@ class CVLMS_Install {
 		global $wpdb;
 		$keys = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
-				"SELECT DISTINCT meta_key FROM {$table} WHERE meta_key LIKE %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				'SELECT DISTINCT meta_key FROM %i WHERE meta_key LIKE %s',
+				$table,
 				$wpdb->esc_like( $old_prefix ) . '%'
 			)
 		);

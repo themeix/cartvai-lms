@@ -35,7 +35,6 @@ echo esc_html( sprintf( __( 'Certificate – %1$s – %2$s', 'cartvai-lms' ), $d
 ?>
 </title>
 <?php wp_print_styles( 'cvlms-certificate' ); ?>
-<style>:root{--cvlms-cert-accent:<?php echo esc_html( sanitize_hex_color( $data['accent'] ) ?: '#2563eb' ); ?>;}</style>
 </head>
 <body class="cvlms-cert-page">
 	<div class="cvlms-cert-toolbar">
