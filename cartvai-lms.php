@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       CartVai LMS
  * Description:       Learning Management System extension for CartVai Ecommerce: courses, lessons, quizzes, progress tracking, drip content, certificates, announcements, Q&A and reviews.
- * Version:           2.0.1
+ * Version:           2.0.2
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  cartvai-ecommerce
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CARTVAI_LMS_VERSION', '2.0.1' );
+define( 'CARTVAI_LMS_VERSION', '2.0.2' );
 define( 'CARTVAI_LMS_FILE', __FILE__ );
 define( 'CARTVAI_LMS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CARTVAI_LMS_URL', plugin_dir_url( __FILE__ ) );

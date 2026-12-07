@@ -4,7 +4,7 @@ Tags: lms, courses, e-learning, quiz, certificates
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,6 +112,11 @@ On the local site go to **LMS → Settings → Tools → Export LMS data**, choo
 Only if **Delete all data on uninstall** is enabled in LMS → Settings → General.
 
 == Changelog ==
+
+= 2.0.2 =
+* Security: every database query uses wpdb::prepare() with placeholders, including one %d placeholder per ID in IN() lists and %i for table names.
+* Security: list screens (enrollments, students, attempts, certificates, Q&A, reviews, announcements) no longer build WHERE clauses from joined strings.
+* Security: archive imports reject files with an executable extension anywhere in the name (e.g. shell.php.jpg), hidden files and unsafe paths; imported media must match an allowed file type by content.
 
 = 2.0.1 =
 * Fix: header/footer block styles load in <head> on course, lesson and quiz pages (no flash of unstyled layout with block themes).
