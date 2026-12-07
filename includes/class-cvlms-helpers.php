@@ -326,9 +326,11 @@ class CVLMS_Helpers {
 		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
 				"SELECT COUNT(c.comment_ID) AS cnt, AVG(CAST(cm.meta_value AS DECIMAL(3,2))) AS avg_rating
-				 FROM {$wpdb->comments} c
-				 JOIN {$wpdb->commentmeta} cm ON cm.comment_id = c.comment_ID AND cm.meta_key = 'cvlms_rating'
+				 FROM %i c
+				 JOIN %i cm ON cm.comment_id = c.comment_ID AND cm.meta_key = 'cvlms_rating'
 				 WHERE c.comment_post_ID = %d AND c.comment_approved = '1' AND c.comment_type = 'cvlms_course_rating'",
+				$wpdb->comments,
+				$wpdb->commentmeta,
 				$course_id
 			)
 		);
@@ -349,10 +351,12 @@ class CVLMS_Helpers {
 		return $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
 				"SELECT c.comment_ID, c.user_id, c.comment_author, c.comment_content, c.comment_date, cm.meta_value AS rating
-				 FROM {$wpdb->comments} c
-				 LEFT JOIN {$wpdb->commentmeta} cm ON cm.comment_id = c.comment_ID AND cm.meta_key = 'cvlms_rating'
+				 FROM %i c
+				 LEFT JOIN %i cm ON cm.comment_id = c.comment_ID AND cm.meta_key = 'cvlms_rating'
 				 WHERE c.comment_post_ID = %d AND c.comment_approved = '1' AND c.comment_type = 'cvlms_course_rating'
 				 ORDER BY c.comment_date DESC LIMIT %d",
+				$wpdb->comments,
+				$wpdb->commentmeta,
 				$course_id,
 				$limit
 			)
@@ -459,15 +463,127 @@ class CVLMS_Helpers {
 	}
 
 	/**
-	 * Build an SQL "IN (...)" fragment of integers, or null when unrestricted.
+	 * Normalise a list of IDs for an SQL "IN (...)" clause: positive integers only,
+	 * never empty (an empty list becomes array( 0 ), which matches nothing).
 	 *
-	 * @param int[]|null $ids IDs.
+	 * @param array $ids IDs.
+	 * @return int[]
 	 */
-	public static function int_list( ?array $ids ): ?string {
-		if ( null === $ids ) {
-			return null;
+	public static function id_list( array $ids ): array {
+		$ids = array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
+		return $ids ? $ids : array( 0 );
+	}
+
+	/**
+	 * Whether a file path from an uploaded archive is safe to write to disk.
+	 *
+	 * Rejects hidden files/folders, unusual characters and any name that carries an
+	 * executable or server-config extension anywhere in it (e.g. "shell.php.jpg").
+	 *
+	 * @param string $path Relative path ("media/2024/05/photo.jpg").
+	 */
+	public static function is_safe_archive_path( string $path ): bool {
+		$path = str_replace( '\\', '/', $path );
+		if ( '' === $path || '/' === $path[0] || false !== strpos( $path, "\0" ) || preg_match( '#^[a-z]:#i', $path ) ) {
+			return false;
 		}
-		$ids = array_filter( array_map( 'absint', $ids ) );
-		return empty( $ids ) ? '0' : implode( ',', $ids );
+		$blocked = '/^(php\d*|phtml|pht|phar|phps|pgif|inc|cgi|fcgi|pl|py|rb|sh|bash|asp|aspx|ascx|ashx|asmx|cer|jsp|jspx|exe|bat|cmd|dll|so|htaccess|htpasswd|ini|shtml|shtm|stm|html?|xhtml|xht|svg|svgz|js|mjs|swf|xml)$/i';
+		foreach ( explode( '/', $path ) as $segment ) {
+			if ( '' === $segment || '.' === $segment[0] || '..' === $segment ) {
+				return false;
+			}
+			if ( ! preg_match( '/^[\p{L}\p{M}\p{N} _\-\.\(\)\[\]@+~,]+$/u', $segment ) ) {
+				return false;
+			}
+		}
+		$parts = explode( '.', basename( $path ) );
+		array_shift( $parts ); // File name before the first dot.
+		foreach ( $parts as $ext ) {
+			if ( preg_match( $blocked, $ext ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Save an uploaded .zip into a folder with WordPress' own uploader (wp_handle_upload()).
+	 *
+	 * @param array  $file $_FILES entry.
+	 * @param string $dir  Absolute target folder inside the uploads directory.
+	 * @return string|WP_Error Absolute path of the saved file.
+	 */
+	public static function handle_zip_upload( array $file, string $dir ) {
+		if ( ! function_exists( 'wp_handle_upload' ) ) {
+			return new WP_Error( 'cvlms_upload', __( 'The file uploader is not available on this request.', 'cartvai-lms' ) );
+		}
+		wp_mkdir_p( $dir );
+		$set_dir = static function ( $uploads ) use ( $dir ) {
+			$uploads['path']   = $dir;
+			$uploads['url']    = '';
+			$uploads['subdir'] = '';
+			return $uploads;
+		};
+		add_filter( 'upload_dir', $set_dir );
+		$result = wp_handle_upload(
+			$file,
+			array(
+				'test_form' => false,
+				'mimes'     => array( 'zip' => 'application/zip' ),
+			)
+		);
+		remove_filter( 'upload_dir', $set_dir );
+
+		if ( empty( $result['file'] ) || ! empty( $result['error'] ) ) {
+			return new WP_Error( 'cvlms_upload', (string) ( $result['error'] ?? __( 'The uploaded file could not be saved.', 'cartvai-lms' ) ) );
+		}
+		return (string) $result['file'];
+	}
+
+	/**
+	 * Extract only approved entries of a .zip. Every entry name is checked before
+	 * anything is written, so unwanted files (e.g. PHP) never reach the disk.
+	 *
+	 * @param string   $zip   Archive path.
+	 * @param string   $dest  Destination folder.
+	 * @param callable $allow Receives the normalised entry path ("data/posts.jsonl"); return true to extract it.
+	 * @return int|WP_Error Number of extracted files.
+	 */
+	public static function extract_zip( string $zip, string $dest, callable $allow ) {
+		if ( ! class_exists( 'ZipArchive' ) ) {
+			return new WP_Error( 'cvlms_zip', __( 'The PHP Zip extension is required to import this file. Please ask your host to enable it.', 'cartvai-lms' ) );
+		}
+		$archive = new ZipArchive();
+		if ( true !== $archive->open( $zip ) ) {
+			return new WP_Error( 'cvlms_zip', __( 'The file is not a valid .zip archive.', 'cartvai-lms' ) );
+		}
+
+		$keep = array();
+		for ( $i = 0; $i < $archive->numFiles; $i++ ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+			$name = (string) $archive->getNameIndex( $i );
+			$path = str_replace( '\\', '/', $name );
+			if ( '' === $path || '/' === substr( $path, -1 ) ) {
+				continue; // Folder entry.
+			}
+			// Reject absolute paths, drive letters, parent-folder segments and null bytes (zip slip).
+			if ( '/' === $path[0] || preg_match( '#^[a-z]:#i', $path ) || preg_match( '#(^|/)\.\.(/|$)#', $path ) || false !== strpos( $path, "\0" ) ) {
+				continue;
+			}
+			if ( ! self::is_safe_archive_path( $path ) ) {
+				continue; // Hidden, oddly named or executable (also as an inner extension, e.g. "x.php.jpg").
+			}
+			if ( $allow( $path ) ) {
+				$keep[] = $name;
+			}
+		}
+
+		if ( empty( $keep ) ) {
+			$archive->close();
+			return 0;
+		}
+		wp_mkdir_p( $dest );
+		$ok = $archive->extractTo( $dest, $keep );
+		$archive->close();
+		return $ok ? count( $keep ) : new WP_Error( 'cvlms_zip', __( 'The archive could not be extracted.', 'cartvai-lms' ) );
 	}
 }

@@ -193,28 +193,26 @@ class CVLMS_Tutor_Import {
 		$id  = strtolower( wp_generate_password( 20, false ) );
 		$dir = self::base_dir() . '/' . $id;
 		wp_mkdir_p( $dir );
-		$zip = $dir . '/export.zip';
-		if ( ! move_uploaded_file( $file['tmp_name'], $zip ) ) { // phpcs:ignore Generic.PHP.ForbiddenFunctions.Found -- standard upload handling into a protected folder.
+		$zip = CVLMS_Helpers::handle_zip_upload( $file, $dir );
+		if ( is_wp_error( $zip ) ) {
 			self::remove_dir( $dir );
-			self::fail( __( 'The uploaded file could not be saved.', 'cartvai-lms' ) );
+			self::fail( $zip->get_error_message() );
 		}
 
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		WP_Filesystem();
-		$unzipped = unzip_file( $zip, $dir . '/data' );
+		// Only JSON files are extracted; anything else in the archive never reaches the disk.
+		$unzipped = CVLMS_Helpers::extract_zip(
+			$zip,
+			$dir . '/data',
+			static function ( string $rel ): bool {
+				return 'json' === strtolower( pathinfo( $rel, PATHINFO_EXTENSION ) );
+			}
+		);
 		wp_delete_file( $zip );
 		if ( is_wp_error( $unzipped ) ) {
 			self::remove_dir( $dir );
 			self::fail( $unzipped->get_error_message() );
 		}
-
-		// Keep only JSON files; anything else in the archive is discarded.
-		$it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $dir . '/data', FilesystemIterator::SKIP_DOTS ) );
-		foreach ( $it as $f ) {
-			if ( $f->isFile() && 'json' !== strtolower( $f->getExtension() ) ) {
-				wp_delete_file( $f->getPathname() );
-			}
-		}
+		wp_mkdir_p( $dir . '/data' );
 
 		$job = array(
 			'id'      => $id,
@@ -733,10 +731,8 @@ class CVLMS_Tutor_Import {
 
 		// Featured image.
 		if ( ! empty( $job['options']['images'] ) && ! empty( $course['thumbnail_url'] ) && wp_http_validate_url( (string) $course['thumbnail_url'] ) ) {
-			require_once ABSPATH . 'wp-admin/includes/media.php';
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-			require_once ABSPATH . 'wp-admin/includes/image.php';
-			$att = media_sideload_image( esc_url_raw( (string) $course['thumbnail_url'] ), $cid, null, 'id' );
+			// Runs inside admin-ajax.php, where the media, file and image APIs are already loaded.
+			$att = function_exists( 'media_sideload_image' ) ? media_sideload_image( esc_url_raw( (string) $course['thumbnail_url'] ), $cid, null, 'id' ) : new WP_Error( 'cvlms_media', __( 'Media functions are not available.', 'cartvai-lms' ) );
 			if ( is_wp_error( $att ) ) {
 				self::log( $job, sprintf( /* translators: 1: course, 2: error */ __( 'Image for "%1$s" was not downloaded: %2$s', 'cartvai-lms' ), get_post_field( 'post_title', $cid ), $att->get_error_message() ) );
 			} else {
@@ -1057,7 +1053,8 @@ class CVLMS_Tutor_Import {
 					$ts   = absint( is_array( $value ) ? ( $value[0] ?? 0 ) : $value );
 					$done = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 						$wpdb->prepare(
-							"INSERT IGNORE INTO {$prog_tbl} (user_id, course_id, item_id, item_type, completed_at) VALUES (%d, %d, %d, 'lesson', %s)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+							"INSERT IGNORE INTO %i (user_id, course_id, item_id, item_type, completed_at) VALUES (%d, %d, %d, 'lesson', %s)",
+							$prog_tbl,
 							$uid,
 							$cid,
 							$lesson,
@@ -1093,7 +1090,7 @@ class CVLMS_Tutor_Import {
 		$aa_tbl   = CVLMS_Install::table_name( 'quiz_attempt_answers' );
 		$prog_tbl = CVLMS_Install::table_name( 'progress' );
 
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery
 		for ( $i = (int) $job['offset']; $i < $total; $i++ ) {
 			if ( self::out_of_time( $start ) ) {
 				$job['offset'] = $i;
@@ -1107,7 +1104,7 @@ class CVLMS_Tutor_Import {
 				continue;
 			}
 			$started = self::mysql_date( (string) ( $a['attempt_started_at'] ?? '' ) );
-			$dupe    = $wpdb->get_var( $wpdb->prepare( "SELECT attempt_id FROM {$att_tbl} WHERE user_id = %d AND quiz_id = %d AND started_at = %s LIMIT 1", $uid, $quiz, $started ) );
+			$dupe    = $wpdb->get_var( $wpdb->prepare( 'SELECT attempt_id FROM %i WHERE user_id = %d AND quiz_id = %d AND started_at = %s LIMIT 1', $att_tbl, $uid, $quiz, $started ) );
 			if ( $dupe ) {
 				continue;
 			}
@@ -1172,7 +1169,7 @@ class CVLMS_Tutor_Import {
 			}
 
 			if ( 'pass' === $result ) {
-				$wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$prog_tbl} (user_id, course_id, item_id, item_type, completed_at) VALUES (%d, %d, %d, 'quiz', %s)", $uid, $cid, $quiz, self::mysql_date( (string) ( $a['attempt_ended_at'] ?? '' ) ) ) );
+				$wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO %i (user_id, course_id, item_id, item_type, completed_at) VALUES (%d, %d, %d, 'quiz', %s)", $prog_tbl, $uid, $cid, $quiz, self::mysql_date( (string) ( $a['attempt_ended_at'] ?? '' ) ) ) );
 			}
 		}
 		// phpcs:enable
@@ -1264,7 +1261,8 @@ class CVLMS_Tutor_Import {
 			}
 			$ok = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				$wpdb->prepare(
-					"INSERT IGNORE INTO {$tbl} (user_id, course_id, cert_code, issued_at) VALUES (%d, %d, %s, %s)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					'INSERT IGNORE INTO %i (user_id, course_id, cert_code, issued_at) VALUES (%d, %d, %s, %s)',
+					$tbl,
 					$uid,
 					$cid,
 					$code,

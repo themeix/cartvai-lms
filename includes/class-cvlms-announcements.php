@@ -66,7 +66,7 @@ class CVLMS_Announcements {
 	public static function get( int $id ): ?object {
 		global $wpdb;
 		$tbl = CVLMS_Install::table_name( 'announcements' );
-		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$tbl} WHERE id = %d", $id ) ) ?: null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $tbl, $id ) ) ?: null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**
@@ -97,30 +97,29 @@ class CVLMS_Announcements {
 				'paged'      => 1,
 			)
 		);
-		$where  = array( '1=1' );
-		$params = array();
-		$in     = CVLMS_Helpers::int_list( $args['course_ids'] );
-		if ( null !== $in ) {
-			$where[] = "a.course_id IN ({$in})";
-		}
-		if ( absint( $args['course_id'] ) > 0 ) {
-			$where[]  = 'a.course_id = %d';
-			$params[] = absint( $args['course_id'] );
-		}
-		$where_sql = implode( ' AND ', $where );
+		$scope_ids = CVLMS_Helpers::id_list( (array) $args['course_ids'] );
+		$sa        = array_merge( array( null === $args['course_ids'] ? 1 : 0 ), $scope_ids );
+		$course_id = absint( $args['course_id'] );
 		$per_page  = max( 1, absint( $args['per_page'] ) );
 		$offset    = ( max( 1, absint( $args['paged'] ) ) - 1 ) * $per_page;
+		// Every filter is always present; a 0 value switches it off.
+		$values = array_merge( $sa, array( $course_id, $course_id ) );
 
-		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names come from CVLMS_Install::table_name(); WHERE fragments are fixed strings, placeholders or absint() ID lists.
-		$count_sql = "SELECT COUNT(*) FROM {$tbl} a WHERE {$where_sql}";
-		$total     = (int) ( $params ? $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) ) : $wpdb->get_var( $count_sql ) );
-		$rows      = $wpdb->get_results(
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The IN() list gets one %d per ID (array_fill); the IDs are passed as an array, which the sniff cannot count.
+		$total = (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT a.*, u.display_name, p.post_title AS course_title FROM {$tbl} a
-				 LEFT JOIN {$wpdb->users} u ON u.ID = a.author_id
-				 LEFT JOIN {$wpdb->posts} p ON p.ID = a.course_id
-				 WHERE {$where_sql} ORDER BY a.id DESC LIMIT %d OFFSET %d",
-				array_merge( $params, array( $per_page, $offset ) )
+				"SELECT COUNT(*) FROM %i a WHERE ( %d = 1 OR a.course_id IN (" . implode( ', ', array_fill( 0, count( $scope_ids ), '%d' ) ) . ") ) AND ( %d = 0 OR a.course_id = %d )",
+				array_merge( array( $tbl ), $values )
+			)
+		);
+		$rows  = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT a.*, u.display_name, p.post_title AS course_title FROM %i a
+				 LEFT JOIN %i u ON u.ID = a.author_id
+				 LEFT JOIN %i p ON p.ID = a.course_id
+				 WHERE ( %d = 1 OR a.course_id IN (" . implode( ', ', array_fill( 0, count( $scope_ids ), '%d' ) ) . ") ) AND ( %d = 0 OR a.course_id = %d )
+				 ORDER BY a.id DESC LIMIT %d OFFSET %d",
+				array_merge( array( $tbl, $wpdb->users, $wpdb->posts ), $values, array( $per_page, $offset ) )
 			)
 		);
 		// phpcs:enable
@@ -166,7 +165,7 @@ class CVLMS_Announcements {
 
 		global $wpdb;
 		$tbl = CVLMS_Install::table_name( 'announcements' );
-		$wpdb->query( $wpdb->prepare( "UPDATE {$tbl} SET emailed = emailed + %d WHERE id = %d", $sent, (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET emailed = emailed + %d WHERE id = %d', $tbl, $sent, (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
 		if ( count( $students ) === self::BATCH ) {
 			wp_schedule_single_event( time() + 30, 'cvlms_send_announcement_batch', array( (int) $id, (int) $offset + self::BATCH ) );

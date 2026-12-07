@@ -95,14 +95,14 @@ class CVLMS_Quizzes {
 		$q_tbl = CVLMS_Install::table_name( 'quiz_questions' );
 		$a_tbl = CVLMS_Install::table_name( 'quiz_answers' );
 
-		$questions = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$q_tbl} WHERE quiz_id = %d ORDER BY question_order ASC, question_id ASC", $quiz_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$questions = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE quiz_id = %d ORDER BY question_order ASC, question_id ASC', $q_tbl, $quiz_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$result    = array();
 		foreach ( $questions ?: array() as $q ) {
 			// Imported types this plugin cannot grade (short answer, open ended, fill in the blank) are skipped.
 			if ( ! in_array( $q->question_type, self::TYPES, true ) ) {
 				continue;
 			}
-			$answers = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$a_tbl} WHERE question_id = %d ORDER BY answer_order ASC, answer_id ASC", $q->question_id ) ) ?: array(); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$answers = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE question_id = %d ORDER BY answer_order ASC, answer_id ASC', $a_tbl, $q->question_id ) ) ?: array(); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			if ( count( $answers ) < 2 ) {
 				continue;
 			}
@@ -122,7 +122,7 @@ class CVLMS_Quizzes {
 	public static function count_unsupported( int $quiz_id ): int {
 		global $wpdb;
 		$tbl   = CVLMS_Install::table_name( 'quiz_questions' );
-		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$tbl} WHERE quiz_id = %d", $quiz_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$total = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE quiz_id = %d', $tbl, $quiz_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		return max( 0, $total - count( self::get_quiz_questions( $quiz_id ) ) );
 	}
 
@@ -144,7 +144,7 @@ class CVLMS_Quizzes {
 	public static function count_user_attempts( int $quiz_id, int $user_id ): int {
 		global $wpdb;
 		$tbl = CVLMS_Install::table_name( 'quiz_attempts' );
-		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$tbl} WHERE quiz_id = %d AND user_id = %d", $quiz_id, $user_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE quiz_id = %d AND user_id = %d', $tbl, $quiz_id, $user_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**
@@ -156,7 +156,7 @@ class CVLMS_Quizzes {
 	public static function has_passed( int $quiz_id, int $user_id ): bool {
 		global $wpdb;
 		$tbl = CVLMS_Install::table_name( 'quiz_attempts' );
-		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT attempt_id FROM {$tbl} WHERE quiz_id = %d AND user_id = %d AND result = 'pass' LIMIT 1", $quiz_id, $user_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT attempt_id FROM %i WHERE quiz_id = %d AND user_id = %d AND result = 'pass' LIMIT 1", $tbl, $quiz_id, $user_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**
@@ -300,40 +300,49 @@ class CVLMS_Quizzes {
 			)
 		);
 
-		$where  = array( '1=1' );
-		$params = array();
-		$in     = CVLMS_Helpers::int_list( $args['course_ids'] );
-		if ( null !== $in ) {
-			$where[] = "a.course_id IN ({$in})";
-		}
-		foreach ( array( 'course_id', 'quiz_id', 'user_id' ) as $col ) {
-			if ( absint( $args[ $col ] ) > 0 ) {
-				$where[]  = "a.{$col} = %d";
-				$params[] = absint( $args[ $col ] );
-			}
-		}
-		if ( in_array( $args['result'], array( 'pass', 'fail' ), true ) ) {
-			$where[]  = 'a.result = %s';
-			$params[] = $args['result'];
-		}
-		if ( '' !== trim( (string) $args['search'] ) ) {
-			$like     = '%' . $wpdb->esc_like( trim( (string) $args['search'] ) ) . '%';
-			$where[]  = '(u.user_email LIKE %s OR u.user_login LIKE %s OR u.display_name LIKE %s OR q.post_title LIKE %s)';
-			$params   = array_merge( $params, array( $like, $like, $like, $like ) );
-		}
+		$scope_ids = CVLMS_Helpers::id_list( (array) $args['course_ids'] );
+		$sa        = array_merge( array( null === $args['course_ids'] ? 1 : 0 ), $scope_ids );
+		$course_id = absint( $args['course_id'] );
+		$quiz_id   = absint( $args['quiz_id'] );
+		$user_id   = absint( $args['user_id'] );
+		$result    = in_array( $args['result'], array( 'pass', 'fail' ), true ) ? (string) $args['result'] : '';
+		$search    = trim( (string) $args['search'] );
+		$like      = '%' . $wpdb->esc_like( $search ) . '%';
+		$per_page  = max( 1, absint( $args['per_page'] ) );
+		$offset    = ( max( 1, absint( $args['paged'] ) ) - 1 ) * $per_page;
+		// Every filter is always present; a 0 / empty value switches it off.
+		$values = array_merge(
+			array( $att_tbl, $wpdb->users, $wpdb->posts, $wpdb->posts ),
+			$sa,
+			array( $course_id, $course_id, $quiz_id, $quiz_id, $user_id, $user_id, $result, $result, $search, $like, $like, $like, $like )
+		);
 
-		$where_sql = implode( ' AND ', $where );
-		$join_sql  = "LEFT JOIN {$wpdb->users} u ON u.ID = a.user_id LEFT JOIN {$wpdb->posts} q ON q.ID = a.quiz_id LEFT JOIN {$wpdb->posts} c ON c.ID = a.course_id";
-		$count_sql = "SELECT COUNT(*) FROM {$att_tbl} a {$join_sql} WHERE {$where_sql}";
-		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names come from CVLMS_Install::table_name(); WHERE fragments are fixed strings, placeholders or absint() ID lists.
-		$total = (int) ( $params ? $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) ) : $wpdb->get_var( $count_sql ) );
-
-		$per_page = max( 1, absint( $args['per_page'] ) );
-		$offset   = ( max( 1, absint( $args['paged'] ) ) - 1 ) * $per_page;
-		$list_sql = "SELECT a.*, u.display_name, u.user_email, q.post_title AS quiz_title, c.post_title AS course_title,
-			(SELECT COUNT(*) FROM {$att_tbl} a2 WHERE a2.quiz_id = a.quiz_id AND a2.user_id = a.user_id) AS student_attempt_count
-			FROM {$att_tbl} a {$join_sql} WHERE {$where_sql} ORDER BY a.attempt_id DESC LIMIT %d OFFSET %d";
-		$rows     = $wpdb->get_results( $wpdb->prepare( $list_sql, array_merge( $params, array( $per_page, $offset ) ) ) );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The IN() list gets one %d per ID (array_fill); the IDs are passed as an array, which the sniff cannot count.
+		$total = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM %i a
+				 LEFT JOIN %i u ON u.ID = a.user_id LEFT JOIN %i q ON q.ID = a.quiz_id LEFT JOIN %i c ON c.ID = a.course_id
+				 WHERE ( %d = 1 OR a.course_id IN (" . implode( ', ', array_fill( 0, count( $scope_ids ), '%d' ) ) . ") )
+				 AND ( %d = 0 OR a.course_id = %d ) AND ( %d = 0 OR a.quiz_id = %d ) AND ( %d = 0 OR a.user_id = %d )
+				 AND ( %s = '' OR a.result = %s )
+				 AND ( %s = '' OR u.user_email LIKE %s OR u.user_login LIKE %s OR u.display_name LIKE %s OR q.post_title LIKE %s )",
+				$values
+			)
+		);
+		$rows  = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT a.*, u.display_name, u.user_email, q.post_title AS quiz_title, c.post_title AS course_title,
+					(SELECT COUNT(*) FROM %i a2 WHERE a2.quiz_id = a.quiz_id AND a2.user_id = a.user_id) AS student_attempt_count
+				 FROM %i a
+				 LEFT JOIN %i u ON u.ID = a.user_id LEFT JOIN %i q ON q.ID = a.quiz_id LEFT JOIN %i c ON c.ID = a.course_id
+				 WHERE ( %d = 1 OR a.course_id IN (" . implode( ', ', array_fill( 0, count( $scope_ids ), '%d' ) ) . ") )
+				 AND ( %d = 0 OR a.course_id = %d ) AND ( %d = 0 OR a.quiz_id = %d ) AND ( %d = 0 OR a.user_id = %d )
+				 AND ( %s = '' OR a.result = %s )
+				 AND ( %s = '' OR u.user_email LIKE %s OR u.user_login LIKE %s OR u.display_name LIKE %s OR q.post_title LIKE %s )
+				 ORDER BY a.attempt_id DESC LIMIT %d OFFSET %d",
+				array_merge( array( $att_tbl ), $values, array( $per_page, $offset ) )
+			)
+		);
 		// phpcs:enable
 
 		return array(
@@ -350,7 +359,7 @@ class CVLMS_Quizzes {
 	public static function get_attempt( int $attempt_id ): ?object {
 		global $wpdb;
 		$tbl = CVLMS_Install::table_name( 'quiz_attempts' );
-		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$tbl} WHERE attempt_id = %d", $attempt_id ) ) ?: null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE attempt_id = %d', $tbl, $attempt_id ) ) ?: null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**
@@ -392,12 +401,14 @@ class CVLMS_Quizzes {
 			return array();
 		}
 
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT aa.*, q.question_title, q.question_type, q.answer_explanation
-				 FROM {$aa_tbl} aa LEFT JOIN {$q_tbl} q ON q.question_id = aa.question_id
-				 WHERE aa.attempt_id = %d ORDER BY aa.id ASC",
+				'SELECT aa.*, q.question_title, q.question_type, q.answer_explanation
+				 FROM %i aa LEFT JOIN %i q ON q.question_id = aa.question_id
+				 WHERE aa.attempt_id = %d ORDER BY aa.id ASC',
+				$aa_tbl,
+				$q_tbl,
 				$attempt_id
 			)
 		);
@@ -407,7 +418,7 @@ class CVLMS_Quizzes {
 		$correct = 0;
 		foreach ( $rows ?: array() as $r ) {
 			$given   = self::decode_given_answer( $r->given_answer );
-			$answers = $wpdb->get_results( $wpdb->prepare( "SELECT answer_id, answer_title, is_correct FROM {$a_tbl} WHERE question_id = %d ORDER BY answer_order ASC", $r->question_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$answers = $wpdb->get_results( $wpdb->prepare( 'SELECT answer_id, answer_title, is_correct FROM %i WHERE question_id = %d ORDER BY answer_order ASC', $a_tbl, $r->question_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
 			$chosen_labels  = array();
 			$correct_labels = array();
@@ -518,8 +529,8 @@ class CVLMS_Quizzes {
 		$att_tbl = CVLMS_Install::table_name( 'quiz_attempts' );
 		$aa_tbl  = CVLMS_Install::table_name( 'quiz_attempt_answers' );
 
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$aa_tbl} WHERE id = %d AND attempt_id = %d", $answer_row_id, $attempt_id ) );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d AND attempt_id = %d', $aa_tbl, $answer_row_id, $attempt_id ) );
 		if ( ! $row ) {
 			return array();
 		}
@@ -534,7 +545,7 @@ class CVLMS_Quizzes {
 			array( '%d' )
 		);
 		$attempt = self::get_attempt( $attempt_id );
-		$earned  = (float) $wpdb->get_var( $wpdb->prepare( "SELECT COALESCE(SUM(achieved_mark), 0) FROM {$aa_tbl} WHERE attempt_id = %d", $attempt_id ) );
+		$earned  = (float) $wpdb->get_var( $wpdb->prepare( 'SELECT COALESCE(SUM(achieved_mark), 0) FROM %i WHERE attempt_id = %d', $aa_tbl, $attempt_id ) );
 		// phpcs:enable
 		$total  = $attempt ? (float) $attempt->total_marks : 0.0;
 		$pass_g = $attempt ? (float) $attempt->passing_grade : 80.0;
@@ -834,7 +845,7 @@ class CVLMS_Quizzes {
 	public static function question_belongs( int $question_id, int $quiz_id ): bool {
 		global $wpdb;
 		$tbl = CVLMS_Install::table_name( 'quiz_questions' );
-		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT quiz_id FROM {$tbl} WHERE question_id = %d", $question_id ) ) === $quiz_id; // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT quiz_id FROM %i WHERE question_id = %d', $tbl, $question_id ) ) === $quiz_id; // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**
@@ -901,7 +912,7 @@ class CVLMS_Quizzes {
 		);
 		$fmt = array( '%d', '%s', '%s', '%s', '%s', '%f' );
 
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery
 		if ( $qid > 0 ) {
 			if ( ! self::question_belongs( $qid, $quiz_id ) ) {
 				return new WP_Error( 'cvlms_question', __( 'Question not found in this quiz.', 'cartvai-lms' ) );
@@ -909,7 +920,7 @@ class CVLMS_Quizzes {
 			$wpdb->update( $q_tbl, $row, array( 'question_id' => $qid ), $fmt, array( '%d' ) );
 			$wpdb->delete( $a_tbl, array( 'question_id' => $qid ), array( '%d' ) );
 		} else {
-			$row['question_order'] = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COALESCE(MAX(question_order), 0) + 1 FROM {$q_tbl} WHERE quiz_id = %d", $quiz_id ) );
+			$row['question_order'] = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COALESCE(MAX(question_order), 0) + 1 FROM %i WHERE quiz_id = %d', $q_tbl, $quiz_id ) );
 			$fmt[]                 = '%d';
 			$wpdb->insert( $q_tbl, $row, $fmt );
 			$qid = (int) $wpdb->insert_id;

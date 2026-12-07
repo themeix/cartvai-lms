@@ -39,13 +39,13 @@ if ( empty( $cvlms_settings['delete_data_on_uninstall'] ) ) {
 
 global $wpdb;
 
-// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange -- uninstall clean-up of the plugin's own data.
+// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange -- uninstall clean-up of the plugin's own data.
 
 // 1. Posts (courses, topics, lessons, quizzes, enrollments) with their meta.
 $cvlms_types = array( 'cvlms_course', 'cvlms_topic', 'cvlms_lesson', 'cvlms_quiz', 'cvlms_enrollment' );
 foreach ( $cvlms_types as $cvlms_type ) {
 	do {
-		$cvlms_ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s LIMIT 200", $cvlms_type ) );
+		$cvlms_ids = $wpdb->get_col( $wpdb->prepare( 'SELECT ID FROM %i WHERE post_type = %s LIMIT 200', $wpdb->posts, $cvlms_type ) );
 		foreach ( $cvlms_ids as $cvlms_id ) {
 			wp_delete_post( (int) $cvlms_id, true );
 		}
@@ -54,9 +54,9 @@ foreach ( $cvlms_types as $cvlms_type ) {
 
 // 2. Course categories and tags.
 foreach ( array( 'cvlms_course_cat', 'cvlms_course_tag' ) as $cvlms_tax ) {
-	$cvlms_terms = $wpdb->get_col( $wpdb->prepare( "SELECT term_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = %s", $cvlms_tax ) );
+	$cvlms_terms = $wpdb->get_col( $wpdb->prepare( 'SELECT term_id FROM %i WHERE taxonomy = %s', $wpdb->term_taxonomy, $cvlms_tax ) );
 	foreach ( $cvlms_terms as $cvlms_term ) {
-		$wpdb->delete( $wpdb->term_relationships, array( 'term_taxonomy_id' => (int) $wpdb->get_var( $wpdb->prepare( "SELECT term_taxonomy_id FROM {$wpdb->term_taxonomy} WHERE term_id = %d AND taxonomy = %s", $cvlms_term, $cvlms_tax ) ) ) );
+		$wpdb->delete( $wpdb->term_relationships, array( 'term_taxonomy_id' => (int) $wpdb->get_var( $wpdb->prepare( 'SELECT term_taxonomy_id FROM %i WHERE term_id = %d AND taxonomy = %s', $wpdb->term_taxonomy, $cvlms_term, $cvlms_tax ) ) ) );
 		$wpdb->delete( $wpdb->term_taxonomy, array( 'term_id' => (int) $cvlms_term, 'taxonomy' => $cvlms_tax ) );
 		$wpdb->delete( $wpdb->termmeta, array( 'term_id' => (int) $cvlms_term ) );
 		$wpdb->delete( $wpdb->terms, array( 'term_id' => (int) $cvlms_term ) );
@@ -64,21 +64,21 @@ foreach ( array( 'cvlms_course_cat', 'cvlms_course_tag' ) as $cvlms_tax ) {
 }
 
 // 3. Course reviews (comments) — post deletion removes most; catch orphans.
-$cvlms_comment_ids = $wpdb->get_col( $wpdb->prepare( "SELECT comment_ID FROM {$wpdb->comments} WHERE comment_type = %s", 'cvlms_course_rating' ) );
+$cvlms_comment_ids = $wpdb->get_col( $wpdb->prepare( 'SELECT comment_ID FROM %i WHERE comment_type = %s', $wpdb->comments, 'cvlms_course_rating' ) );
 foreach ( $cvlms_comment_ids as $cvlms_cid ) {
 	wp_delete_comment( (int) $cvlms_cid, true );
 }
 
 // 4. Custom tables.
 foreach ( array( 'videos', 'quiz_questions', 'quiz_answers', 'quiz_attempts', 'quiz_attempt_answers', 'qa', 'certificates', 'progress', 'announcements' ) as $cvlms_slug ) {
-	$wpdb->query( 'DROP TABLE IF EXISTS ' . esc_sql( $wpdb->prefix . 'cartvai_lms_' . $cvlms_slug ) );
+	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'cartvai_lms_' . $cvlms_slug ) );
 }
 
 // 5. User meta.
-$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE %s", $wpdb->esc_like( '_cvlms_' ) . '%' ) );
+$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE meta_key LIKE %s', $wpdb->usermeta, $wpdb->esc_like( '_cvlms_' ) . '%' ) );
 
 // 6. Options and transients.
-$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( 'cvlms_' ) . '%', $wpdb->esc_like( '_transient_cvlms_' ) . '%', $wpdb->esc_like( '_transient_timeout_cvlms_' ) . '%' ) );
+$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s', $wpdb->options, $wpdb->esc_like( 'cvlms_' ) . '%', $wpdb->esc_like( '_transient_cvlms_' ) . '%', $wpdb->esc_like( '_transient_timeout_cvlms_' ) . '%' ) );
 
 // phpcs:enable
 

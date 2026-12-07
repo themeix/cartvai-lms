@@ -118,6 +118,8 @@ Only if **Delete all data on uninstall** is enabled in LMS → Settings → Gene
 * Fix: course tabs no longer show a scrollbar; tabs scroll smoothly on small screens.
 * Fix: reviews are responsive on mobile; long names wrap and avatars keep their size.
 * Privacy: reviews never show an email address as the reviewer name.
+* Security: imports use the WordPress uploader and extract only approved files from the archive.
+* Translations are no longer bundled; they are delivered by translate.wordpress.org.
 * New: "Show review dates" setting (LMS → Settings → General) to hide review dates on course pages.
 
 = 2.0.0 =

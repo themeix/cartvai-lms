@@ -24,6 +24,26 @@ class CVLMS_Enrollment {
 		add_action( 'template_redirect', array( __CLASS__, 'handle_enroll_request' ) );
 		add_action( 'cartvai_after_order_created', array( __CLASS__, 'on_order_created' ), 10, 2 );
 		add_action( 'cartvai_after_status_change', array( __CLASS__, 'on_order_status_change' ), 10, 3 );
+		add_filter( 'cartvai_product_needs_shipping', array( __CLASS__, 'course_product_needs_no_shipping' ), 10, 2 );
+	}
+
+	/**
+	 * Course products are delivered online: CartVai checkout skips shipping for them.
+	 *
+	 * @param bool $needs      Whether the product needs shipping.
+	 * @param int  $product_id Product ID.
+	 * @return bool
+	 */
+	public static function course_product_needs_no_shipping( $needs, $product_id ) {
+		static $cache = array();
+		$product_id = absint( $product_id );
+		if ( ! $needs || ! $product_id ) {
+			return (bool) $needs;
+		}
+		if ( ! isset( $cache[ $product_id ] ) ) {
+			$cache[ $product_id ] = ! empty( self::get_courses_by_product_id( $product_id ) );
+		}
+		return ! $cache[ $product_id ];
 	}
 
 	/**
@@ -78,9 +98,10 @@ class CVLMS_Enrollment {
 		global $wpdb;
 		$id = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
-				"SELECT ID FROM {$wpdb->posts}
+				"SELECT ID FROM %i
 				 WHERE post_type = 'cvlms_enrollment' AND post_parent = %d AND post_author = %d AND post_status <> 'trash'
 				 ORDER BY ID DESC LIMIT 1",
+				$wpdb->posts,
 				$course_id,
 				$user_id
 			)
@@ -117,10 +138,12 @@ class CVLMS_Enrollment {
 		global $wpdb;
 		$ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
-				"SELECT p.post_parent FROM {$wpdb->posts} p
-				 JOIN {$wpdb->posts} c ON c.ID = p.post_parent AND c.post_type = 'cvlms_course' AND c.post_status = 'publish'
+				"SELECT p.post_parent FROM %i p
+				 JOIN %i c ON c.ID = p.post_parent AND c.post_type = 'cvlms_course' AND c.post_status = 'publish'
 				 WHERE p.post_type = 'cvlms_enrollment' AND p.post_author = %d AND p.post_status = 'cvlms-active'
 				 GROUP BY p.post_parent ORDER BY MAX(p.ID) DESC",
+				$wpdb->posts,
+				$wpdb->posts,
 				$user_id
 			)
 		);
@@ -136,8 +159,9 @@ class CVLMS_Enrollment {
 		global $wpdb;
 		return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
-				"SELECT COUNT(DISTINCT post_author) FROM {$wpdb->posts}
+				"SELECT COUNT(DISTINCT post_author) FROM %i
 				 WHERE post_type = 'cvlms_enrollment' AND post_parent = %d AND post_status = 'cvlms-active'",
+				$wpdb->posts,
 				$course_id
 			)
 		);
@@ -155,8 +179,9 @@ class CVLMS_Enrollment {
 			'absint',
 			$wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				$wpdb->prepare(
-					"SELECT DISTINCT post_author FROM {$wpdb->posts}
+					"SELECT DISTINCT post_author FROM %i
 					 WHERE post_type = 'cvlms_enrollment' AND post_parent = %d AND post_status = 'cvlms-active'",
+					$wpdb->posts,
 					$course_id
 				)
 			)

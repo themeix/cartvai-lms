@@ -79,25 +79,5 @@ function cvlms_boot(): void {
 }
 add_action( 'plugins_loaded', 'cvlms_boot', 20 );
 
-/**
- * Load the bundled translation (e.g. bn_BD) from /languages.
- *
- * WordPress loads language packs from translate.wordpress.org on its own, so
- * this only runs when the site has no language pack for the current locale.
- */
-function cvlms_load_textdomain(): void {
-	$locale = determine_locale();
-	foreach ( array( '.l10n.php', '.mo' ) as $ext ) {
-		if ( is_readable( WP_LANG_DIR . '/plugins/cartvai-lms-' . $locale . $ext ) ) {
-			return;
-		}
-	}
-	$mofile = CARTVAI_LMS_DIR . 'languages/cartvai-lms-' . $locale . '.mo';
-	if ( is_readable( $mofile ) ) {
-		load_textdomain( 'cartvai-lms', $mofile, $locale );
-	}
-}
-add_action( 'init', 'cvlms_load_textdomain', 1 );
-
 register_activation_hook( __FILE__, array( 'CVLMS_Install', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'CVLMS_Install', 'deactivate' ) );

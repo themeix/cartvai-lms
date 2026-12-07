@@ -36,7 +36,7 @@ class CVLMS_Engagement {
 	public static function get_qa( int $id ): ?object {
 		global $wpdb;
 		$tbl = CVLMS_Install::table_name( 'qa' );
-		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$tbl} WHERE id = %d", $id ) ) ?: null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $tbl, $id ) ) ?: null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**
@@ -61,46 +61,50 @@ class CVLMS_Engagement {
 			)
 		);
 
-		$where  = array( 'q.parent_id = 0' );
-		$params = array();
-		$in     = CVLMS_Helpers::int_list( $args['course_ids'] );
-		if ( null !== $in ) {
-			$where[] = "q.course_id IN ({$in})";
-		}
-		foreach ( array( 'course_id', 'user_id', 'lesson_id' ) as $col ) {
-			if ( absint( $args[ $col ] ) > 0 ) {
-				$where[]  = "q.{$col} = %d";
-				$params[] = absint( $args[ $col ] );
-			}
-		}
-		if ( in_array( $args['status'], array( 'open', 'resolved' ), true ) ) {
-			$where[]  = 'q.status = %s';
-			$params[] = $args['status'];
-		} elseif ( 'unanswered' === $args['status'] ) {
-			$where[] = "NOT EXISTS (SELECT 1 FROM {$tbl} r WHERE r.parent_id = q.id)";
-		}
+		$scope_ids = CVLMS_Helpers::id_list( (array) $args['course_ids'] );
+		$sa        = array_merge( array( null === $args['course_ids'] ? 1 : 0 ), $scope_ids );
+		$course_id  = absint( $args['course_id'] );
+		$user_id    = absint( $args['user_id'] );
+		$lesson_id  = absint( $args['lesson_id'] );
+		$status     = in_array( $args['status'], array( 'open', 'resolved' ), true ) ? (string) $args['status'] : '';
+		$unanswered = 'unanswered' === $args['status'] ? 1 : 0;
+		$per_page   = max( 1, absint( $args['per_page'] ) );
+		$offset     = ( max( 1, absint( $args['paged'] ) ) - 1 ) * $per_page;
+		// Every filter is always present; a 0 / empty value switches it off.
+		$values = array_merge(
+			$sa,
+			array( $course_id, $course_id, $user_id, $user_id, $lesson_id, $lesson_id, $status, $status, $unanswered, $tbl )
+		);
 
-		$where_sql = implode( ' AND ', $where );
-		$per_page  = max( 1, absint( $args['per_page'] ) );
-		$offset    = ( max( 1, absint( $args['paged'] ) ) - 1 ) * $per_page;
-
-		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names come from CVLMS_Install::table_name(); WHERE fragments are fixed strings, placeholders or absint() ID lists.
-		$count_sql = "SELECT COUNT(*) FROM {$tbl} q WHERE {$where_sql}";
-		$total     = (int) ( $params ? $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) ) : $wpdb->get_var( $count_sql ) );
-		$rows      = $wpdb->get_results(
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The IN() list gets one %d per ID (array_fill); the IDs are passed as an array, which the sniff cannot count.
+		$total = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM %i q
+				 WHERE q.parent_id = 0 AND ( %d = 1 OR q.course_id IN (" . implode( ', ', array_fill( 0, count( $scope_ids ), '%d' ) ) . ") )
+				 AND ( %d = 0 OR q.course_id = %d ) AND ( %d = 0 OR q.user_id = %d ) AND ( %d = 0 OR q.lesson_id = %d )
+				 AND ( %s = '' OR q.status = %s )
+				 AND ( %d = 0 OR NOT EXISTS (SELECT 1 FROM %i r WHERE r.parent_id = q.id) )",
+				array_merge( array( $tbl ), $values )
+			)
+		);
+		$rows  = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT q.*, u.display_name, p.post_title AS course_title, l.post_title AS lesson_title
-				 FROM {$tbl} q
-				 LEFT JOIN {$wpdb->users} u ON u.ID = q.user_id
-				 LEFT JOIN {$wpdb->posts} p ON p.ID = q.course_id
-				 LEFT JOIN {$wpdb->posts} l ON l.ID = q.lesson_id
-				 WHERE {$where_sql} ORDER BY q.id DESC LIMIT %d OFFSET %d",
-				array_merge( $params, array( $per_page, $offset ) )
+				 FROM %i q
+				 LEFT JOIN %i u ON u.ID = q.user_id
+				 LEFT JOIN %i p ON p.ID = q.course_id
+				 LEFT JOIN %i l ON l.ID = q.lesson_id
+				 WHERE q.parent_id = 0 AND ( %d = 1 OR q.course_id IN (" . implode( ', ', array_fill( 0, count( $scope_ids ), '%d' ) ) . ") )
+				 AND ( %d = 0 OR q.course_id = %d ) AND ( %d = 0 OR q.user_id = %d ) AND ( %d = 0 OR q.lesson_id = %d )
+				 AND ( %s = '' OR q.status = %s )
+				 AND ( %d = 0 OR NOT EXISTS (SELECT 1 FROM %i r WHERE r.parent_id = q.id) )
+				 ORDER BY q.id DESC LIMIT %d OFFSET %d",
+				array_merge( array( $tbl, $wpdb->users, $wpdb->posts, $wpdb->posts ), $values, array( $per_page, $offset ) )
 			)
 		) ?: array();
 		foreach ( $rows as $row ) {
 			$row->replies = $wpdb->get_results(
-				$wpdb->prepare( "SELECT r.*, u.display_name FROM {$tbl} r LEFT JOIN {$wpdb->users} u ON u.ID = r.user_id WHERE r.parent_id = %d ORDER BY r.id ASC", $row->id )
+				$wpdb->prepare( 'SELECT r.*, u.display_name FROM %i r LEFT JOIN %i u ON u.ID = r.user_id WHERE r.parent_id = %d ORDER BY r.id ASC', $tbl, $wpdb->users, $row->id )
 			) ?: array();
 		}
 		// phpcs:enable
@@ -259,49 +263,53 @@ class CVLMS_Engagement {
 			)
 		);
 
-		$where  = array( "c.comment_type = 'cvlms_course_rating'", "c.comment_approved IN ('0','1')", "p.post_type = 'cvlms_course'" );
-		$params = array();
-		$in     = CVLMS_Helpers::int_list( $args['course_ids'] );
-		if ( null !== $in ) {
-			$where[] = "c.comment_post_ID IN ({$in})";
-		}
-		if ( absint( $args['course_id'] ) > 0 ) {
-			$where[]  = 'c.comment_post_ID = %d';
-			$params[] = absint( $args['course_id'] );
-		}
-		if ( absint( $args['user_id'] ) > 0 ) {
-			$where[]  = 'c.user_id = %d';
-			$params[] = absint( $args['user_id'] );
-		}
-		if ( 'approved' === $args['status'] ) {
-			$where[] = "c.comment_approved = '1'";
-		} elseif ( 'pending' === $args['status'] ) {
-			$where[] = "c.comment_approved = '0'";
-		}
-		if ( absint( $args['rating'] ) > 0 ) {
-			$where[]  = 'CAST(cm.meta_value AS UNSIGNED) = %d';
-			$params[] = min( 5, max( 1, absint( $args['rating'] ) ) );
-		}
-		if ( '' !== trim( (string) $args['search'] ) ) {
-			$like    = '%' . $wpdb->esc_like( trim( (string) $args['search'] ) ) . '%';
-			$where[] = '(c.comment_author LIKE %s OR c.comment_author_email LIKE %s OR c.comment_content LIKE %s OR p.post_title LIKE %s)';
-			$params  = array_merge( $params, array( $like, $like, $like, $like ) );
-		}
-
-		$where_sql = implode( ' AND ', $where );
-		$join      = "LEFT JOIN {$wpdb->commentmeta} cm ON cm.comment_id = c.comment_ID AND cm.meta_key = 'cvlms_rating' LEFT JOIN {$wpdb->posts} p ON p.ID = c.comment_post_ID";
+		$scope_ids = CVLMS_Helpers::id_list( (array) $args['course_ids'] );
+		$sa        = array_merge( array( null === $args['course_ids'] ? 1 : 0 ), $scope_ids );
+		$course_id = absint( $args['course_id'] );
+		$user_id   = absint( $args['user_id'] );
+		$approved  = 'approved' === $args['status'] ? '1' : ( 'pending' === $args['status'] ? '0' : '' );
+		$rating    = absint( $args['rating'] ) > 0 ? min( 5, max( 1, absint( $args['rating'] ) ) ) : 0;
+		$search    = trim( (string) $args['search'] );
+		$like      = '%' . $wpdb->esc_like( $search ) . '%';
 		$per_page  = max( 1, absint( $args['per_page'] ) );
 		$offset    = ( max( 1, absint( $args['paged'] ) ) - 1 ) * $per_page;
+		// Every filter is always present; a 0 / empty value switches it off.
+		$values = array_merge(
+			array( $wpdb->comments, $wpdb->commentmeta, $wpdb->posts ),
+			$sa,
+			array( $course_id, $course_id, $user_id, $user_id, $approved, $approved, $rating, $rating, $search, $like, $like, $like, $like )
+		);
 
-		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names come from CVLMS_Install::table_name(); WHERE fragments are fixed strings, placeholders or absint() ID lists.
-		$count_sql = "SELECT COUNT(*) FROM {$wpdb->comments} c {$join} WHERE {$where_sql}";
-		$total     = (int) ( $params ? $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) ) : $wpdb->get_var( $count_sql ) );
-		$rows      = $wpdb->get_results(
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The IN() list gets one %d per ID (array_fill); the IDs are passed as an array, which the sniff cannot count.
+		$total = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM %i c
+				 LEFT JOIN %i cm ON cm.comment_id = c.comment_ID AND cm.meta_key = 'cvlms_rating'
+				 LEFT JOIN %i p ON p.ID = c.comment_post_ID
+				 WHERE c.comment_type = 'cvlms_course_rating' AND c.comment_approved IN ('0','1') AND p.post_type = 'cvlms_course'
+				 AND ( %d = 1 OR c.comment_post_ID IN (" . implode( ', ', array_fill( 0, count( $scope_ids ), '%d' ) ) . ") )
+				 AND ( %d = 0 OR c.comment_post_ID = %d ) AND ( %d = 0 OR c.user_id = %d )
+				 AND ( %s = '' OR c.comment_approved = %s )
+				 AND ( %d = 0 OR CAST(cm.meta_value AS UNSIGNED) = %d )
+				 AND ( %s = '' OR c.comment_author LIKE %s OR c.comment_author_email LIKE %s OR c.comment_content LIKE %s OR p.post_title LIKE %s )",
+				$values
+			)
+		);
+		$rows  = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT c.comment_ID, c.comment_post_ID, c.user_id, c.comment_author, c.comment_author_email, c.comment_content, c.comment_date, c.comment_approved,
 					COALESCE(CAST(cm.meta_value AS UNSIGNED), 5) AS rating, p.post_title AS course_title
-				 FROM {$wpdb->comments} c {$join} WHERE {$where_sql} ORDER BY c.comment_date DESC LIMIT %d OFFSET %d",
-				array_merge( $params, array( $per_page, $offset ) )
+				 FROM %i c
+				 LEFT JOIN %i cm ON cm.comment_id = c.comment_ID AND cm.meta_key = 'cvlms_rating'
+				 LEFT JOIN %i p ON p.ID = c.comment_post_ID
+				 WHERE c.comment_type = 'cvlms_course_rating' AND c.comment_approved IN ('0','1') AND p.post_type = 'cvlms_course'
+				 AND ( %d = 1 OR c.comment_post_ID IN (" . implode( ', ', array_fill( 0, count( $scope_ids ), '%d' ) ) . ") )
+				 AND ( %d = 0 OR c.comment_post_ID = %d ) AND ( %d = 0 OR c.user_id = %d )
+				 AND ( %s = '' OR c.comment_approved = %s )
+				 AND ( %d = 0 OR CAST(cm.meta_value AS UNSIGNED) = %d )
+				 AND ( %s = '' OR c.comment_author LIKE %s OR c.comment_author_email LIKE %s OR c.comment_content LIKE %s OR p.post_title LIKE %s )
+				 ORDER BY c.comment_date DESC LIMIT %d OFFSET %d",
+				array_merge( $values, array( $per_page, $offset ) )
 			)
 		);
 		// phpcs:enable

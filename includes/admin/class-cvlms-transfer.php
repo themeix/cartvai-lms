@@ -138,15 +138,6 @@ class CVLMS_Transfer {
 		return $msg;
 	}
 
-	/**
-	 * IDs as a safe SQL list.
-	 *
-	 * @param int[] $ids IDs.
-	 */
-	private static function in( array $ids ): string {
-		$ids = array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
-		return $ids ? implode( ',', $ids ) : '0';
-	}
 
 	/* ============================================================= export */
 
@@ -254,20 +245,26 @@ class CVLMS_Transfer {
 		$media  = array();
 
 		// Content IDs: topics under the courses, lessons/quizzes under the topics or linked to the courses.
-		$topics = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'cvlms_topic' AND post_parent IN (" . self::in( $courses ) . ')' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
-		$items  = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
-			"SELECT DISTINCT p.ID FROM {$wpdb->posts} p LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_cvlms_course_id'
-			 WHERE p.post_type IN ('cvlms_lesson','cvlms_quiz') AND ( p.post_parent IN (" . self::in( $topics ) . ') OR m.meta_value IN (' . self::in( $courses ) . ') )' // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+		$courses   = CVLMS_Helpers::id_list( $courses );
+		$topics    = CVLMS_Helpers::id_list( $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM %i WHERE post_type = 'cvlms_topic' AND post_parent IN (" . implode( ', ', array_fill( 0, count( $courses ), '%d' ) ) . ")", $wpdb->posts, ...$courses ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The IN() list gets one %d per ID (array_fill); the IDs are passed as an array, which the sniff cannot count.
+		$items     = CVLMS_Helpers::id_list(
+			$wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->prepare( // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- One %d per ID (array_fill); the IDs are passed as an array.
+					"SELECT DISTINCT p.ID FROM %i p LEFT JOIN %i m ON m.post_id = p.ID AND m.meta_key = '_cvlms_course_id'
+					 WHERE p.post_type IN ('cvlms_lesson','cvlms_quiz') AND ( p.post_parent IN (" . implode( ', ', array_fill( 0, count( $topics ), '%d' ) ) . ") OR m.meta_value IN (" . implode( ', ', array_fill( 0, count( $courses ), '%d' ) ) . ") )",
+					array_merge( array( $wpdb->posts, $wpdb->postmeta ), $topics, $courses )
+				)
+			)
 		);
-		$quizzes = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'cvlms_quiz' AND ID IN (" . self::in( $items ) . ')' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
-		$ids     = array_merge( $courses, $topics, $items );
-		$status  = "'" . implode( "','", self::STATUSES ) . "'";
+		$quizzes   = CVLMS_Helpers::id_list( $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM %i WHERE post_type = 'cvlms_quiz' AND ID IN (" . implode( ', ', array_fill( 0, count( $items ), '%d' ) ) . ")", $wpdb->posts, ...$items ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The IN() list gets one %d per ID (array_fill); the IDs are passed as an array, which the sniff cannot count.
+		$ids       = CVLMS_Helpers::id_list( array_merge( $courses, $topics, $items ) );
+		$statuses  = array_values( self::STATUSES );
 
 		// Posts.
 		$fh = self::open( $dir . '/data/posts.jsonl' );
 		$n  = 0;
 		foreach ( self::CONTENT_TYPES as $type ) {
-			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->posts} WHERE post_type = %s AND post_status IN ({$status}) AND ID IN (" . self::in( $ids ) . ') ORDER BY post_parent, menu_order, ID', $type ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE post_type = %s AND post_status IN (" . implode( ', ', array_fill( 0, count( $statuses ), '%s' ) ) . ") AND ID IN (" . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . ") ORDER BY post_parent, menu_order, ID", array_merge( array( $wpdb->posts, $type ), $statuses, $ids ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The IN() list gets one %d per ID (array_fill); the IDs are passed as an array, which the sniff cannot count.
 			foreach ( $rows as $p ) {
 				$row = self::export_post( $p, $media );
 				$users[ (int) $p->post_author ] = true;
@@ -294,7 +291,7 @@ class CVLMS_Transfer {
 		self::put( $dir . '/data/terms.json', $terms );
 
 		// Videos table.
-		$counts['videos'] = self::dump_table( $dir . '/data/videos.jsonl', 'SELECT * FROM ' . CVLMS_Install::table_name( 'videos' ) . ' WHERE 1=1', 'id' );
+		$counts['videos'] = self::dump_table( $dir . '/data/videos.jsonl', 'videos', null );
 
 		// Questions with their answers.
 		$q_tbl = CVLMS_Install::table_name( 'quiz_questions' );
@@ -303,9 +300,9 @@ class CVLMS_Transfer {
 		$n     = 0;
 		$last  = 0;
 		do {
-			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$q_tbl} WHERE quiz_id IN (" . self::in( $quizzes ) . ') AND question_id > %d ORDER BY question_id LIMIT 500', $last ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE quiz_id IN (" . implode( ', ', array_fill( 0, count( $quizzes ), '%d' ) ) . ") AND question_id > %d ORDER BY question_id LIMIT 500", array_merge( array( $q_tbl ), $quizzes, array( $last ) ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The IN() list gets one %d per ID (array_fill); the IDs are passed as an array, which the sniff cannot count.
 			foreach ( $rows as $q ) {
-				$q['answers'] = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$a_tbl} WHERE question_id = %d ORDER BY answer_order, answer_id", $q['question_id'] ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+				$q['answers'] = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE question_id = %d ORDER BY answer_order, answer_id', $a_tbl, $q['question_id'] ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				fwrite( $fh, wp_json_encode( $q ) . "\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
 				$last = (int) $q['question_id'];
 				++$n;
@@ -315,12 +312,10 @@ class CVLMS_Transfer {
 		$counts['questions'] = $n;
 
 		if ( $opts['students'] ) {
-			$cin = self::in( $courses );
-			$iin = self::in( $items );
 
 			// Enrollments.
 			$fh   = self::open( $dir . '/data/enrollments.jsonl' );
-			$rows = $wpdb->get_results( "SELECT * FROM {$wpdb->posts} WHERE post_type = 'cvlms_enrollment' AND post_parent IN ({$cin}) ORDER BY ID" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE post_type = 'cvlms_enrollment' AND post_parent IN (" . implode( ', ', array_fill( 0, count( $courses ), '%d' ) ) . ") ORDER BY ID", $wpdb->posts, ...$courses ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The IN() list gets one %d per ID (array_fill); the IDs are passed as an array, which the sniff cannot count.
 			foreach ( $rows as $p ) {
 				$users[ (int) $p->post_author ] = true;
 				fwrite( $fh, wp_json_encode( self::export_post( $p, $media ) ) . "\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
@@ -329,10 +324,10 @@ class CVLMS_Transfer {
 			$counts['enrollments'] = count( $rows );
 
 			// Plain tables.
-			$counts['progress']      = self::dump_table( $dir . '/data/progress.jsonl', 'SELECT * FROM ' . CVLMS_Install::table_name( 'progress' ) . " WHERE course_id IN ({$cin})", 'id', $users );
-			$counts['certificates']  = self::dump_table( $dir . '/data/certificates.jsonl', 'SELECT * FROM ' . CVLMS_Install::table_name( 'certificates' ) . " WHERE course_id IN ({$cin})", 'id', $users );
-			$counts['qa']            = self::dump_table( $dir . '/data/qa.jsonl', 'SELECT * FROM ' . CVLMS_Install::table_name( 'qa' ) . " WHERE course_id IN ({$cin})", 'id', $users );
-			$counts['announcements'] = self::dump_table( $dir . '/data/announcements.jsonl', 'SELECT * FROM ' . CVLMS_Install::table_name( 'announcements' ) . " WHERE course_id IN ({$cin})", 'id', $users, 'author_id' );
+			$counts['progress']      = self::dump_table( $dir . '/data/progress.jsonl', 'progress', $courses, $users );
+			$counts['certificates']  = self::dump_table( $dir . '/data/certificates.jsonl', 'certificates', $courses, $users );
+			$counts['qa']            = self::dump_table( $dir . '/data/qa.jsonl', 'qa', $courses, $users );
+			$counts['announcements'] = self::dump_table( $dir . '/data/announcements.jsonl', 'announcements', $courses, $users, 'author_id' );
 
 			// Attempts with their answers.
 			$t_att = CVLMS_Install::table_name( 'quiz_attempts' );
@@ -341,11 +336,11 @@ class CVLMS_Transfer {
 			$n     = 0;
 			$last  = 0;
 			do {
-				$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$t_att} WHERE quiz_id IN ({$iin}) AND attempt_id > %d ORDER BY attempt_id LIMIT 500", $last ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+				$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE quiz_id IN (" . implode( ', ', array_fill( 0, count( $items ), '%d' ) ) . ") AND attempt_id > %d ORDER BY attempt_id LIMIT 500", array_merge( array( $t_att ), $items, array( $last ) ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The IN() list gets one %d per ID (array_fill); the IDs are passed as an array, which the sniff cannot count.
 				$by   = array();
 				if ( $rows ) {
-					$aids = self::in( wp_list_pluck( $rows, 'attempt_id' ) );
-					foreach ( $wpdb->get_results( "SELECT * FROM {$t_aa} WHERE attempt_id IN ({$aids}) ORDER BY id", ARRAY_A ) as $a ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+					$aids   = CVLMS_Helpers::id_list( wp_list_pluck( $rows, 'attempt_id' ) );
+					foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE attempt_id IN (" . implode( ', ', array_fill( 0, count( $aids ), '%d' ) ) . ") ORDER BY id", $t_aa, ...$aids ), ARRAY_A ) ?: array() as $a ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The IN() list gets one %d per ID (array_fill); the IDs are passed as an array, which the sniff cannot count.
 						$by[ (int) $a['attempt_id'] ][] = $a;
 					}
 				}
@@ -362,7 +357,7 @@ class CVLMS_Transfer {
 
 			// Reviews and other comments on the courses.
 			$fh   = self::open( $dir . '/data/comments.jsonl' );
-			$rows = $wpdb->get_results( "SELECT * FROM {$wpdb->comments} WHERE comment_post_ID IN ({$cin}) AND comment_approved IN ('0','1') ORDER BY comment_ID", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE comment_post_ID IN (" . implode( ', ', array_fill( 0, count( $courses ), '%d' ) ) . ") AND comment_approved IN ('0','1') ORDER BY comment_ID", $wpdb->comments, ...$courses ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The IN() list gets one %d per ID (array_fill); the IDs are passed as an array, which the sniff cannot count.
 			foreach ( $rows as $c ) {
 				$meta = array();
 				foreach ( get_comment_meta( (int) $c['comment_ID'] ) as $k => $vals ) {
@@ -385,7 +380,8 @@ class CVLMS_Transfer {
 		$fh = self::open( $dir . '/data/users.jsonl' );
 		$n  = 0;
 		foreach ( array_chunk( array_keys( $users ), 500 ) as $chunk ) {
-			foreach ( $wpdb->get_results( 'SELECT * FROM ' . $wpdb->users . ' WHERE ID IN (' . self::in( $chunk ) . ')' ) as $u ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+			$chunk   = CVLMS_Helpers::id_list( $chunk );
+			foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE ID IN (" . implode( ', ', array_fill( 0, count( $chunk ), '%d' ) ) . ")", $wpdb->users, ...$chunk ) ) ?: array() as $u ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The IN() list gets one %d per ID (array_fill); the IDs are passed as an array, which the sniff cannot count.
 				$wpu  = new WP_User( $u );
 				$meta = array();
 				foreach ( get_user_meta( (int) $u->ID ) as $k => $vals ) {
@@ -556,25 +552,32 @@ class CVLMS_Transfer {
 	/**
 	 * Dump a custom table query as JSON lines (batched by primary key).
 	 *
-	 * @param string $file   Target.
-	 * @param string $sql    SELECT … WHERE … (no ORDER/LIMIT).
-	 * @param string $pk     Primary key.
-	 * @param array  $users  Referenced users (by reference), or null.
-	 * @param string $ucol   User column.
+	 * @param string     $file    Target.
+	 * @param string     $table   Table slug for CVLMS_Install::table_name().
+	 * @param int[]|null $courses Only rows of these courses, or null for all rows.
+	 * @param array      $users   Referenced users (by reference), or null.
+	 * @param string     $ucol    User column.
 	 */
-	private static function dump_table( string $file, string $sql, string $pk, ?array &$users = null, string $ucol = 'user_id' ): int {
+	private static function dump_table( string $file, string $table, ?array $courses, ?array &$users = null, string $ucol = 'user_id' ): int {
 		global $wpdb;
+		$tbl  = CVLMS_Install::table_name( $table );
 		$fh   = self::open( $file );
 		$n    = 0;
 		$last = 0;
 		do {
-			$rows = $wpdb->get_results( $wpdb->prepare( $sql . " AND {$pk} > %d ORDER BY {$pk} LIMIT 2000", $last ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+			if ( null === $courses ) {
+				$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE id > %d ORDER BY id LIMIT 2000', $tbl, $last ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			} else {
+				$ids  = CVLMS_Helpers::id_list( $courses );
+				$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE course_id IN (" . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . ") AND id > %d ORDER BY id LIMIT 2000", array_merge( array( $tbl ), $ids, array( $last ) ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The IN() list gets one %d per ID (array_fill); the IDs are passed as an array, which the sniff cannot count.
+			}
+			$rows = $rows ?: array();
 			foreach ( $rows as $r ) {
 				if ( null !== $users && ! empty( $r[ $ucol ] ) ) {
 					$users[ (int) $r[ $ucol ] ] = true;
 				}
 				fwrite( $fh, wp_json_encode( $r ) . "\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
-				$last = (int) $r[ $pk ];
+				$last = (int) $r['id'];
 				++$n;
 			}
 		} while ( count( $rows ) === 2000 );
@@ -677,11 +680,12 @@ class CVLMS_Transfer {
 			if ( 'zip' !== strtolower( pathinfo( $name, PATHINFO_EXTENSION ) ) ) {
 				self::fail( __( 'Please upload the .zip file created by CartVai LMS → Tools → Export.', 'cartvai-lms' ) );
 			}
-			wp_mkdir_p( $dir );
-			if ( ! move_uploaded_file( $file['tmp_name'], $zip ) ) { // phpcs:ignore Generic.PHP.ForbiddenFunctions.Found -- standard upload handling into a protected folder.
+			$saved = CVLMS_Helpers::handle_zip_upload( $file, $dir );
+			if ( is_wp_error( $saved ) ) {
 				self::remove_dir( $dir );
-				self::fail( __( 'The uploaded file could not be saved.', 'cartvai-lms' ) );
+				self::fail( $saved->get_error_message() );
 			}
+			$zip = $saved;
 		}
 
 		if ( $existing ) {
@@ -689,30 +693,23 @@ class CVLMS_Transfer {
 			delete_option( self::JOB_OPTION );
 		}
 
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		WP_Filesystem();
-		$unzipped = unzip_file( $zip, $dir . '/x' );
+		// Only the manifest, data files and media with an allowed file type are extracted.
+		$unzipped = CVLMS_Helpers::extract_zip(
+			$zip,
+			$dir . '/x',
+			static function ( string $rel ): bool {
+				return 'manifest.json' === $rel
+					|| (bool) preg_match( '#^data/[a-z_]+\.jsonl?$#', $rel )
+					|| ( 0 === strpos( $rel, 'media/' ) && (bool) wp_check_filetype( basename( $rel ) )['ext'] );
+			}
+		);
 		wp_delete_file( $zip );
 		if ( is_wp_error( $unzipped ) ) {
 			self::remove_dir( $dir );
 			self::fail( $unzipped->get_error_message() );
 		}
 
-		// Keep only the data files and media with an allowed file type.
 		$root = $dir . '/x';
-		$it   = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root, FilesystemIterator::SKIP_DOTS ) );
-		foreach ( $it as $f ) {
-			if ( ! $f->isFile() ) {
-				continue;
-			}
-			$rel  = ltrim( str_replace( '\\', '/', substr( $f->getPathname(), strlen( $root ) ) ), '/' );
-			$keep = 'manifest.json' === $rel
-				|| ( 0 === strpos( $rel, 'data/' ) && preg_match( '#^data/[a-z_]+\.jsonl?$#', $rel ) )
-				|| ( 0 === strpos( $rel, 'media/' ) && false === strpos( $rel, '..' ) && wp_check_filetype( $f->getFilename() )['ext'] );
-			if ( ! $keep ) {
-				wp_delete_file( $f->getPathname() );
-			}
-		}
 
 		$manifest = json_decode( (string) @file_get_contents( $root . '/manifest.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents, WordPress.PHP.NoSilencedErrors
 		if ( ! is_array( $manifest ) || self::FORMAT !== ( $manifest['format'] ?? '' ) ) {
@@ -1182,7 +1179,7 @@ class CVLMS_Transfer {
 		$hash = (string) ( $u['user_pass'] ?? '' );
 		if ( ! empty( $job['options']['passwords'] ) && preg_match( '#^(\$wp\$2y\$|\$P\$|\$H\$|\$2y\$|\$argon2id?\$)[./0-9A-Za-z$=,+]{20,}$#', $hash ) ) {
 			global $wpdb;
-			$wpdb->update( $wpdb->users, array( 'user_pass' => $hash ), array( 'ID' => $id ), array( '%s' ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+			$wpdb->update( $wpdb->users, array( 'user_pass' => $hash ), array( 'ID' => $id ), array( '%s' ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			clean_user_cache( $id );
 		}
 		$phone = sanitize_text_field( (string) ( $u['billing_phone'] ?? '' ) );
@@ -1256,9 +1253,17 @@ class CVLMS_Transfer {
 		if ( '' === $rel || false !== strpos( $rel, '..' ) || ! is_file( $from ) ) {
 			return;
 		}
-		$type = wp_check_filetype( basename( $rel ) );
-		if ( ! $type['ext'] ) {
+		if ( ! CVLMS_Helpers::is_safe_archive_path( $rel ) ) {
 			return;
+		}
+		// The real file content must match an allowed type, not just the name.
+		$type = wp_check_filetype_and_ext( $from, basename( $rel ) );
+		if ( empty( $type['ext'] ) || empty( $type['type'] ) ) {
+			return;
+		}
+		if ( ! empty( $type['proper_filename'] ) ) {
+			$sub = dirname( $rel );
+			$rel = ( '.' === $sub ? '' : $sub . '/' ) . sanitize_file_name( $type['proper_filename'] );
 		}
 		$up   = wp_upload_dir();
 		$dest = trailingslashit( $up['basedir'] ) . $rel;
@@ -1299,8 +1304,10 @@ class CVLMS_Transfer {
 		if ( ! $att || is_wp_error( $att ) ) {
 			return;
 		}
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-		wp_update_attachment_metadata( $att, wp_generate_attachment_metadata( $att, $dest ) );
+		// Runs inside admin-ajax.php, where the image API is already loaded.
+		if ( function_exists( 'wp_generate_attachment_metadata' ) ) {
+			wp_update_attachment_metadata( $att, wp_generate_attachment_metadata( $att, $dest ) );
+		}
 		if ( ! empty( $m['alt'] ) ) {
 			update_post_meta( $att, '_wp_attachment_image_alt', sanitize_text_field( (string) $m['alt'] ) );
 		}
@@ -1321,7 +1328,7 @@ class CVLMS_Transfer {
 		if ( ! $src || ! empty( $map['videos'][ $src ] ) ) {
 			return;
 		}
-		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			CVLMS_Install::table_name( 'videos' ),
 			array(
 				'legacy_player_id' => absint( $v['legacy_player_id'] ?? 0 ),
@@ -1517,7 +1524,7 @@ class CVLMS_Transfer {
 		$q_tbl    = CVLMS_Install::table_name( 'quiz_questions' );
 		$a_tbl    = CVLMS_Install::table_name( 'quiz_answers' );
 		$existing = (int) ( $map['questions'][ $src ] ?? 0 );
-		if ( $existing && ! $wpdb->get_var( $wpdb->prepare( "SELECT question_id FROM {$q_tbl} WHERE question_id = %d", $existing ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+		if ( $existing && ! $wpdb->get_var( $wpdb->prepare( 'SELECT question_id FROM %i WHERE question_id = %d', $q_tbl, $existing ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$existing = 0;
 		}
 		if ( $existing && empty( $job['options']['update'] ) ) {
@@ -1536,10 +1543,10 @@ class CVLMS_Transfer {
 			'question_order'       => (int) ( $q['question_order'] ?? 0 ),
 		);
 		if ( $existing ) {
-			$wpdb->update( $q_tbl, $row, array( 'question_id' => $existing ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+			$wpdb->update( $q_tbl, $row, array( 'question_id' => $existing ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$qid = $existing;
 		} else {
-			$wpdb->insert( $q_tbl, $row ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+			$wpdb->insert( $q_tbl, $row ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$qid = (int) $wpdb->insert_id;
 			++$job['stats']['questions'];
 		}
@@ -1557,10 +1564,10 @@ class CVLMS_Transfer {
 				'answer_order' => (int) ( $a['answer_order'] ?? 0 ),
 			);
 			$aid  = (int) ( $map['answers'][ $asrc ] ?? 0 );
-			if ( $aid && $wpdb->get_var( $wpdb->prepare( "SELECT answer_id FROM {$a_tbl} WHERE answer_id = %d", $aid ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
-				$wpdb->update( $a_tbl, $arow, array( 'answer_id' => $aid ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+			if ( $aid && $wpdb->get_var( $wpdb->prepare( 'SELECT answer_id FROM %i WHERE answer_id = %d', $a_tbl, $aid ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->update( $a_tbl, $arow, array( 'answer_id' => $aid ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			} else {
-				$wpdb->insert( $a_tbl, $arow ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+				$wpdb->insert( $a_tbl, $arow ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				$map['answers'][ $asrc ] = (int) $wpdb->insert_id;
 			}
 		}
@@ -1632,10 +1639,10 @@ class CVLMS_Transfer {
 			return;
 		}
 		$tbl = CVLMS_Install::table_name( 'progress' );
-		if ( $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$tbl} WHERE user_id = %d AND item_id = %d", $user, $item ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+		if ( $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE user_id = %d AND item_id = %d', $tbl, $user, $item ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			return;
 		}
-		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$tbl,
 			array(
 				'user_id'      => $user,
@@ -1706,7 +1713,7 @@ class CVLMS_Transfer {
 			}
 		}
 		$tbl = CVLMS_Install::table_name( 'quiz_attempts' );
-		if ( ! $wpdb->insert( $tbl, $row ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+		if ( ! $wpdb->insert( $tbl, $row ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			return;
 		}
 		$aid                     = (int) $wpdb->insert_id;
@@ -1715,7 +1722,7 @@ class CVLMS_Transfer {
 
 		$aa_tbl = CVLMS_Install::table_name( 'quiz_attempt_answers' );
 		foreach ( (array) ( $r['answers'] ?? array() ) as $a ) {
-			$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+			$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				$aa_tbl,
 				array(
 					'attempt_id'    => $aid,
@@ -1748,10 +1755,10 @@ class CVLMS_Transfer {
 			return;
 		}
 		$tbl = CVLMS_Install::table_name( 'certificates' );
-		if ( $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$tbl} WHERE cert_code = %s OR ( user_id = %d AND course_id = %d )", $code, $user, $course ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+		if ( $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE cert_code = %s OR ( user_id = %d AND course_id = %d )', $tbl, $code, $user, $course ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			return;
 		}
-		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$tbl,
 			array(
 				'user_id'   => $user,
@@ -1830,7 +1837,7 @@ class CVLMS_Transfer {
 		if ( $parent && empty( $map['qa'][ $parent ] ) ) {
 			return;
 		}
-		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			CVLMS_Install::table_name( 'qa' ),
 			array(
 				'course_id'  => $course,
@@ -1863,7 +1870,7 @@ class CVLMS_Transfer {
 			return;
 		}
 		$author = self::user_id( $map, $r['author_id'] ?? 0 );
-		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Own tables; ID lists are absint()-ed by self::in().
+		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			CVLMS_Install::table_name( 'announcements' ),
 			array(
 				'course_id'  => $course,

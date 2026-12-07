@@ -127,7 +127,7 @@ class CVLMS_Progress {
 			$tbl                            = CVLMS_Install::table_name( 'progress' );
 			self::$completed_cache[ $key ] = array_map(
 				'absint',
-				$wpdb->get_col( $wpdb->prepare( "SELECT item_id FROM {$tbl} WHERE user_id = %d AND course_id = %d", $user_id, $course_id ) ) // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$wpdb->get_col( $wpdb->prepare( 'SELECT item_id FROM %i WHERE user_id = %d AND course_id = %d', $tbl, $user_id, $course_id ) ) // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			);
 		}
 		return self::$completed_cache[ $key ];
@@ -207,7 +207,12 @@ class CVLMS_Progress {
 				'item_type'    => 'cvlms_quiz' === $type ? 'quiz' : 'lesson',
 				'completed_at' => current_time( 'mysql' ),
 			),
-			array( '%d', '%d', '%d', '%s', '%s' )
+			array( '%d',
+					'%d',
+					'%d',
+					'%s',
+					'%s'
+				)
 		);
 		unset( self::$completed_cache[ $course_id . ':' . $user_id ] );
 

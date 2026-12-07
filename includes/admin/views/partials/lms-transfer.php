@@ -133,7 +133,7 @@ $cvlms_count_lbl = array(
 						sprintf(
 							/* translators: %s: folder path */
 							__( 'File too big to upload? Copy it by FTP or your hosting file manager into %s and reload this page.', 'cartvai-lms' ),
-							str_replace( ABSPATH, '/', trailingslashit( $cvlms_up['basedir'] ) ) . 'cvlms-import/'
+							trailingslashit( $cvlms_up['basedir'] ) . 'cvlms-import/'
 						)
 					);
 					?>

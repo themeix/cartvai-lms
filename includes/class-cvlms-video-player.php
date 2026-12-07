@@ -275,10 +275,10 @@ class CVLMS_Video_Player {
 	public static function get_video_by_id( int $id, bool $by_legacy_id = false ): ?object {
 		global $wpdb;
 		$tbl = CVLMS_Install::table_name( 'videos' );
-		$sql = $by_legacy_id
-			? "SELECT * FROM {$tbl} WHERE legacy_player_id = %d LIMIT 1"
-			: "SELECT * FROM {$tbl} WHERE id = %d LIMIT 1";
-		return $wpdb->get_row( $wpdb->prepare( $sql, $id ) ) ?: null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared
+		if ( $by_legacy_id ) {
+			return $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE legacy_player_id = %d LIMIT 1', $tbl, $id ) ) ?: null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		}
+		return $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d LIMIT 1', $tbl, $id ) ) ?: null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**
@@ -290,16 +290,16 @@ class CVLMS_Video_Player {
 		global $wpdb;
 		$players = $wpdb->prefix . 'fv_player_players';
 		$videos  = $wpdb->prefix . 'fv_player_videos';
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- read-only lookup in FV Player's own tables ($wpdb->prefix names).
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery
 		if ( $players !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $players ) ) || $videos !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $videos ) ) ) {
 			return null;
 		}
-		$pl = $wpdb->get_row( $wpdb->prepare( "SELECT id, videos, player_name FROM {$players} WHERE id = %d", $player_id ) );
+		$pl = $wpdb->get_row( $wpdb->prepare( 'SELECT id, videos, player_name FROM %i WHERE id = %d', $players, $player_id ) );
 		if ( ! $pl ) {
 			return null;
 		}
 		$ids  = array_values( array_filter( array_map( 'absint', explode( ',', (string) $pl->videos ) ) ) );
-		$vrow = $ids ? $wpdb->get_row( $wpdb->prepare( "SELECT src, src1, src2, splash, title FROM {$videos} WHERE id = %d", $ids[0] ) ) : null;
+		$vrow = $ids ? $wpdb->get_row( $wpdb->prepare( 'SELECT src, src1, src2, splash, title FROM %i WHERE id = %d', $videos, $ids[0] ) ) : null;
 		// phpcs:enable
 		$url = $vrow ? (string) ( $vrow->src ?: ( $vrow->src1 ?: $vrow->src2 ) ) : '';
 		if ( '' === $url ) {

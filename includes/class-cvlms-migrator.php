@@ -19,7 +19,7 @@ class CVLMS_Migrator {
 	 */
 	public static function has_legacy_data(): bool {
 		global $wpdb;
-		return (bool) $wpdb->get_var( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('courses','lesson','tutor_quiz','topics','tutor_enrolled') LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT ID FROM %i WHERE post_type IN (%s, %s, %s, %s, %s) LIMIT 1', $wpdb->posts, 'courses', 'lesson', 'tutor_quiz', 'topics', 'tutor_enrolled' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**
@@ -53,7 +53,7 @@ class CVLMS_Migrator {
 
 		$stats = array_fill_keys( array( 'courses', 'topics', 'lessons', 'quizzes', 'enrollments', 'videos', 'questions', 'answers', 'attempts', 'certificates', 'ratings', 'qa', 'progress' ), 0 );
 
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.SlowDBQuery
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery
 		// 1. Post types (IDs, permalinks, thumbnails and hierarchy are preserved).
 		$pt_map = array(
 			'courses'        => array( 'cvlms_course', 'courses' ),
@@ -120,13 +120,13 @@ class CVLMS_Migrator {
 		}
 
 		// 4. FV Player videos.
-		$fv_players = esc_sql( $wpdb->prefix . 'fv_player_players' );
-		$fv_videos  = esc_sql( $wpdb->prefix . 'fv_player_videos' );
+		$fv_players = ( $wpdb->prefix . 'fv_player_players' );
+		$fv_videos  = ( $wpdb->prefix . 'fv_player_videos' );
 		$cv_videos  = CVLMS_Install::table_name( 'videos' );
 		if ( self::table_exists( $fv_players ) && self::table_exists( $fv_videos ) && 0 === self::count( $cv_videos ) ) {
-			foreach ( $wpdb->get_results( "SELECT id, videos, player_name FROM {$fv_players}" ) ?: array() as $pl ) {
+			foreach ( $wpdb->get_results( $wpdb->prepare( 'SELECT id, videos, player_name FROM %i', $fv_players ) ) ?: array() as $pl ) {
 				$vids = array_values( array_filter( array_map( 'absint', explode( ',', (string) $pl->videos ) ) ) );
-				$vrow = $vids ? $wpdb->get_row( $wpdb->prepare( "SELECT src, src1, src2, splash, title FROM {$fv_videos} WHERE id = %d", $vids[0] ) ) : null;
+				$vrow = $vids ? $wpdb->get_row( $wpdb->prepare( 'SELECT src, src1, src2, splash, title FROM %i WHERE id = %d', $fv_videos, $vids[0] ) ) : null;
 				$url  = $vrow ? (string) ( $vrow->src ?: ( $vrow->src1 ?: $vrow->src2 ) ) : '';
 				if ( '' === $url ) {
 					continue;
@@ -150,35 +150,35 @@ class CVLMS_Migrator {
 		}
 
 		// 5. Quiz tables.
-		$old_q   = esc_sql( $wpdb->prefix . 'tutor_quiz_questions' );
-		$old_a   = esc_sql( $wpdb->prefix . 'tutor_quiz_question_answers' );
-		$old_att = esc_sql( $wpdb->prefix . 'tutor_quiz_attempts' );
-		$old_aa  = esc_sql( $wpdb->prefix . 'tutor_quiz_attempt_answers' );
+		$old_q   = ( $wpdb->prefix . 'tutor_quiz_questions' );
+		$old_a   = ( $wpdb->prefix . 'tutor_quiz_question_answers' );
+		$old_att = ( $wpdb->prefix . 'tutor_quiz_attempts' );
+		$old_aa  = ( $wpdb->prefix . 'tutor_quiz_attempt_answers' );
 		$new_q   = CVLMS_Install::table_name( 'quiz_questions' );
 		$new_a   = CVLMS_Install::table_name( 'quiz_answers' );
 		$new_att = CVLMS_Install::table_name( 'quiz_attempts' );
 		$new_aa  = CVLMS_Install::table_name( 'quiz_attempt_answers' );
 
 		if ( self::table_exists( $old_q ) && 0 === self::count( $new_q ) ) {
-			$wpdb->query( "INSERT INTO {$new_q} (question_id, quiz_id, question_title, question_description, answer_explanation, question_type, question_mark, question_settings, question_order) SELECT question_id, COALESCE(quiz_id, 0), COALESCE(question_title, ''), question_description, answer_explanation, COALESCE(question_type, 'single_choice'), COALESCE(question_mark, 1.00), question_settings, COALESCE(question_order, 0) FROM {$old_q}" );
+			$wpdb->query( $wpdb->prepare( "INSERT INTO %i (question_id, quiz_id, question_title, question_description, answer_explanation, question_type, question_mark, question_settings, question_order) SELECT question_id, COALESCE(quiz_id, 0), COALESCE(question_title, ''), question_description, answer_explanation, COALESCE(question_type, 'single_choice'), COALESCE(question_mark, 1.00), question_settings, COALESCE(question_order, 0) FROM %i", $new_q, $old_q ) );
 			$stats['questions'] = self::count( $new_q );
 		}
 		if ( self::table_exists( $old_a ) && 0 === self::count( $new_a ) ) {
-			$wpdb->query( "INSERT INTO {$new_a} (answer_id, question_id, answer_title, is_correct, answer_order) SELECT answer_id, COALESCE(belongs_question_id, 0), COALESCE(answer_title, ''), COALESCE(is_correct, 0), COALESCE(answer_order, 0) FROM {$old_a}" );
+			$wpdb->query( $wpdb->prepare( "INSERT INTO %i (answer_id, question_id, answer_title, is_correct, answer_order) SELECT answer_id, COALESCE(belongs_question_id, 0), COALESCE(answer_title, ''), COALESCE(is_correct, 0), COALESCE(answer_order, 0) FROM %i", $new_a, $old_a ) );
 			$stats['answers'] = self::count( $new_a );
 		}
 		if ( self::table_exists( $old_att ) && 0 === self::count( $new_att ) ) {
-			$wpdb->query( "INSERT INTO {$new_att} (attempt_id, course_id, quiz_id, user_id, total_questions, total_answered, total_marks, earned_marks, passing_grade, result, attempt_ip, is_manually_reviewed, reviewed_at, started_at, ended_at) SELECT attempt_id, COALESCE(course_id, 0), COALESCE(quiz_id, 0), COALESCE(user_id, 0), COALESCE(total_questions, 0), COALESCE(total_answered_questions, 0), COALESCE(total_marks, 0), COALESCE(earned_marks, 0), 80.00, COALESCE(result, 'fail'), COALESCE(attempt_ip, ''), COALESCE(is_manually_reviewed, 0), manually_reviewed_at, COALESCE(attempt_started_at, NOW()), COALESCE(attempt_ended_at, NOW()) FROM {$old_att}" );
+			$wpdb->query( $wpdb->prepare( "INSERT INTO %i (attempt_id, course_id, quiz_id, user_id, total_questions, total_answered, total_marks, earned_marks, passing_grade, result, attempt_ip, is_manually_reviewed, reviewed_at, started_at, ended_at) SELECT attempt_id, COALESCE(course_id, 0), COALESCE(quiz_id, 0), COALESCE(user_id, 0), COALESCE(total_questions, 0), COALESCE(total_answered_questions, 0), COALESCE(total_marks, 0), COALESCE(earned_marks, 0), 80.00, COALESCE(result, 'fail'), COALESCE(attempt_ip, ''), COALESCE(is_manually_reviewed, 0), manually_reviewed_at, COALESCE(attempt_started_at, NOW()), COALESCE(attempt_ended_at, NOW()) FROM %i", $new_att, $old_att ) );
 			$stats['attempts'] = self::count( $new_att );
 			self::backfill_attempt_metadata();
 		}
 		if ( self::table_exists( $old_aa ) && 0 === self::count( $new_aa ) ) {
-			$wpdb->query( "INSERT INTO {$new_aa} (id, attempt_id, user_id, quiz_id, question_id, given_answer, question_mark, achieved_mark, is_correct) SELECT attempt_answer_id, COALESCE(quiz_attempt_id, 0), COALESCE(user_id, 0), COALESCE(quiz_id, 0), COALESCE(question_id, 0), given_answer, COALESCE(question_mark, 1.00), COALESCE(achieved_mark, 0.00), COALESCE(is_correct, 0) FROM {$old_aa}" );
+			$wpdb->query( $wpdb->prepare( 'INSERT INTO %i (id, attempt_id, user_id, quiz_id, question_id, given_answer, question_mark, achieved_mark, is_correct) SELECT attempt_answer_id, COALESCE(quiz_attempt_id, 0), COALESCE(user_id, 0), COALESCE(quiz_id, 0), COALESCE(question_id, 0), given_answer, COALESCE(question_mark, 1.00), COALESCE(achieved_mark, 0.00), COALESCE(is_correct, 0) FROM %i', $new_aa, $old_aa ) );
 		}
 
 		// 6. Certificates.
 		$cert_tbl = CVLMS_Install::table_name( 'certificates' );
-		foreach ( $wpdb->get_results( "SELECT user_id, meta_value FROM {$wpdb->usermeta} WHERE meta_key = 'tutor_certificate_generated'" ) ?: array() as $cu ) {
+		foreach ( $wpdb->get_results( $wpdb->prepare( 'SELECT user_id, meta_value FROM %i WHERE meta_key = %s', $wpdb->usermeta, 'tutor_certificate_generated' ) ) ?: array() as $cu ) {
 			$cid = absint( $cu->meta_value );
 			$uid = absint( $cu->user_id );
 			if ( $cid > 0 && $uid > 0 && ! CVLMS_Certificates::get( $uid, $cid ) ) {
@@ -202,7 +202,7 @@ class CVLMS_Migrator {
 
 		// 8. Q&A.
 		$qa_tbl  = CVLMS_Install::table_name( 'qa' );
-		$qa_rows = $wpdb->get_results( "SELECT comment_ID, comment_post_ID, user_id, comment_parent, comment_content, comment_date FROM {$wpdb->comments} WHERE comment_type = 'tutor_q_and_a' ORDER BY comment_ID ASC" );
+		$qa_rows = $wpdb->get_results( $wpdb->prepare( 'SELECT comment_ID, comment_post_ID, user_id, comment_parent, comment_content, comment_date FROM %i WHERE comment_type = %s ORDER BY comment_ID ASC', $wpdb->comments, 'tutor_q_and_a' ) );
 		if ( ! empty( $qa_rows ) && 0 === self::count( $qa_tbl ) ) {
 			$id_map = array();
 			foreach ( $qa_rows as $qr ) {
@@ -226,7 +226,7 @@ class CVLMS_Migrator {
 
 		// 9. Lesson completion → progress table.
 		$progress_tbl = CVLMS_Install::table_name( 'progress' );
-		$completions  = $wpdb->get_results( "SELECT user_id, meta_key, meta_value FROM {$wpdb->usermeta} WHERE meta_key LIKE '\_tutor\_completed\_lesson\_id\_%'" );
+		$completions  = $wpdb->get_results( $wpdb->prepare( 'SELECT user_id, meta_key, meta_value FROM %i WHERE meta_key LIKE %s', $wpdb->usermeta, $wpdb->esc_like( '_tutor_completed_lesson_id_' ) . '%' ) );
 		foreach ( $completions ?: array() as $row ) {
 			$lesson_id = absint( substr( (string) $row->meta_key, strlen( '_tutor_completed_lesson_id_' ) ) );
 			$uid       = absint( $row->user_id );
@@ -234,7 +234,7 @@ class CVLMS_Migrator {
 			if ( ! $lesson_id || ! $uid || ! $course_id ) {
 				continue;
 			}
-			$exists = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$progress_tbl} WHERE user_id = %d AND item_id = %d", $uid, $lesson_id ) );
+			$exists = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE user_id = %d AND item_id = %d', $progress_tbl, $uid, $lesson_id ) );
 			if ( $exists ) {
 				continue;
 			}
@@ -254,8 +254,9 @@ class CVLMS_Migrator {
 		}
 
 		// 10. Legacy shortcodes in pages.
-		$wpdb->query( "UPDATE {$wpdb->posts} SET post_content = REPLACE(post_content, '[tutor_login]', '[cartvai_lms_login]') WHERE post_type = 'page' AND post_content LIKE '%[tutor_login]%'" );
-		$wpdb->query( "UPDATE {$wpdb->posts} SET post_content = REPLACE(post_content, '[tutor_dashboard]', '[cartvai_lms_my_courses]') WHERE post_type = 'page' AND post_content LIKE '%[tutor_dashboard]%'" );
+		foreach ( array( '[tutor_login]' => '[cartvai_lms_login]', '[tutor_dashboard]' => '[cartvai_lms_my_courses]' ) as $old_code => $new_code ) {
+			$wpdb->query( $wpdb->prepare( 'UPDATE %i SET post_content = REPLACE(post_content, %s, %s) WHERE post_type = %s AND post_content LIKE %s', $wpdb->posts, $old_code, $new_code, 'page', '%' . $wpdb->esc_like( $old_code ) . '%' ) );
+		}
 		// phpcs:enable
 
 		update_option( 'cvlms_migrated_at', current_time( 'mysql' ), false );
@@ -271,14 +272,14 @@ class CVLMS_Migrator {
 	 */
 	public static function backfill_attempt_metadata(): int {
 		global $wpdb;
-		$old_att = esc_sql( $wpdb->prefix . 'tutor_quiz_attempts' );
+		$old_att = ( $wpdb->prefix . 'tutor_quiz_attempts' );
 		$new_att = CVLMS_Install::table_name( 'quiz_attempts' );
 		if ( ! self::table_exists( $old_att ) ) {
 			return 0;
 		}
 		$updated = 0;
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$rows = $wpdb->get_results( "SELECT attempt_id, attempt_info, is_manually_reviewed, manually_reviewed_at FROM {$old_att} WHERE attempt_info IS NOT NULL AND attempt_info <> ''" );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT attempt_id, attempt_info, is_manually_reviewed, manually_reviewed_at FROM %i WHERE attempt_info IS NOT NULL AND attempt_info <> ''", $old_att ) );
 		foreach ( $rows ?: array() as $row ) {
 			$info = is_serialized( $row->attempt_info ) ? @unserialize( $row->attempt_info, array( 'allowed_classes' => false ) ) : null; // phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize
 			if ( ! is_array( $info ) ) {

@@ -314,6 +314,11 @@ class CVLMS_Install {
 	public static function upgrade_from_v1(): void {
 		global $wpdb;
 
+		// Fresh installs (and sites already upgraded) have nothing to convert: touch nothing.
+		if ( ! self::has_v1_data() ) {
+			return;
+		}
+
 		$pt_map = array(
 			'cv_course'     => 'cvlms_course',
 			'cv_topic'      => 'cvlms_topic',
@@ -335,7 +340,8 @@ class CVLMS_Install {
 
 		$wpdb->update( $wpdb->comments, array( 'comment_type' => 'cvlms_course_rating' ), array( 'comment_type' => 'cblms_course_rating' ), array( '%s' ), array( '%s' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$wpdb->update( $wpdb->commentmeta, array( 'meta_key' => 'cvlms_rating' ), array( 'meta_key' => 'cblms_rating' ), array( '%s' ), array( '%s' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery
-		$wpdb->update( $wpdb->comments, array( 'comment_approved' => '1' ), array( 'comment_approved' => 'approved' ), array( '%s' ), array( '%s' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// v1 stored its own reviews with the status "approved"; fix only those, never other plugins' comments.
+		$wpdb->update( $wpdb->comments, array( 'comment_approved' => '1' ), array( 'comment_approved' => 'approved', 'comment_type' => 'cvlms_course_rating' ), array( '%s' ), array( '%s', '%s' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
 		$legacy_statuses = get_option( 'cblms_enroll_statuses' );
 		if ( is_array( $legacy_statuses ) ) {
@@ -367,6 +373,31 @@ class CVLMS_Install {
 			}
 			remove_role( 'cblms_instructor' );
 		}
+	}
+
+	/**
+	 * Whether data from CartVai LMS v1 (cv_* post types, cblms_* options, meta, reviews or role) is present.
+	 */
+	private static function has_v1_data(): bool {
+		global $wpdb;
+		foreach ( array( 'cblms_db_version', 'cblms_enroll_statuses', 'cblms_migrated_at' ) as $option ) {
+			if ( false !== get_option( $option ) ) {
+				return true;
+			}
+		}
+		if ( get_role( 'cblms_instructor' ) ) {
+			return true;
+		}
+		$like = $wpdb->esc_like( '_cblms_' ) . '%';
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery
+		return (bool) (
+			$wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE post_type IN (%s, %s, %s, %s, %s) LIMIT 1', $wpdb->posts, 'cv_course', 'cv_topic', 'cv_lesson', 'cv_quiz', 'cv_enrollment' ) )
+			|| $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE taxonomy IN (%s, %s) LIMIT 1', $wpdb->term_taxonomy, 'cv_course_cat', 'cv_course_tag' ) )
+			|| $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE comment_type = %s LIMIT 1', $wpdb->comments, 'cblms_course_rating' ) )
+			|| $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE meta_key LIKE %s LIMIT 1', $wpdb->postmeta, $like ) )
+			|| $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE meta_key LIKE %s LIMIT 1', $wpdb->usermeta, $like ) )
+		);
+		// phpcs:enable
 	}
 
 	/**
