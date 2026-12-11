@@ -164,8 +164,10 @@ class CVLMS_Migrator {
 			$stats['questions'] = self::count( $new_q );
 		}
 		if ( self::table_exists( $old_a ) && 0 === self::count( $new_a ) ) {
-			$wpdb->query( $wpdb->prepare( "INSERT INTO %i (answer_id, question_id, answer_title, is_correct, answer_order) SELECT answer_id, COALESCE(belongs_question_id, 0), COALESCE(answer_title, ''), COALESCE(is_correct, 0), COALESCE(answer_order, 0) FROM %i", $new_a, $old_a ) );
+			// Tutor keeps the answers of a question's earlier type (belongs_question_type) and hides them; skip those.
+			$wpdb->query( $wpdb->prepare( "INSERT INTO %i (answer_id, question_id, answer_title, is_correct, answer_order) SELECT a.answer_id, COALESCE(a.belongs_question_id, 0), COALESCE(a.answer_title, ''), COALESCE(a.is_correct, 0), COALESCE(a.answer_order, 0) FROM %i a LEFT JOIN %i q ON q.question_id = a.belongs_question_id WHERE a.belongs_question_type IS NULL OR a.belongs_question_type = '' OR q.question_type IS NULL OR a.belongs_question_type = q.question_type", $new_a, $old_a, $old_q ) );
 			$stats['answers'] = self::count( $new_a );
+			self::normalize_single_answer_multiple_choice();
 		}
 		if ( self::table_exists( $old_att ) && 0 === self::count( $new_att ) ) {
 			$wpdb->query( $wpdb->prepare( "INSERT INTO %i (attempt_id, course_id, quiz_id, user_id, total_questions, total_answered, total_marks, earned_marks, passing_grade, result, attempt_ip, is_manually_reviewed, reviewed_at, started_at, ended_at) SELECT attempt_id, COALESCE(course_id, 0), COALESCE(quiz_id, 0), COALESCE(user_id, 0), COALESCE(total_questions, 0), COALESCE(total_answered_questions, 0), COALESCE(total_marks, 0), COALESCE(earned_marks, 0), 80.00, COALESCE(result, 'fail'), COALESCE(attempt_ip, ''), COALESCE(is_manually_reviewed, 0), manually_reviewed_at, COALESCE(attempt_started_at, NOW()), COALESCE(attempt_ended_at, NOW()) FROM %i", $new_att, $old_att ) );
@@ -265,6 +267,37 @@ class CVLMS_Migrator {
 		CVLMS_Helpers::flush_cache();
 
 		return $stats;
+	}
+
+	/**
+	 * Tutor shows a "multiple choice" question with its "multiple correct answers"
+	 * switch off as radio buttons. Store those as single choice so students get
+	 * radio buttons (not "Select all that apply") here too.
+	 */
+	public static function normalize_single_answer_multiple_choice(): int {
+		global $wpdb;
+		$q_tbl = CVLMS_Install::table_name( 'quiz_questions' );
+		$a_tbl = CVLMS_Install::table_name( 'quiz_answers' );
+		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT q.question_id, q.question_settings FROM %i q WHERE q.question_type = 'multiple_choice' AND ( SELECT COUNT(*) FROM %i a WHERE a.question_id = q.question_id AND a.is_correct = 1 ) = 1", $q_tbl, $a_tbl ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$done  = 0;
+		foreach ( (array) $rows as $row ) {
+			$settings = maybe_unserialize( $row->question_settings );
+			if ( is_array( $settings ) && ! empty( $settings['has_multiple_correct_answer'] ) ) {
+				continue;
+			}
+			if ( is_array( $settings ) ) {
+				$settings['question_type'] = 'single_choice';
+			}
+			$done += (int) $wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$q_tbl,
+				array(
+					'question_type'     => 'single_choice',
+					'question_settings' => is_array( $settings ) ? maybe_serialize( $settings ) : $row->question_settings,
+				),
+				array( 'question_id' => (int) $row->question_id )
+			);
+		}
+		return $done;
 	}
 
 	/**

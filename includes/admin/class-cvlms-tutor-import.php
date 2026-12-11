@@ -860,6 +860,11 @@ class CVLMS_Tutor_Import {
 			$map['questions'][ (int) ( $q['question_id'] ?? 0 ) ] = $new_q;
 			++$job['stats']['questions'];
 			foreach ( (array) ( $qa['answers'] ?? array() ) as $a_index => $a ) {
+				// Tutor keeps answers from a question's earlier type and hides them; skip those.
+				$a_type = sanitize_key( (string) ( $a['belongs_question_type'] ?? '' ) );
+				if ( '' !== $a_type && '' !== $type && $a_type !== $type ) {
+					continue;
+				}
 				$wpdb->insert(
 					$a_tbl,
 					array(

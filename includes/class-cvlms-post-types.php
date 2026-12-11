@@ -24,6 +24,117 @@ class CVLMS_Post_Types {
 		add_filter( 'rest_prepare_cvlms_lesson', array( __CLASS__, 'protect_rest_content' ), 10, 2 );
 		add_filter( 'rest_prepare_cvlms_quiz', array( __CLASS__, 'protect_rest_content' ), 10, 2 );
 		add_filter( 'get_the_excerpt', array( __CLASS__, 'protect_excerpt' ), 20, 2 );
+
+		// Nested permalinks: /courses/<course>/lessons/<lesson>/ and /courses/<course>/quizzes/<quiz>/.
+		add_action( 'init', array( __CLASS__, 'register_nested_rewrites' ), 6 );
+		add_filter( 'post_type_link', array( __CLASS__, 'nested_item_permalink' ), 10, 3 );
+		add_action( 'template_redirect', array( __CLASS__, 'redirect_to_nested_permalink' ), 1 );
+	}
+
+	/**
+	 * Item post types that live under a course URL, keyed by post type.
+	 *
+	 * @return array<string,string> post type => URL base.
+	 */
+	private static function nested_item_bases(): array {
+		$bases = array();
+		foreach ( array( 'cvlms_lesson', 'cvlms_quiz' ) as $type ) {
+			$obj = get_post_type_object( $type );
+			if ( $obj && ! empty( $obj->rewrite['slug'] ) ) {
+				$bases[ $type ] = trim( (string) $obj->rewrite['slug'], '/' );
+			}
+		}
+		return $bases;
+	}
+
+	/**
+	 * Course URL base ("courses").
+	 */
+	private static function course_base(): string {
+		$obj = get_post_type_object( 'cvlms_course' );
+		return $obj && ! empty( $obj->rewrite['slug'] ) ? trim( (string) $obj->rewrite['slug'], '/' ) : 'courses';
+	}
+
+	/**
+	 * Whether nested permalinks are on (pretty permalinks + filter).
+	 */
+	public static function nested_permalinks_enabled(): bool {
+		return '' !== (string) get_option( 'permalink_structure' ) && (bool) apply_filters( 'cvlms_nested_permalinks', true );
+	}
+
+	/**
+	 * Rewrite rules for nested item URLs. The flat /lessons/<slug>/ rules stay
+	 * registered, so old links still resolve and are 301-redirected.
+	 */
+	public static function register_nested_rewrites(): void {
+		if ( ! self::nested_permalinks_enabled() ) {
+			return;
+		}
+		$course = preg_quote( self::course_base(), '#' );
+		foreach ( self::nested_item_bases() as $type => $base ) {
+			add_rewrite_rule(
+				'^' . $course . '/([^/]+)/' . preg_quote( $base, '#' ) . '/([^/]+)/?$',
+				'index.php?' . $type . '=$matches[2]',
+				'top'
+			);
+		}
+		if ( 'v1' !== get_option( 'cvlms_nested_permalinks_version' ) ) {
+			update_option( 'cvlms_nested_permalinks_version', 'v1', false );
+			update_option( 'cvlms_flush_rewrite', 1, false );
+		}
+	}
+
+	/**
+	 * Build /courses/<course>/lessons/<lesson>/ for lessons and quizzes.
+	 *
+	 * @param string  $link      Default permalink.
+	 * @param WP_Post $post      Post.
+	 * @param bool    $leavename Keep the %postname% placeholder (editor sample permalink).
+	 */
+	public static function nested_item_permalink( $link, $post, $leavename = false ) {
+		$bases = self::nested_item_bases();
+		if ( ! $post instanceof WP_Post || ! isset( $bases[ $post->post_type ] ) || ! self::nested_permalinks_enabled() ) {
+			return $link;
+		}
+		// Unpublished items keep the ?p= style link WordPress gives them.
+		if ( '' === (string) $post->post_name && ! $leavename ) {
+			return $link;
+		}
+		if ( in_array( $post->post_status, array( 'draft', 'pending', 'auto-draft', 'future' ), true ) && ! $leavename ) {
+			return $link;
+		}
+		$course_id = class_exists( 'CVLMS_Helpers' ) ? CVLMS_Helpers::get_course_id_for_content( (int) $post->ID ) : 0;
+		$course    = $course_id ? get_post( $course_id ) : null;
+		if ( ! $course || '' === (string) $course->post_name ) {
+			return $link;
+		}
+		$name = $leavename ? '%' . $post->post_type . '%' : $post->post_name;
+		return home_url( user_trailingslashit( self::course_base() . '/' . $course->post_name . '/' . $bases[ $post->post_type ] . '/' . $name ) );
+	}
+
+	/**
+	 * 301 old flat URLs (/lessons/<slug>/) and wrong-course URLs to the nested one.
+	 */
+	public static function redirect_to_nested_permalink(): void {
+		if ( ! self::nested_permalinks_enabled() || is_preview() || ! is_singular( array_keys( self::nested_item_bases() ) ) ) {
+			return;
+		}
+		if ( 'GET' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET' ) ) {
+			return;
+		}
+		$target = get_permalink( get_queried_object_id() );
+		if ( ! $target ) {
+			return;
+		}
+		$request  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only compared, never output.
+		$req_path = untrailingslashit( rawurldecode( (string) wp_parse_url( $request, PHP_URL_PATH ) ) );
+		$new_path = untrailingslashit( rawurldecode( (string) wp_parse_url( $target, PHP_URL_PATH ) ) );
+		if ( '' === $new_path || strtolower( $req_path ) === strtolower( $new_path ) ) {
+			return;
+		}
+		$query = (string) wp_parse_url( $request, PHP_URL_QUERY );
+		wp_safe_redirect( $target . ( '' !== $query ? ( false === strpos( $target, '?' ) ? '?' : '&' ) . $query : '' ), 301 );
+		exit;
 	}
 
 	/**
